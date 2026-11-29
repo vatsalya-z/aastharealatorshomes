@@ -1,0 +1,1521 @@
+@import "tailwindcss";
+@import "./animations.css";
+
+:root {
+  --primary: #0F2A4A;
+  --primary-hover: #163A63;
+  --accent: #D4A017;
+  --accent-hover: #B98A0F;
+  /* Text on buttons and accents set to white #ffffff for crisp visibility */
+  --on-accent: #FFFFFF;
+  --bg: #F7F8FA;
+  --surface: #FFFFFF;
+  --text: #1B2430;
+  --muted: #6B7685;
+  --border: #E3E7ED;
+  --best-bg: #DCFCE7;
+  --best-text: #166534;
+  --bad-bg: #FEE2E2;
+  --bad-text: #991B1B;
+  --row-stripe: #F9FAFB;
+
+  /* Aliases for standard UI convention compatibility */
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --primary-foreground: #FFFFFF;
+  --accent-foreground: var(--on-accent);
+  --muted-foreground: var(--muted);
+  --input: var(--border);
+  --ring: var(--accent);
+  --radius: 0.95rem;
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-bg: var(--bg);
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--text);
+  --color-text: var(--text);
+  --color-foreground: var(--text);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted);
+  --color-border: var(--border);
+  --color-best-bg: var(--best-bg);
+  --color-best-text: var(--best-text);
+  --color-bad-bg: var(--bad-bg);
+  --color-bad-text: var(--bad-text);
+  --color-row-stripe: var(--row-stripe);
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-feature-settings: "rlig" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+  overflow-x: clip;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@media (min-width: 640px) {
+  body {
+    font-size: 16px;
+  }
+}
+
+img,
+picture,
+svg,
+video {
+  max-width: 100%;
+}
+
+/* Fluid typography with clamp().
+   Wrapped in @layer base so Tailwind classes like text-4xl / lg:text-5xl
+   on headings can override these defaults (unlayered CSS would beat them). */
+@layer base {
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 6vw, 40px);
+    line-height: 1.2;
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-size: clamp(20px, 4.5vw, 28px);
+    line-height: 1.25;
+  }
+
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Touch & tap handling */
+:where(a, button, summary, input, select, textarea) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Active feedback on buttons and interactive cards */
+button:active,
+a.card-btn:active,
+.card:active {
+  transform: scale(0.97);
+  transition: transform 120ms ease;
+}
+
+/* Form inputs: 16px min to prevent iOS zoom, 48px height, 10px rounded */
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+input[type="number"],
+input[type="search"],
+select,
+textarea {
+  font-size: 16px !important;
+  min-height: 48px;
+  border-radius: 10px;
+}
+
+/* Accessible focus indicator */
+:where(a:any-link, button, summary, input, select, textarea):focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ============================================================
+   HERO TEXT ANIMATIONS
+   ============================================================ */
+
+/* 1. Gold shimmer on "Perfect Home" */
+.hero-shimmer .hero-word {
+  background: linear-gradient(90deg, var(--accent) 0%, #f4d77a 45%, var(--accent) 90%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: heroShimmer 3.5s linear infinite;
+}
+
+@keyframes heroShimmer {
+  from {
+    background-position: 0% center;
+  }
+
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* 2. Eyebrow text slides in from the left */
+.hero-eyebrow-text {
+  display: inline-block;
+  opacity: 0;
+  transform: translateX(-14px);
+  transition: opacity 600ms ease 150ms, transform 600ms cubic-bezier(0.22, 1, 0.36, 1) 150ms;
+}
+
+.hero-eyebrow-text.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* 3. Typewriter line (replaces the old slide-swap rotator) */
+.hero-rotator {
+  overflow: visible;
+  height: auto;
+}
+
+.hero-typed {
+  display: inline;
+}
+
+.hero-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -0.12em;
+  background: var(--accent);
+  animation: heroCursorBlink 900ms steps(1) infinite;
+}
+
+@keyframes heroCursorBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* 4. Subtext appears word by word */
+.hero-sub-word {
+  display: inline-block;
+  margin-right: 0.28em;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 500ms ease, transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-sub-word.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-shimmer .hero-word {
+    animation: none;
+    background-position: 0 center;
+  }
+
+  .hero-eyebrow-text,
+  .hero-sub-word {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-cursor {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   HERO IMAGE SLIDER: big background image + small overlapping image
+   Both change together every 5s (see HeroSection.tsx)
+   ============================================================ */
+
+/* ---------- Image 1: big background image ---------- */
+.hero-media {
+  overflow: hidden;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.1);
+  transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1), transform 900ms ease;
+  will-change: opacity, transform;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+  z-index: 1;
+  transform: scale(1);
+  /* slow zoom-out (Ken Burns) while visible */
+  transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1), transform 6s ease-out;
+}
+
+/* ---------- Image 2: smaller overlapping image (bottom-right) ---------- */
+.hero-sub-media {
+  position: absolute;
+  right: -6px;
+  bottom: -16px;
+  z-index: 15;
+  width: 40%;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  background: var(--primary);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+@media (min-width: 640px) {
+  .hero-sub-media {
+    right: -14px;
+    bottom: -22px;
+    width: 44%;
+    border-radius: 18px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-sub-media {
+    width: 46%;
+    right: -18px;
+    bottom: -28px;
+  }
+}
+
+.hero-sub-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translate3d(18px, 18px, 0) scale(0.92);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+
+.hero-sub-slide.is-active {
+  opacity: 1;
+  transform: none;
+  z-index: 1;
+  /* enters 250ms after the big image for a layered feel */
+  transition: opacity 800ms cubic-bezier(0.22, 1, 0.36, 1) 250ms,
+    transform 800ms cubic-bezier(0.22, 1, 0.36, 1) 250ms;
+}
+
+/* ---------- Placeholder while src is empty ---------- */
+.hero-photo-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  background:
+    radial-gradient(circle at 30% 20%, rgba(212, 160, 23, 0.25), transparent 55%),
+    linear-gradient(135deg, #163a63 0%, #0f2a4a 100%);
+}
+
+/* ---------- Dots with 5s progress fill (top-left of image 1) ---------- */
+.hero-dots {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 9px;
+  border-radius: 999px;
+  background: rgba(15, 42, 74, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.hero-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: width 300ms ease;
+}
+
+.hero-dot::before {
+  /* bigger invisible tap area for mobile */
+  content: "";
+  position: absolute;
+  inset: -16px -4px;
+}
+
+.hero-dot.is-active {
+  width: 28px;
+}
+
+.hero-dot-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--accent);
+  transform-origin: left center;
+  animation: heroDotFill 5s linear forwards;
+  /* keep in sync with SLIDE_INTERVAL_MS */
+}
+
+@keyframes heroDotFill {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-slide,
+  .hero-slide.is-active,
+  .hero-sub-slide,
+  .hero-sub-slide.is-active {
+    transition: none;
+    transform: none;
+  }
+
+  .hero-dot-fill {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
+
+/* ============================================================
+   PAGE HERO (inner pages) - reuses the home hero classes:
+   .hero, .hero-bg, .hero-circle-1/2/3, .hero-curve,
+   .hero-media-wrapper, .hero-offset-outline, .hero-media, .hero-float-card
+   (these base classes are defined in animations.css)
+   ============================================================ */
+
+/* Shorter than the home hero: size by content, not 88dvh.
+   Starts at y=0 behind fixed navbar so there is zero gap.
+   Top padding ensures content clears the fixed navbar. */
+.hero.hero-page {
+  min-height: 0;
+  display: block;
+  padding-top: 76px;
+}
+
+@media (min-width: 640px) {
+  .hero.hero-page {
+    padding-top: 88px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero.hero-page {
+    padding-top: 96px;
+  }
+}
+
+/* Image frame ratio for inner pages (home uses a taller 4/5) */
+.hero-page .hero-media {
+  aspect-ratio: 16 / 10;
+  max-height: 380px;
+}
+
+@media (min-width: 1024px) {
+  .hero-page .hero-media {
+    aspect-ratio: 16 / 10;
+    max-height: 420px;
+  }
+}
+
+/* Gold shimmer on the highlighted title words */
+.hero-shimmer-text {
+  background: linear-gradient(90deg, var(--accent) 0%, #f4d77a 45%, var(--accent) 90%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: heroShimmerText 3.5s linear infinite;
+}
+
+@keyframes heroShimmerText {
+  from {
+    background-position: 0% center;
+  }
+
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* Breadcrumbs: make them readable on the navy background */
+.hero-page .hero-breadcrumbs,
+.hero-page .hero-breadcrumbs * {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.hero-page .hero-breadcrumbs a:hover {
+  color: var(--accent);
+}
+
+.hero-page .hero-breadcrumbs [aria-current="page"] {
+  color: #fff;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-shimmer-text {
+    animation: none;
+    background-position: 0 center;
+  }
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  inset-block-start: -100%;
+  inset-inline-start: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: inset-block-start 0.15s ease;
+}
+
+.skip-link:focus {
+  inset-block-start: 1rem;
+}
+
+/* Native dialog drawer & modal reset */
+dialog.ca-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--foreground);
+  max-width: min(92dvw, 42rem);
+  max-height: 90dvh;
+  box-shadow: 0 1px 3px rgba(15, 42, 74, 0.08);
+}
+
+dialog.ca-dialog::backdrop {
+  background: rgba(15, 42, 74, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+dialog.ca-drawer {
+  margin: 0;
+  inset-block: 0;
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  width: min(85dvw, 22rem);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  border-inline-start: 1px solid var(--border);
+  background: var(--card);
+  color: var(--foreground);
+  padding: 0;
+}
+
+dialog.ca-drawer::backdrop {
+  background: rgba(15, 42, 74, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+/* Subtle section fade-in for browsers supporting scroll-driven animations */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes ca-reveal {
+      from {
+        opacity: 0.35;
+        translate: 0 18px;
+      }
+
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    .ca-reveal {
+      animation: ca-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
+  }
+}
+
+/* ==========================================================================
+   Website-Wide Scroll Reveal Animations (Intersection Observer Enabled)
+   ========================================================================== */
+.reveal-up {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-up.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-fade {
+  opacity: 0;
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity;
+}
+
+.reveal-fade.is-revealed {
+  opacity: 1;
+}
+
+.reveal-slide-left {
+  opacity: 0;
+  transform: translate3d(-32px, 0, 0);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-slide-left.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-slide-right {
+  opacity: 0;
+  transform: translate3d(32px, 0, 0);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-slide-right.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-scale.is-revealed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Staggered Grid Delays */
+.reveal-stagger>*:nth-child(1) {
+  transition-delay: 40ms;
+}
+
+.reveal-stagger>*:nth-child(2) {
+  transition-delay: 100ms;
+}
+
+.reveal-stagger>*:nth-child(3) {
+  transition-delay: 160ms;
+}
+
+.reveal-stagger>*:nth-child(4) {
+  transition-delay: 220ms;
+}
+
+.reveal-stagger>*:nth-child(5) {
+  transition-delay: 280ms;
+}
+
+.reveal-stagger>*:nth-child(6) {
+  transition-delay: 340ms;
+}
+
+.reveal-stagger>*:nth-child(7) {
+  transition-delay: 400ms;
+}
+
+.reveal-stagger>*:nth-child(8) {
+  transition-delay: 460ms;
+}
+
+/* Subtle Parallax Background */
+.parallax-bg {
+  will-change: transform;
+  transition: transform 0.12s linear;
+}
+
+/* ==========================================================================
+   Hero Entrance Keyframe Animations
+   ========================================================================== */
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-subtle-scale {
+  from {
+    transform: scale(1.06);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+.animate-hero-bg {
+  animation: hero-subtle-scale 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-hero-badge {
+  animation: hero-fade-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.animate-hero-title {
+  animation: hero-fade-up 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+}
+
+.animate-hero-desc {
+  animation: hero-fade-up 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+}
+
+.animate-hero-cta {
+  animation: hero-fade-up 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both;
+}
+
+/* ==========================================================================
+   Website-Wide Micro-Interactions & Hover Lift Effects
+   ========================================================================== */
+.hover-lift {
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translate3d(0, -5px, 0);
+  box-shadow: 0 1px 3px rgba(15, 42, 74, 0.08);
+}
+
+.btn-hover-arrow svg {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-hover-arrow:hover svg {
+  transform: translate3d(3px, 0, 0);
+}
+
+/* Image Zoom Wrapper */
+.img-zoom-wrapper {
+  overflow: hidden;
+}
+
+.img-zoom-wrapper img {
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.img-zoom-wrapper:hover img {
+  transform: scale(1.05);
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+
+  .reveal-up,
+  .reveal-fade,
+  .reveal-slide-left,
+  .reveal-slide-right,
+  .reveal-scale,
+  .animate-hero-bg,
+  .animate-hero-badge,
+  .animate-hero-title,
+  .animate-hero-desc,
+  .animate-hero-cta {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .ca-card-border {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* Crisp high-fidelity HDR tonal enhancement for hero photography */
+.ca-hdr-image {
+  filter: contrast(1.16) saturate(1.24) brightness(1.04);
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* Regional Connectivity & Access Orbital Radar Keyframes */
+@keyframes location-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes location-orbit-counter-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.animate-orbit-spin {
+  animation: location-orbit-spin 48s linear infinite;
+}
+
+.animate-orbit-counter {
+  animation: location-orbit-counter-spin 48s linear infinite;
+}
+
+.orbit-radar-wrapper:hover .animate-orbit-spin,
+.orbit-radar-wrapper:hover .animate-orbit-counter {
+  animation-play-state: paused;
+}
+
+/* ==========================================================================
+   REUSABLE PREMIUM CARD SYSTEM (NAVY + GOLD)
+   ========================================================================== */
+
+/* Responsive Grid for Cards:
+   - Small Mobile (<480px): 1 column, 14px gap (12px-16px proper mobile gap)
+   - Large Mobile / Small Tablet (480px - 768px): 2 columns, 16px gap
+   - Tablet (769px - 1023px): 2 columns, 24px gap (existing layout unchanged)
+   - Desktop (1024px+): 3 columns, 24px gap (existing layout unchanged)
+*/
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .card-body {
+    padding: 10px 8px 12px;
+  }
+
+  .card-title {
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
+
+  .card-meta,
+  .card-subtitle {
+    font-size: 11px;
+    margin-top: 0.2rem;
+  }
+
+  .card-details {
+    margin-top: 0.5rem;
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+    gap: 0.2rem;
+  }
+
+  .card-price {
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .card-info {
+    font-size: 11px;
+    line-height: 1.25;
+  }
+
+  .card-btn {
+    min-width: 0;
+    width: 100%;
+    padding: 7px 10px;
+    font-size: 11px;
+    border-radius: 6px;
+    gap: 0.25rem;
+  }
+
+  .card-btn-secondary {
+    min-width: 0;
+    width: 100%;
+    padding: 5px 8px;
+    font-size: 10px;
+    border-radius: 6px;
+  }
+
+  .card-badge {
+    font-size: 10px;
+    padding: 0.2rem 0.45rem;
+    top: 0.4rem;
+    left: 0.4rem;
+  }
+
+  .card-check-badge {
+    width: 1.35rem;
+    height: 1.35rem;
+    top: 0.4rem;
+    right: 0.4rem;
+  }
+}
+
+/* Base Card Style */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(15, 42, 74, 0.06);
+  transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
+  height: 100%;
+  min-width: 0;
+  /* Prevents flex children from overflowing in CSS Grid */
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/* 3px top accent strip in var(--accent) on every card */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-color: var(--accent);
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Card Hover Effects */
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(15, 42, 74, 0.16);
+  border-color: var(--accent);
+}
+
+/* Heading color change on card hover: from var(--primary) to var(--accent-hover) */
+.card:hover .card-title,
+.card-title:hover {
+  color: var(--accent-hover);
+}
+
+/* Selected card (compare mode): 2px border var(--accent) */
+.card.card-selected,
+.card[aria-selected="true"] {
+  border: 2px solid var(--accent);
+}
+
+/* Small check icon at the top-right in a gold circle */
+.card-check-badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 9999px;
+  background-color: var(--accent);
+  color: var(--on-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 15;
+  box-shadow: 0 2px 6px rgba(15, 42, 74, 0.2);
+}
+
+/* Top image area: fixed aspect ratio 16/10, object-fit: cover, rounded top corners only */
+.card-image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--bg);
+  border-top-left-radius: 13px;
+  border-top-right-radius: 13px;
+}
+
+/* Image zoom on hover: scale 1.05, overflow hidden on image wrapper, transition 400ms */
+.card-image {
+  object-fit: cover;
+  transition: transform 400ms ease;
+  width: 100%;
+  height: 100%;
+}
+
+.card:hover .card-image {
+  transform: scale(1.05);
+}
+
+/* Soft navy-tinted overlay on the image: linear-gradient(to top, rgba(15,42,74,0.55), transparent 60%) */
+.card-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 42, 74, 0.55), transparent 60%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Badges (Ready to move, New launch, Best): small pill on top-left corner */
+.card-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  background-color: var(--accent);
+  color: var(--on-accent);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0.35rem 0.65rem;
+  border-radius: 9999px;
+  z-index: 10;
+  letter-spacing: 0.025em;
+  box-shadow: 0 1px 3px rgba(15, 42, 74, 0.15);
+}
+
+/* Top icon area (for feature/service cards without photo image) */
+.card-icon-wrapper {
+  position: relative;
+  width: 100%;
+  padding: 1.75rem 1rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg);
+  border-top-left-radius: 13px;
+  border-top-right-radius: 13px;
+}
+
+.card-icon-box {
+  display: flex;
+  height: 3.5rem;
+  width: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--primary);
+  box-shadow: 0 2px 4px rgba(15, 42, 74, 0.04);
+  transition: all 250ms ease;
+}
+
+.card:hover .card-icon-box {
+  background-color: var(--primary);
+  color: var(--surface);
+  transform: scale(1.06);
+}
+
+/* Card Body: padding 20px, flex column, button pushed to bottom using margin-top: auto */
+.card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  text-align: center;
+}
+
+/* Centered heading (project/property name): text-align center, font-size 18-20px, font-weight 600, color var(--primary) */
+.card-title {
+  text-align: center;
+  font-size: 1.125rem;
+  /* 18px */
+  font-weight: 600;
+  color: var(--primary);
+  transition: color 250ms ease;
+  line-height: 1.35;
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .card-title {
+    font-size: 1.25rem;
+    /* 20px */
+  }
+}
+
+/* Centered sub-line (location or short tag): text-align center, font-size 13px, color var(--muted) */
+.card-meta,
+.card-subtitle {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 0.375rem;
+  line-height: 1.4;
+}
+
+/* Key details block: centered, separated by a 1px var(--border) divider line */
+.card-details {
+  margin-top: 1rem;
+  padding-top: 0.875rem;
+  padding-bottom: 0.875rem;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  text-align: center;
+}
+
+/* Price in var(--primary) font-weight 600 and 20px */
+.card-price {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--primary);
+  line-height: 1.2;
+}
+
+/* Other details in var(--text) 14px */
+.card-info {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+/* Centered button at bottom: min-width 160px, padding 10px 22px, border-radius 8px */
+.card-btn {
+  margin-top: auto;
+  align-self: center;
+  min-width: 160px;
+  padding: 10px 22px;
+  border-radius: 8px;
+  background-color: var(--primary);
+  color: #ffffff !important;
+  font-size: 0.875rem;
+  /* 14px */
+  font-weight: 600;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 200ms ease, color 200ms ease, transform 200ms ease;
+}
+
+.card-btn:hover {
+  background-color: var(--primary-hover);
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+.card-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.card-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  color: #ffffff !important;
+}
+
+/* Secondary link/button in card: background set to brand navy with white text for high contrast */
+.card-btn-secondary {
+  align-self: center;
+  min-width: 140px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  background-color: var(--primary);
+  color: #ffffff !important;
+  border: 1px solid var(--primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.card-btn-secondary:hover {
+  background-color: var(--primary-hover);
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+/* Prefers-reduced-motion: disable hover movement and zoom */
+@media (prefers-reduced-motion: reduce) {
+
+  .card,
+  .card:hover,
+  .card-image,
+  .card:hover .card-image,
+  .card-icon-box,
+  .card:hover .card-icon-box,
+  .card-btn,
+  .card-btn:hover,
+  .card-btn-secondary,
+  .card-btn-secondary:hover {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   MOBILE-FIRST APP-LIKE INTERACTIONS & UTILITIES
+   ========================================================================== */
+
+/* Bottom Sheet Container & Animations */
+.bottom-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 42, 74, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 60;
+  animation: fadeIn 220ms ease-out forwards;
+}
+
+.bottom-sheet {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-height: 85dvh;
+  background-color: var(--surface);
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -8px 30px rgba(15, 42, 74, 0.16);
+  z-index: 61;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: env(safe-area-inset-bottom, 16px);
+  animation: sheetSlideUp 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes sheetSlideUp {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-sheetSlideUp {
+  animation: sheetSlideUp 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-slideInRight {
+  animation: slideInRight 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 220ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slideInRight {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .animate-fadeIn {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}
+
+.bottom-sheet-handle {
+  width: 3.25rem;
+  height: 0.3rem;
+  border-radius: 9999px;
+  background-color: var(--border);
+  margin: 0.75rem auto 0.5rem;
+  cursor: grab;
+}
+
+/* Horizontally scrollable chips with proximity snap */
+.scroll-chips {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  gap: 0.5rem;
+  padding-bottom: 0.25rem;
+}
+
+.scroll-chips::-webkit-scrollbar {
+  display: none;
+}
+
+/* Swipeable horizontal card carousel for mobile */
+.swipe-carousel {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  gap: 1rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.swipe-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.swipe-carousel-item {
+  scroll-snap-align: center;
+  flex: 0 0 85%;
+  max-width: 85%;
+}
+
+@media (min-width: 640px) {
+  .swipe-carousel-item {
+    flex: 0 0 auto;
+    max-width: none;
+  }
+}
+
+/* Navy-tinted skeleton shimmer placeholder */
+.skeleton-box {
+  background: linear-gradient(90deg,
+      rgba(15, 42, 74, 0.04) 25%,
+      rgba(15, 42, 74, 0.09) 37%,
+      rgba(15, 42, 74, 0.04) 63%);
+  background-size: 400% 100%;
+  animation: skeleton-shimmer 1.4s ease infinite;
+  border-radius: 8px;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+/* Safe area utilities */
+.safe-pb {
+  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+.safe-pt {
+  padding-top: calc(0.75rem + env(safe-area-inset-top, 0px));
+}
+
+/* ==========================================================================
+   GLOBAL BUTTON STYLING (TEXT COLOR #ffffff & CONTRAST ASSURANCE)
+   All action buttons, CTAs, card buttons, form submits, navbar buttons
+   ========================================================================== */
+
+/* Universal text color white for buttons & button-like links (excluding buttons with explicit dark text) */
+button:not([role="tab"]):not([aria-expanded]):not(.text-foreground):not(.btn-unstyled):not(.text-black):not([class*="text-black"]):not([class*="text-slate-"]):not([class*="!text-black"]):not([class*="!text-slate-"]),
+.card-btn,
+.card-btn-secondary,
+.btn-primary-navy,
+.btn-accent-gold,
+a.card-btn,
+a.btn-accent-gold,
+a.btn-primary-navy,
+input[type="submit"],
+input[type="button"] {
+  color: #ffffff !important;
+}
+
+/* Ensure buttons with explicit black/slate text classes render crisp dark text */
+button.text-black,
+button[class*="text-black"],
+button[class*="text-slate-900"],
+button[class*="text-slate-800"],
+button[class*="text-slate-700"] {
+  color: #0f172a !important;
+}
+
+/* Ensure svgs inside buttons also render white text/icon color */
+button:not([role="tab"]):not([aria-expanded]):not(.text-foreground):not(.btn-unstyled) svg,
+.card-btn svg,
+.card-btn-secondary svg,
+.btn-primary-navy svg,
+.btn-accent-gold svg,
+a.card-btn svg,
+a.btn-accent-gold svg,
+a.btn-primary-navy svg {
+  color: #ffffff !important;
+}
+
+/* High Contrast: If button had accent/light background where white text could fade,
+   use brand color (var(--primary)) / dark background with crisp white text */
+.btn-accent-gold,
+a.btn-accent-gold,
+button.bg-accent,
+a.bg-accent {
+  background-color: var(--primary) !important;
+  color: #ffffff !important;
+  border: 1.5px solid var(--accent);
+}
+
+.btn-accent-gold:hover,
+a.btn-accent-gold:hover,
+button.bg-accent:hover,
+a.bg-accent:hover {
+  background-color: var(--primary-hover) !important;
+  color: #ffffff !important;
+  border-color: var(--accent-hover);
+}
+
+/* Hover, active, focus-visible and disabled states */
+button:not([role="tab"]):not([aria-expanded]):hover,
+.card-btn:hover,
+.btn-primary-navy:hover,
+.btn-accent-gold:hover,
+a.card-btn:hover,
+a.btn-accent-gold:hover,
+a.btn-primary-navy:hover {
+  color: #ffffff !important;
+}
+
+button:focus-visible,
+.card-btn:focus-visible,
+.btn-primary-navy:focus-visible,
+.btn-accent-gold:focus-visible {
+  color: #ffffff !important;
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button:disabled,
+.card-btn:disabled,
+input[type="submit"]:disabled {
+  color: rgba(255, 255, 255, 0.75) !important;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Tablet card styling */
+@media (min-width: 640px) and (max-width: 768px) {
+  .card {
+    height: 100%;
+    min-height: 100%;
+  }
+
+  .card-body {
+    padding: 14px 14px 16px;
+  }
+
+  .card-title {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+
+  .card-meta {
+    font-size: 0.75rem;
+  }
+
+  .card-price {
+    font-size: 1rem;
+  }
+
+  .card-info {
+    font-size: 0.75rem;
+  }
+
+  .card-btn {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 9px 12px;
+    font-size: 0.8125rem;
+  }
+}

@@ -1,0 +1,915 @@
+/* ==========================================================================
+   Aastha Realators Homes - Shared Animation System
+   GPU-accelerated, lightweight, accessible scroll reveals, transitions & hover effects
+   ========================================================================== */
+
+:root {
+  --dur: 700ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --stagger: 120ms;
+}
+
+/* ==========================================================================
+   1. Progressive Enhancement & Non-JS Fallbacks
+   Only hide elements if JavaScript has loaded and added .js class to <html>
+   ========================================================================== */
+html:not(.js) .reveal,
+html:not(.js) .reveal-up,
+html:not(.js) .reveal-left,
+html:not(.js) .reveal-right,
+html:not(.js) .reveal-zoom,
+html:not(.js) .reveal-fade,
+html:not(.js) .reveal-image,
+html:not(.js) .card-grid-reveal > .card,
+html:not(.js) .compare-row-reveal,
+html:not(.js) .gold-accent-line {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* ==========================================================================
+   2. Base Reveal Classes (Hidden State)
+   ========================================================================== */
+html.js .reveal,
+html.js .reveal-up,
+html.js .reveal-left,
+html.js .reveal-right,
+html.js .reveal-zoom,
+html.js .reveal-fade,
+html.js .reveal-image,
+html.js .compare-row-reveal {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+
+/* Direction Offsets */
+html.js .reveal-up {
+  transform: translate3d(0, 40px, 0);
+}
+
+html.js .reveal-left {
+  transform: translate3d(-80px, 0, 0);
+}
+
+html.js .reveal-right {
+  transform: translate3d(80px, 0, 0);
+}
+
+html.js .reveal-zoom {
+  transform: scale(0.92);
+}
+
+html.js .reveal-fade {
+  transform: none;
+}
+
+html.js .reveal-image {
+  transform: scale(1.08);
+  transition: opacity var(--dur) var(--ease), transform 1200ms var(--ease);
+}
+
+html.js .compare-row-reveal {
+  transform: translate3d(0, 20px, 0);
+}
+
+/* Mobile responsive slide offsets: capped at 40px to prevent horizontal page overflow */
+@media (max-width: 640px) {
+  html.js .reveal-left {
+    transform: translate3d(-40px, 0, 0);
+  }
+  html.js .reveal-right {
+    transform: translate3d(40px, 0, 0);
+  }
+}
+
+/* ==========================================================================
+   3. Visible State
+   ========================================================================== */
+html.js .reveal.is-visible,
+html.js .reveal.is-revealed,
+html.js .reveal-up.is-visible,
+html.js .reveal-up.is-revealed,
+html.js .reveal-left.is-visible,
+html.js .reveal-left.is-revealed,
+html.js .reveal-right.is-visible,
+html.js .reveal-right.is-revealed,
+html.js .reveal-zoom.is-visible,
+html.js .reveal-zoom.is-revealed,
+html.js .reveal-fade.is-visible,
+html.js .reveal-fade.is-revealed,
+html.js .reveal-image.is-visible,
+html.js .reveal-image.is-revealed,
+html.js .compare-row-reveal.is-visible,
+html.js .compare-row-reveal.is-revealed {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* ==========================================================================
+   4. Stagger & Delay Rules
+   ========================================================================== */
+[data-delay="60"] { transition-delay: 60ms; }
+[data-delay="100"] { transition-delay: 100ms; }
+[data-delay="120"] { transition-delay: 120ms; }
+[data-delay="150"] { transition-delay: 150ms; }
+[data-delay="180"] { transition-delay: 180ms; }
+[data-delay="200"] { transition-delay: 200ms; }
+[data-delay="240"] { transition-delay: 240ms; }
+[data-delay="300"] { transition-delay: 300ms; }
+[data-delay="360"] { transition-delay: 360ms; }
+[data-delay="400"] { transition-delay: 400ms; }
+[data-delay="480"] { transition-delay: 480ms; }
+[data-delay="500"] { transition-delay: 500ms; }
+[data-delay="600"] { transition-delay: 600ms; }
+[data-delay="720"] { transition-delay: 720ms; }
+
+/* Container child stagger */
+.stagger-container > *:nth-child(1) { transition-delay: 0ms; }
+.stagger-container > *:nth-child(2) { transition-delay: 120ms; }
+.stagger-container > *:nth-child(3) { transition-delay: 240ms; }
+.stagger-container > *:nth-child(4) { transition-delay: 360ms; }
+.stagger-container > *:nth-child(5) { transition-delay: 480ms; }
+.stagger-container > *:nth-child(6) { transition-delay: 600ms; }
+
+/* ==========================================================================
+   5. Card Grid Dynamic Reveal Directions
+   Desktop 3-columns: left, up, right
+   Tablet 2-columns: left, right
+   Mobile 1-column: alternating left (-40px) and right (+40px)
+   ========================================================================== */
+html.js .card-grid-reveal > .card {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+
+/* Stagger per card in grid */
+html.js .card-grid-reveal > .card:nth-child(1) { transition-delay: 40ms; }
+html.js .card-grid-reveal > .card:nth-child(2) { transition-delay: 160ms; }
+html.js .card-grid-reveal > .card:nth-child(3) { transition-delay: 280ms; }
+html.js .card-grid-reveal > .card:nth-child(4) { transition-delay: 100ms; }
+html.js .card-grid-reveal > .card:nth-child(5) { transition-delay: 220ms; }
+html.js .card-grid-reveal > .card:nth-child(6) { transition-delay: 340ms; }
+html.js .card-grid-reveal > .card:nth-child(7) { transition-delay: 120ms; }
+html.js .card-grid-reveal > .card:nth-child(8) { transition-delay: 240ms; }
+html.js .card-grid-reveal > .card:nth-child(9) { transition-delay: 360ms; }
+
+/* Mobile: 1 column alternating */
+@media (max-width: 767px) {
+  html.js .card-grid-reveal > .card:nth-child(odd) {
+    transform: translate3d(-40px, 0, 0);
+  }
+  html.js .card-grid-reveal > .card:nth-child(even) {
+    transform: translate3d(40px, 0, 0);
+  }
+}
+
+/* Tablet: 2 columns (left, right) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  html.js .card-grid-reveal > .card:nth-child(2n + 1) {
+    transform: translate3d(-50px, 0, 0);
+  }
+  html.js .card-grid-reveal > .card:nth-child(2n + 2) {
+    transform: translate3d(50px, 0, 0);
+  }
+}
+
+/* Desktop: 3 columns (col 1: left, col 2: up, col 3: right) */
+@media (min-width: 1024px) {
+  html.js .card-grid-reveal > .card:nth-child(3n + 1) {
+    transform: translate3d(-60px, 0, 0);
+  }
+  html.js .card-grid-reveal > .card:nth-child(3n + 2) {
+    transform: translate3d(0, 40px, 0);
+  }
+  html.js .card-grid-reveal > .card:nth-child(3n + 3) {
+    transform: translate3d(60px, 0, 0);
+  }
+}
+
+html.js .card-grid-reveal > .card.is-visible,
+html.js .card-grid-reveal > .card.is-revealed {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* ==========================================================================
+   6. Section Headings: Gold Line Expansion & Text Reveal
+   Small gold line (40px wide, 3px, var(--accent)) grows from 0 to 40px width
+   ========================================================================== */
+.gold-accent-line {
+  display: block;
+  width: 40px;
+  height: 3px;
+  background-color: var(--accent);
+  border-radius: 9999px;
+  margin: 0.6rem auto 1rem;
+  transform-origin: center;
+  transform: scaleX(0);
+  transition: transform 600ms var(--ease);
+}
+
+.gold-accent-line.is-visible,
+.gold-accent-line.is-revealed {
+  transform: scaleX(1);
+}
+
+/* Compare Table Rows Staggered Fade Up (60ms stagger) & Best Badge Pop */
+html.js .compare-table tbody tr {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+html.js .compare-table.is-visible tbody tr,
+html.js .compare-table.is-revealed tbody tr {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+html.js .compare-table tbody tr:nth-child(1) { transition-delay: 30ms; }
+html.js .compare-table tbody tr:nth-child(2) { transition-delay: 90ms; }
+html.js .compare-table tbody tr:nth-child(3) { transition-delay: 150ms; }
+html.js .compare-table tbody tr:nth-child(4) { transition-delay: 210ms; }
+html.js .compare-table tbody tr:nth-child(5) { transition-delay: 270ms; }
+html.js .compare-table tbody tr:nth-child(6) { transition-delay: 330ms; }
+html.js .compare-table tbody tr:nth-child(7) { transition-delay: 390ms; }
+html.js .compare-table tbody tr:nth-child(8) { transition-delay: 450ms; }
+html.js .compare-table tbody tr:nth-child(9) { transition-delay: 510ms; }
+html.js .compare-table tbody tr:nth-child(10) { transition-delay: 570ms; }
+html.js .compare-table tbody tr:nth-child(11) { transition-delay: 630ms; }
+html.js .compare-table tbody tr:nth-child(12) { transition-delay: 690ms; }
+html.js .compare-table tbody tr:nth-child(13) { transition-delay: 750ms; }
+html.js .compare-table tbody tr:nth-child(14) { transition-delay: 810ms; }
+html.js .compare-table tbody tr:nth-child(15) { transition-delay: 870ms; }
+
+/* Compare Table "Best" Badge Pop */
+.badge-best-pop,
+.badge-best {
+  transform: scale(0.6);
+  opacity: 0;
+  transition: transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 300ms ease;
+}
+
+.is-visible .badge-best-pop,
+.is-revealed .badge-best-pop,
+.is-visible .badge-best,
+.is-revealed .badge-best,
+.badge-best-pop.is-visible,
+.badge-best-pop.is-revealed {
+  transform: scale(1) !important;
+  opacity: 1 !important;
+}
+
+/* ==========================================================================
+   7. Hero On-Load Sequences
+   Heading, subtext and CTA fade up in sequence on load.
+   Hero image slowly scales 1.1 to 1 over 1.4s.
+   ========================================================================== */
+@keyframes hero-load-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-img-settle {
+  from {
+    transform: scale(1.1);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.hero-load-1 {
+  animation: hero-load-fade-up 750ms var(--ease) 80ms both;
+}
+
+.hero-load-2 {
+  animation: hero-load-fade-up 750ms var(--ease) 200ms both;
+}
+
+.hero-load-3 {
+  animation: hero-load-fade-up 750ms var(--ease) 320ms both;
+}
+
+.hero-load-4 {
+  animation: hero-load-fade-up 750ms var(--ease) 440ms both;
+}
+
+.hero-img-settle {
+  animation: hero-img-settle 1400ms var(--ease) 100ms both;
+}
+
+/* ==========================================================================
+   8. Section Transitions, Dividers & Progress Bar
+   ========================================================================== */
+#scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background-color: var(--accent);
+  z-index: 9999;
+  pointer-events: none;
+  transition: width 100ms linear;
+}
+
+/* Soft slanted dividers in navy/border tint */
+.section-divider-slant-top {
+  clip-path: polygon(0 3.5vw, 100% 0, 100% 100%, 0 100%);
+  margin-top: -3vw;
+}
+
+.section-divider-slant-bottom {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3.5vw), 0 100%);
+  margin-bottom: -3vw;
+}
+
+/* Anchor links smooth scroll offset matching sticky header */
+[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+/* ==========================================================================
+   9. Desktop Hover Effects (@media (hover: hover) and (pointer: fine))
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  /* Cards lift, shadow and gold border */
+  .card {
+    transition: transform 250ms var(--ease), box-shadow 250ms var(--ease), border-color 250ms var(--ease);
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 28px rgba(15, 42, 74, 0.16);
+    border-color: var(--accent);
+  }
+
+  /* Card image zoom */
+  .card-image-wrapper {
+    overflow: hidden;
+  }
+
+  .card-image {
+    transition: transform 400ms var(--ease);
+  }
+
+  .card:hover .card-image {
+    transform: scale(1.05);
+  }
+
+  /* Icons inside cards and info tiles: slight rotate (6deg) and scale 1.1 */
+  .card:hover .card-icon-box svg,
+  .card:hover .card-meta svg,
+  .info-tile:hover svg {
+    transform: scale(1.1) rotate(6deg);
+    transition: transform 300ms var(--ease);
+  }
+
+  /* Primary navy button with white text #ffffff */
+  .btn-primary-navy {
+    background-color: var(--primary);
+    color: #FFFFFF !important;
+    transition: background-color 250ms var(--ease), color 250ms var(--ease), transform 200ms var(--ease), box-shadow 250ms var(--ease);
+  }
+
+  .btn-primary-navy:hover {
+    background-color: var(--primary-hover);
+    color: #FFFFFF !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(15, 42, 74, 0.35);
+  }
+
+  /* Gold accent CTA button with crisp white text #ffffff and brand navy background */
+  .btn-accent-gold {
+    background-color: var(--primary) !important;
+    color: #FFFFFF !important;
+    border: 1.5px solid var(--accent);
+    transition: background-color 250ms var(--ease), color 250ms var(--ease), box-shadow 250ms var(--ease), transform 200ms var(--ease);
+  }
+
+  .btn-accent-gold:hover {
+    background-color: var(--primary-hover) !important;
+    color: #FFFFFF !important;
+    border-color: var(--accent-hover);
+    box-shadow: 0 0 0 4px rgba(212, 160, 23, 0.25), 0 4px 14px rgba(15, 42, 74, 0.25);
+    transform: translateY(-2px);
+  }
+
+  /* Shine sweep on gold CTA buttons */
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-shine::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -120%;
+    width: 60%;
+    height: 200%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.45),
+      transparent
+    );
+    transform: rotate(25deg);
+    pointer-events: none;
+    transition: none;
+  }
+
+  .btn-shine:hover::after {
+    left: 150%;
+    transition: left 750ms ease;
+  }
+
+  /* Links: underline grows from left to right using background-size transition */
+  .link-underline-grow {
+    background-image: linear-gradient(var(--accent-hover), var(--accent-hover));
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 2px;
+    transition: background-size 300ms var(--ease), color 250ms ease;
+  }
+
+  .link-underline-grow:hover {
+    background-size: 100% 2px;
+    color: var(--accent-hover);
+  }
+
+  /* Nav links: gold underline slides in from center */
+  .nav-link-center {
+    position: relative;
+  }
+
+  .nav-link-center::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background-color: var(--accent);
+    transition: width 280ms var(--ease);
+  }
+
+  .nav-link-center:hover::after {
+    width: 100%;
+  }
+
+  /* Footer social and contact icons: lift 3px with gold color */
+  .footer-icon-lift {
+    transition: transform 250ms var(--ease), color 250ms ease;
+  }
+
+  .footer-icon-lift:hover {
+    transform: translateY(-3px);
+    color: var(--accent) !important;
+  }
+}
+
+/* ==========================================================================
+   10. Touch Devices Press Feedback
+   ========================================================================== */
+@media (hover: none) or (pointer: coarse) {
+  button:active,
+  a:active,
+  .card:active {
+    transform: scale(0.97) !important;
+    transition: transform 120ms ease !important;
+  }
+}
+
+/* ==========================================================================
+   11. Accessibility: Prefers-Reduced-Motion
+   Disable all transforms, parallax, counters, and shine effects.
+   Show every element immediately with opacity 1.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal,
+  .reveal-up,
+  .reveal-left,
+  .reveal-right,
+  .reveal-zoom,
+  .reveal-fade,
+  .reveal-image,
+  .card-grid-reveal > .card,
+  .compare-row-reveal,
+  .gold-accent-line,
+  .badge-best-pop {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .btn-shine::after {
+    display: none !important;
+  }
+
+  .parallax-bg {
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   12. Home Page Hero Redesign: Colored Background, Curve Edge, Animations
+   ========================================================================== */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--primary);
+  min-height: 94dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 110px;
+  padding-bottom: 100px;
+}
+
+@media (min-width: 1280px) {
+  .hero {
+    min-height: 96dvh;
+    padding-top: 120px;
+    padding-bottom: 110px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .hero {
+    min-height: auto;
+    padding: 88px 0 110px;
+  }
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: var(--primary);
+  background-image:
+    radial-gradient(circle at 80% 20%, rgba(212, 160, 23, 0.18), transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(255, 255, 255, 0.06), transparent 40%),
+    radial-gradient(rgba(255, 255, 255, 0.06) 1.5px, transparent 1.5px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+  background-position: 0 0, 0 0, 0 0;
+  z-index: 1;
+}
+
+@keyframes hero-drift-updown {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -20px, 0);
+  }
+}
+
+.hero-circle-1 {
+  position: absolute;
+  top: 10%;
+  right: 5%;
+  width: 460px;
+  height: 460px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(212, 160, 23, 0.15) 0%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+  animation: hero-drift-updown 8s infinite alternate ease-in-out;
+  z-index: 2;
+}
+
+.hero-circle-2 {
+  position: absolute;
+  bottom: 15%;
+  left: -5%;
+  width: 360px;
+  height: 360px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+  filter: blur(50px);
+  pointer-events: none;
+  animation: hero-drift-updown 9.5s infinite alternate-reverse ease-in-out;
+  z-index: 2;
+}
+
+.hero-circle-3 {
+  position: absolute;
+  top: 50%;
+  left: 30%;
+  width: 280px;
+  height: 280px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(212, 160, 23, 0.10) 0%, transparent 70%);
+  filter: blur(45px);
+  pointer-events: none;
+  animation: hero-drift-updown 8.5s infinite alternate ease-in-out 1.2s;
+  z-index: 2;
+}
+
+.hero-curve {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: clamp(60px, 9vw, 130px);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.hero-title {
+  color: #FFFFFF;
+  font-size: clamp(34px, 5.5vw, 62px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+html.js .hero-word {
+  display: inline-block;
+  transform: translate3d(0, 110%, 0);
+  opacity: 0;
+  transition: transform 650ms var(--ease), opacity 650ms var(--ease);
+  will-change: transform, opacity;
+}
+
+html.js .hero-word.is-revealed,
+html:not(.js) .hero-word {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.gold-draw-underline {
+  position: relative;
+  display: inline-block;
+  color: var(--accent);
+}
+
+.gold-draw-underline::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: var(--accent);
+  border-radius: 9999px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 700ms var(--ease) 600ms;
+}
+
+.gold-draw-underline.is-revealed::after,
+html:not(.js) .gold-draw-underline::after {
+  transform: scaleX(1);
+}
+
+.hero-rotator {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5em;
+  overflow: hidden;
+}
+
+.hero-rotator-item {
+  display: inline-block;
+  transition: transform 300ms var(--ease), opacity 300ms var(--ease);
+}
+
+.hero-rotator-item.is-entering {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.hero-rotator-item.is-exiting {
+  transform: translate3d(0, -100%, 0);
+  opacity: 0;
+}
+
+.hero-media {
+  position: relative;
+  border-radius: 24px;
+  border: 6px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  transition: transform 900ms var(--ease), opacity 900ms var(--ease);
+  aspect-ratio: 16 / 11;
+  max-height: clamp(420px, 56vh, 540px);
+  width: 100%;
+}
+
+@media (max-width: 1023px) {
+  .hero-media {
+    aspect-ratio: 16 / 10;
+    max-height: 440px;
+  }
+}
+
+html.js .hero-media-wrapper {
+  transform: translate3d(80px, 0, 0) scale(1.08);
+  opacity: 0;
+  transition: transform 900ms var(--ease) 300ms, opacity 900ms var(--ease) 300ms;
+}
+
+html.js .hero-media-wrapper.is-revealed,
+html:not(.js) .hero-media-wrapper {
+  transform: translate3d(0, 0, 0) scale(1);
+  opacity: 1;
+}
+
+.hero-offset-outline {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--accent);
+  border-radius: 24px;
+  transform: translate3d(18px, 18px, 0);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.85;
+}
+
+@media (max-width: 640px) {
+  .hero-offset-outline {
+    display: none;
+  }
+}
+
+@keyframes hero-float-1 {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes hero-float-2 {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 10px, 0);
+  }
+}
+
+.hero-float-card {
+  position: absolute;
+  z-index: 20;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 14px;
+  color: #FFFFFF;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.hero-float-card-1 {
+  animation: hero-float-1 5s infinite alternate ease-in-out;
+}
+
+.hero-float-card-2 {
+  animation: hero-float-2 6.5s infinite alternate ease-in-out;
+}
+
+.hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+@media (max-width: 640px) {
+  .hero-stats {
+    gap: 0.75rem;
+  }
+}
+
+.hero-search-card {
+  background: var(--surface, #FFFFFF);
+  border-radius: 14px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.hero a:focus-visible,
+.hero button:focus-visible,
+.hero select:focus-visible,
+.hero input:focus-visible {
+  outline: 3px solid var(--accent) !important;
+  outline-offset: 3px !important;
+}
+
+html:not(.js) .hero-fade-item {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-circle-1,
+  .hero-circle-2,
+  .hero-circle-3,
+  .hero-float-card-1,
+  .hero-float-card-2,
+  html.js .hero-word,
+  html.js .hero-media-wrapper,
+  .gold-draw-underline::after,
+  .hero-rotator-item {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   13. TextType Animation Component Styles
+   ========================================================================== */
+.text-type-container {
+  display: inline-flex;
+  align-items: baseline;
+  position: relative;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.text-type-text {
+  display: inline;
+  color: var(--text-type-color, inherit);
+  transition: color 0.3s ease;
+}
+
+.text-type-char {
+  display: inline-block;
+}
+
+.text-type-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  line-height: 1;
+  vertical-align: baseline;
+  user-select: none;
+  pointer-events: none;
+  animation: text-type-blink 0.9s infinite ease-in-out;
+}
+
+.text-type-cursor.cursor-glide {
+  transition: transform 0.08s ease-out;
+}
+
+.text-type-cursor.cursor-bar {
+  width: 2.5px;
+  height: 0.95em;
+  background-color: var(--text-type-color, var(--primary));
+  border-radius: 1px;
+}
+
+.text-type-cursor.cursor-underscore {
+  width: 0.6em;
+  height: 3px;
+  background-color: var(--text-type-color, var(--primary));
+  vertical-align: bottom;
+}
+
+.text-type-cursor.cursor-block {
+  width: 0.55em;
+  height: 1em;
+  background-color: var(--text-type-color, var(--primary));
+  opacity: 0.7;
+}
+
+@keyframes text-type-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-type-cursor {
+    animation: none;
+    opacity: 1;
+  }
+}

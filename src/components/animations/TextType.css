@@ -1,0 +1,68 @@
+.text-type-container {
+  display: inline-flex;
+  align-items: baseline;
+  position: relative;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.text-type-text {
+  display: inline;
+  color: var(--text-type-color, inherit);
+  transition: color 0.3s ease;
+}
+
+.text-type-char {
+  display: inline-block;
+}
+
+.text-type-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  line-height: 1;
+  vertical-align: baseline;
+  user-select: none;
+  pointer-events: none;
+  animation: text-type-blink 0.9s infinite ease-in-out;
+}
+
+.text-type-cursor.cursor-glide {
+  transition: transform 0.08s ease-out;
+}
+
+.text-type-cursor.cursor-bar {
+  width: 2.5px;
+  height: 0.95em;
+  background-color: var(--text-type-color, var(--primary));
+  border-radius: 1px;
+}
+
+.text-type-cursor.cursor-underscore {
+  width: 0.6em;
+  height: 3px;
+  background-color: var(--text-type-color, var(--primary));
+  vertical-align: bottom;
+}
+
+.text-type-cursor.cursor-block {
+  width: 0.55em;
+  height: 1em;
+  background-color: var(--text-type-color, var(--primary));
+  opacity: 0.7;
+}
+
+@keyframes text-type-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-type-cursor {
+    animation: none;
+    opacity: 1;
+  }
+}

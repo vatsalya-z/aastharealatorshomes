@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" fill="none" width="100%" height="100%">
+  <!-- Aastha Realators Homes - Dark Theme / Light Backgrounds -->
+  <g id="mark" transform="translate(4, 6)">
+    <!-- Architectural Diamond Monogram with Golden Roof & Towers -->
+    <defs>
+      <linearGradient id="arh-grad-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#4c2578" />
+        <stop offset="100%" stop-color="#2a0d4c" />
+      </linearGradient>
+      <linearGradient id="arh-gold-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#d4af37" />
+        <stop offset="100%" stop-color="#b8860b" />
+      </linearGradient>
+    </defs>
+    
+    <!-- Outer Shield / Precision Geometry -->
+    <path d="M26 2 L50 20 L50 48 L26 48 L2 48 L2 20 Z" fill="url(#arh-grad-dark)" />
+    
+    <!-- Stylized Modern Roofline / Architectural Peak "A" -->
+    <path d="M26 6 L44 20 L38 20 L26 10 L14 20 L8 20 Z" fill="url(#arh-gold-dark)" />
+    
+    <!-- Building Tier Silhouette inside -->
+    <rect x="18" y="22" width="6" height="20" rx="1" fill="#ffffff" fill-opacity="0.9" />
+    <rect x="28" y="16" width="7" height="26" rx="1" fill="#ffffff" fill-opacity="0.95" />
+    <rect x="10" y="27" width="5" height="15" rx="1" fill="#ffffff" fill-opacity="0.75" />
+    <path d="M26 48 L26 42 L31 42 L31 48 Z" fill="url(#arh-gold-dark)" />
+  </g>
+
+  <!-- Typography -->
+  <g transform="translate(68, 12)">
+    <!-- Brand Primary Name -->
+    <text x="0" y="24" font-family="'Plus Jakarta Sans', Inter, -apple-system, sans-serif" font-size="21" font-weight="800" letter-spacing="-0.02em" fill="#1b0e33">
+      AASTHA
+    </text>
+    <text x="96" y="24" font-family="'Plus Jakarta Sans', Inter, -apple-system, sans-serif" font-size="21" font-weight="500" letter-spacing="-0.02em" fill="#4c2578">
+      REALATORS
+    </text>
+    
+    <!-- Subtitle: Homes & Property Solutions -->
+    <text x="1" y="39" font-family="'Plus Jakarta Sans', Inter, -apple-system, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.28em" fill="#b8860b">
+      HOMES
+    </text>
+    <line x1="58" y1="36" x2="238" y2="36" stroke="#e6def3" stroke-width="1" />
+  </g>
+</svg>

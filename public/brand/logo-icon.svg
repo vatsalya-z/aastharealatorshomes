@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" width="100%" height="100%">
+  <!-- Aastha Realators Homes - Compact Icon Favicon -->
+  <defs>
+    <linearGradient id="arh-icon-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4c2578" />
+      <stop offset="100%" stop-color="#2a0d4c" />
+    </linearGradient>
+    <linearGradient id="arh-icon-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5d77f" />
+      <stop offset="100%" stop-color="#d4af37" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Outer Rounded Square -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#arh-icon-bg)" />
+  
+  <!-- Roofline / Architectural Peak "A" -->
+  <path d="M32 9 L54 26 L46 26 L32 15 L18 26 L10 26 Z" fill="url(#arh-icon-gold)" />
+  
+  <!-- Architectural Tower Silhouette -->
+  <rect x="22" y="28" width="8" height="24" rx="1.5" fill="#ffffff" fill-opacity="0.9" />
+  <rect x="34" y="21" width="9" height="31" rx="1.5" fill="#ffffff" fill-opacity="1" />
+  <rect x="13" y="34" width="6" height="18" rx="1.5" fill="#ffffff" fill-opacity="0.75" />
+  <path d="M32 54 L32 46 L38 46 L38 54 Z" fill="url(#arh-icon-gold)" />
+</svg>
