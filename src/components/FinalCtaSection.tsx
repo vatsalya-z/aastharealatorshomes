@@ -37,18 +37,20 @@ export function FinalCtaSection() {
         <div className="reveal-up mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row" data-delay="240">
           <Link
             href="/properties"
-            className="btn-accent-gold btn-shine inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-full px-8 py-3.5 text-sm font-semibold text-white shadow-xs active:scale-97"
+            className="btn-accent-gold btn-shine inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-full px-8 py-3.5 text-sm font-bold text-white shadow-xs active:scale-97 cursor-pointer"
+            style={{ backgroundColor: "#0F2A4A", color: "#FFFFFF" }}
           >
-            <span>Explore Properties</span>
-            <IconArrowRight className="h-4 w-4" aria-hidden="true" />
+            <span style={{ color: "#FFFFFF" }}>Explore Properties</span>
+            <IconArrowRight className="h-4 w-4 text-white" aria-hidden="true" style={{ color: "#FFFFFF" }} />
           </Link>
 
           <Link
             href="/contact"
-            className="inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-white/40 bg-white/10 px-8 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-200 hover:bg-primary-hover hover:text-white active:scale-97"
+            className="inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-white/50 bg-white/15 px-8 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition-all duration-200 hover:bg-white/25 active:scale-97 cursor-pointer"
+            style={{ color: "#FFFFFF" }}
           >
-            <IconPhone className="h-4 w-4" aria-hidden="true" />
-            <span>Contact Us</span>
+            <IconPhone className="h-4 w-4 text-accent" aria-hidden="true" />
+            <span style={{ color: "#FFFFFF" }}>Contact Us</span>
           </Link>
         </div>
       </div>

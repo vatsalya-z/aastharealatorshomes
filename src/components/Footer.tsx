@@ -18,7 +18,6 @@ const QUICK_LINKS = [
   { label: "Real Estate Blog", href: "/blog" },
   { label: "About Us", href: "/about" },
   { label: "Contact Us", href: "/contact" },
-  { label: "FAQs", href: "/#faq" },
 ];
 
 export function Footer() {
@@ -91,12 +90,10 @@ export function Footer() {
                 <li key={loc.id}>
                   <Link
                     href={`/locations/${loc.id}`}
-                    className="flex items-center justify-between text-white/80 transition-colors hover:text-accent link-underline-grow"
+                    className="flex items-center justify-between text-white/80 transition-colors hover:text-accent "
                   >
-                    <span>{loc.name}</span>
-                    <span className="text-xs text-white/50">
-                      {loc.propertyCount}
-                    </span>
+                    <span>{loc.name} </span>
+                    
                   </Link>
                 </li>
               ))}
@@ -165,9 +162,22 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-8 text-xs text-white/60 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-8 text-xs text-white/70 sm:flex-row">
           <p>&copy; 2026 {BRAND_INFO.name}. All rights reserved.</p>
-          <p>Find Your Dream Home with Aastha Realators Homes</p>
+          <p className="text-center">
+            Design And Developed By -{" "}
+            <a
+              href="https://www.zoomdigital.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-accent hover:text-accent-hover hover:underline transition-colors"
+            >
+              Zoom Digital
+            </a>
+          </p>
+          <p className="hidden md:block text-right">
+            Find Your Dream Home with Aastha Realators Homes
+          </p>
         </div>
       </div>
     </footer>

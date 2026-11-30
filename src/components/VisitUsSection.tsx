@@ -9,9 +9,10 @@ import {
   IconMail,
   IconMapPin,
   IconPhone,
-  IconWhatsApp,
+  IconWhatsAppColor,
 } from "@/components/Icons";
 import { BRAND_INFO, FEATURED_PROPERTIES } from "@/data/homepage";
+import { FaWhatsapp } from "react-icons/fa6";
 
 interface VisitUsSectionProps {
   id?: string;
@@ -42,14 +43,63 @@ export function VisitUsSection({
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [whatsappRedirectUrl, setWhatsappRedirectUrl] = useState<string | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (activeStep === 1) {
       setActiveStep(2);
-    } else {
-      setSubmitted(true);
+      return;
     }
+
+    if (!fullName.trim() || !phone.trim()) {
+      return;
+    }
+
+    // Format rich WhatsApp message with all information filled
+    const lines = [
+      `New Site Visit & Consultation Request — Aastha Realators Homes`,
+      `━━━━━━━━━━━━━━━━━━━━`,
+      `👤 Name: ${fullName.trim()}`,
+      `📞 Phone: ${phone.trim()}`,
+      `🏢 Selected Project: ${selectedProperty}`,
+      `📐 Configuration: ${config}`,
+      `📅 Preferred Date: ${visitDate}`,
+      `⏰ Time Slot: ${timeSlot}`,
+      `👥 Visitors: ${visitors}`,
+      `🚗 Cab Pick & Drop: ${cabNeeded}`,
+      `━━━━━━━━━━━━━━━━━━━━`,
+      `Please confirm my site visit booking and arrange complimentary cab assistance.`,
+    ].join("\n");
+
+    const whatsappUrl = `https://wa.me/919891321123?text=${encodeURIComponent(lines)}`;
+    setWhatsappRedirectUrl(whatsappUrl);
+    setSubmitted(true);
+
+    // Save lead to backend
+    fetch("/api/enquiry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: fullName.trim(),
+        phone: phone.trim(),
+        message: `Site visit request for ${selectedProperty} (${config}) on ${visitDate} at ${timeSlot}. Visitors: ${visitors}. Cab: ${cabNeeded}.`,
+        propertyName: selectedProperty,
+        source: "visit_us_section",
+      }),
+    }).catch(() => {});
+
+    // Redirect automatically to WhatsApp
+    setTimeout(() => {
+      try {
+        const newTab = window.open(whatsappUrl, "_blank");
+        if (!newTab || newTab.closed || typeof newTab.closed === "undefined") {
+          window.location.href = whatsappUrl;
+        }
+      } catch {
+        window.location.href = whatsappUrl;
+      }
+    }, 400);
   };
 
   const whatsappHref = `https://wa.me/919891321123?text=${encodeURIComponent(
@@ -185,10 +235,10 @@ export function VisitUsSection({
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary text-white border border-accent px-4 py-3 text-xs font-semibold tracking-wider uppercase shadow-xs transition-all duration-200 hover:bg-primary-hover active:scale-95"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white/10 hover:bg-emerald-600/30 text-white border border-emerald-500/40 px-4 py-3 text-xs font-semibold tracking-wider uppercase shadow-xs transition-all duration-200 active:scale-95 cursor-pointer"
               >
-                <IconWhatsApp className="h-4 w-4 text-accent" aria-hidden="true" />
-                WhatsApp
+                <IconWhatsAppColor className="h-6 w-6 shrink-0" aria-hidden="true" />
+                <span>WhatsApp</span>
               </a>
             </div>
           </div>
@@ -220,56 +270,81 @@ export function VisitUsSection({
                 <button
                   type="button"
                   onClick={() => setActiveStep(1)}
-                  className={`flex-1 rounded-xl py-2.5 text-xs font-bold tracking-wide transition-all ${
+                  className={`flex-1 rounded-xl py-2.5 text-xs font-bold tracking-wide transition-all cursor-pointer ${
                     activeStep === 1
-                      ? "bg-primary text-primary-foreground shadow-xs"
+                      ? "bg-primary text-white shadow-xs"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
+                  style={activeStep === 1 ? { backgroundColor: "#0F2A4A", color: "#FFFFFF" } : {}}
                 >
-                  <span className="mr-1.5 inline-flex h-5 w-5 items-center justify-center rounded-full bg-white/20 text-[10px]">
+                  <span className={`mr-1.5 inline-flex h-5 w-5 items-center justify-center rounded-full text-[10px] ${
+                    activeStep === 1 ? "bg-white/20 text-white" : "bg-primary/20 text-primary"
+                  }`}>
                     1
                   </span>
-                  Visit &amp; Property
+                  <span style={activeStep === 1 ? { color: "#FFFFFF" } : {}}>Visit &amp; Property</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setActiveStep(2)}
-                  className={`flex-1 rounded-xl py-2.5 text-xs font-bold tracking-wide transition-all ${
+                  className={`flex-1 rounded-xl py-2.5 text-xs font-bold tracking-wide transition-all cursor-pointer ${
                     activeStep === 2
-                      ? "bg-primary text-primary-foreground shadow-xs"
+                      ? "bg-primary text-white shadow-xs"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
+                  style={activeStep === 2 ? { backgroundColor: "#0F2A4A", color: "#FFFFFF" } : {}}
                 >
-                  <span className="mr-1.5 inline-flex h-5 w-5 items-center justify-center rounded-full bg-primary/20 text-[10px] text-primary">
+                  <span className={`mr-1.5 inline-flex h-5 w-5 items-center justify-center rounded-full text-[10px] ${
+                    activeStep === 2 ? "bg-white/20 text-white" : "bg-primary/20 text-primary"
+                  }`}>
                     2
                   </span>
-                  Buyer Details
+                  <span style={activeStep === 2 ? { color: "#FFFFFF" } : {}}>Buyer Details</span>
                 </button>
               </div>
 
               {/* Form Content */}
               {submitted ? (
-                <div className="my-10 rounded-2xl border border-primary/20 bg-primary/5 p-8 text-center">
-                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
-                    <IconCheckCircle className="h-8 w-8 text-primary" />
+                <div className="my-10 rounded-2xl border border-primary/20 bg-primary/5 p-8 text-center space-y-4">
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-600 text-white shadow-md">
+                    <IconCheckCircle className="h-8 w-8 text-white" />
                   </div>
-                  <h4 className="mt-4 text-xl font-bold text-foreground">
-                    Consultation Request Confirmed!
-                  </h4>
-                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                    Thank you, <strong>{fullName || "Homebuyer"}</strong>. Our dedicated NCR property advisor will reach out at <strong>{phone || BRAND_INFO.phone}</strong> to confirm your site tour itinerary for <strong>{selectedProperty}</strong> on <strong>{visitDate}</strong>.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSubmitted(false);
-                      setActiveStep(1);
-                    }}
-                    className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
-                  >
-                    Schedule Another Consultation
-                  </button>
+                  <div>
+                    <h4 className="text-xl font-bold text-foreground">
+                      Consultation Request Confirmed!
+                    </h4>
+                    <p className="mt-2 text-sm text-muted-foreground leading-relaxed max-w-md mx-auto">
+                      Thank you, <strong>{fullName || "Homebuyer"}</strong>. Opening WhatsApp with all your site visit itinerary details. If WhatsApp did not open automatically, please click below:
+                    </p>
+                  </div>
+
+                  {whatsappRedirectUrl && (
+                    <div className="pt-2">
+                      <a
+                        href={whatsappRedirectUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-6 py-3 shadow-md transition-all active:scale-95 cursor-pointer"
+                      >
+                        <FaWhatsapp className="w-4 h-4 text-white" />
+                        <span>Open in WhatsApp</span>
+                      </a>
+                    </div>
+                  )}
+
+                  <div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSubmitted(false);
+                        setActiveStep(1);
+                      }}
+                      className="mt-2 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-primary-hover cursor-pointer"
+                    >
+                      Schedule Another Consultation
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="mt-6 space-y-4">
@@ -379,10 +454,11 @@ export function VisitUsSection({
                       <div className="pt-3">
                         <button
                           type="submit"
-                          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary text-white border border-accent px-6 py-3.5 text-sm font-semibold shadow-xs transition-all duration-200 hover:bg-primary-hover hover:-translate-y-0.5 active:scale-[0.99]"
+                          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary text-white border border-accent px-6 py-3.5 text-sm font-bold shadow-xs transition-all duration-200 hover:bg-primary-hover hover:-translate-y-0.5 active:scale-[0.99] cursor-pointer"
+                          style={{ backgroundColor: "#0F2A4A", color: "#FFFFFF" }}
                         >
-                          Continue to Buyer Details
-                          <IconArrowRight className="h-4 w-4 text-white" />
+                          <span style={{ color: "#FFFFFF" }}>Continue to Buyer Details</span>
+                          <IconArrowRight className="h-4 w-4 text-white" style={{ color: "#FFFFFF" }} />
                         </button>
                       </div>
                     </>
@@ -434,16 +510,18 @@ export function VisitUsSection({
                         <button
                           type="button"
                           onClick={() => setActiveStep(1)}
-                          className="min-h-12 rounded-full border border-primary bg-primary text-white px-6 py-3 text-sm font-semibold transition-colors hover:bg-primary-hover"
+                          className="min-h-12 rounded-full border border-primary bg-primary text-white px-6 py-3 text-sm font-bold transition-colors hover:bg-primary-hover cursor-pointer"
+                          style={{ backgroundColor: "#0F2A4A", color: "#FFFFFF" }}
                         >
-                          ← Back
+                          <span style={{ color: "#FFFFFF" }}>← Back</span>
                         </button>
                         <button
                           type="submit"
-                          className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-primary text-white border border-accent px-6 py-3.5 text-sm font-semibold shadow-xs transition-all duration-200 hover:bg-primary-hover hover:-translate-y-0.5 active:scale-[0.99]"
+                          className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-primary text-white border border-accent px-6 py-3.5 text-sm font-bold shadow-xs transition-all duration-200 hover:bg-primary-hover hover:-translate-y-0.5 active:scale-[0.99] cursor-pointer"
+                          style={{ backgroundColor: "#0F2A4A", color: "#FFFFFF" }}
                         >
-                          Confirm Free Site Tour &amp; Price Sheet
-                          <IconArrowRight className="h-4 w-4 text-white" />
+                          <span style={{ color: "#FFFFFF" }}>Confirm Free Site Tour &amp; Price Sheet</span>
+                          <IconArrowRight className="h-4 w-4 text-white" style={{ color: "#FFFFFF" }} />
                         </button>
                       </div>
                     </>

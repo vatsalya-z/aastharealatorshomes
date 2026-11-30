@@ -4,7 +4,7 @@ import { getAllBlogs, BLOG_CATEGORIES } from "@/data/blogs";
 import { getAllLocations } from "@/data/locations";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://aastharealatorshomes.com";
+  const baseUrl = "https://www.aastharealatorshomes.com";
   const buildDate = new Date("2026-11-28T00:00:00.000Z");
   const staticRoutes: MetadataRoute.Sitemap = [
     {

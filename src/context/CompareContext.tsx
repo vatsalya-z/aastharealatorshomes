@@ -39,11 +39,12 @@ export function CompareProvider({ children }: { children: React.ReactNode }) {
       if (stored !== null) {
         const parsed = JSON.parse(stored);
         if (Array.isArray(parsed)) {
-          setSelectedSlugs(
-            parsed
-              .filter((slug: string) => ALL_PROPERTIES.some((p) => p.slug === slug))
-              .slice(0, MAX_COMPARE_COUNT)
-          );
+          const valid = parsed
+            .filter((slug: string) => ALL_PROPERTIES.some((p) => p.slug === slug))
+            .slice(0, MAX_COMPARE_COUNT);
+          setTimeout(() => {
+            setSelectedSlugs(valid);
+          }, 0);
         }
       }
     } catch (e) {

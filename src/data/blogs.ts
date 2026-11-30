@@ -209,7 +209,7 @@ Explore our comprehensive catalog of [all 54+ verified NCR properties](/properti
     dateModified: "2026-11-28T14:00:00Z",
     readTime: "8 min read",
     author: "Aastha Realators Advisory Desk",
-    coverImage: "/images/properties/eldeco-7peaks-residences_cover_properties-eldeco7peaks-cover.jpg",
+    coverImage: "/images/properties/eldeco-7peaks-residences_cover_properties-7peaks-cover.jpg",
     coverImageAlt: "Modern residential high-rise architecture in Greater Noida West",
     excerpt: "Greater Noida West is evolving into NCR's top residential hotspot. Analyze sector connectivity, upcoming Aqua Line metro extension, and verified property benchmarks.",
     tableOfContents: [
@@ -306,7 +306,7 @@ Explore all verified [Greater Noida West property listings](/properties?city=Gre
     dateModified: "2026-11-28T14:00:00Z",
     readTime: "7 min read",
     author: "Aastha Realators Advisory Desk",
-    coverImage: "/images/properties/crc-the-peridona_cover_properties-theperidona-cover.jpg",
+    coverImage: "/images/properties/crc-the-peridona_cover_properties-peridona-cover.jpg",
     coverImageAlt: "Exclusive golf-view residences and serene landscaping in Jaypee Greens Greater Noida",
     excerpt: "Greater Noida East offers open green landscapes, golf-course living at Jaypee Greens, and DMIC industrial growth. Explore top residential addresses and market values.",
     tableOfContents: [
@@ -600,8 +600,8 @@ Explore our full catalog of [Ghaziabad verified properties](/properties?city=Gha
     dateModified: "2026-11-28T14:00:00Z",
     readTime: "8 min read",
     author: "Aastha Realators Advisory Desk",
-    coverImage: "/images/about-boardroom.jpg",
-    coverImageAlt: "Real estate consultation table comparing property blueprints and investment options",
+    coverImage: "/images/blog-construction-vs-ready.jpg",
+    coverImageAlt: "Under-construction versus ready-to-move luxury apartments in Delhi NCR",
     excerpt: "Choosing between ready-to-move, under-construction, and pre-launch flats? Evaluate pricing gaps, GST implications, construction timelines, and legal safety nets in NCR.",
     tableOfContents: [
       { id: "comparison-overview", title: "The Great Homebuyer Dilemma in Delhi NCR" },
@@ -716,8 +716,8 @@ Use our [Compare Properties Tool](/compare) to evaluate ready vs under-construct
     dateModified: "2026-11-28T14:00:00Z",
     readTime: "8 min read",
     author: "Aastha Realators Advisory Desk",
-    coverImage: "/images/about-cta-comparison.jpg",
-    coverImageAlt: "Digital property verification, UP RERA portal search, and compliance checklist",
+    coverImage: "/images/blog-rera-verification.jpg",
+    coverImageAlt: "UP-RERA project legal approval and verification blueprints guide",
     excerpt: "Never buy a flat in NCR without checking UP RERA. Follow this step-by-step portal guide to verify builder credentials, sanctioned layouts, and escrow bank accounts.",
     tableOfContents: [
       { id: "what-is-rera", title: "Understanding UP RERA and Homebuyer Protections" },
@@ -831,8 +831,8 @@ Explore our curated database of [all 54+ verified UP RERA properties](/propertie
     dateModified: "2026-11-28T14:00:00Z",
     readTime: "7 min read",
     author: "Aastha Realators Advisory Desk",
-    coverImage: "/images/about-ncr-community.jpg",
-    coverImageAlt: "Financial planning and home loan calculations for buying residential property in NCR",
+    coverImage: "/images/blog-home-loan-planning.jpg",
+    coverImageAlt: "Financial planning, home loan EMI calculations, and apartment purchase documentation",
     excerpt: "The base property price is only part of the story. Calculate stamp duty, registry costs, GST, IFMS, and home loan eligibility to avoid financial surprises.",
     tableOfContents: [
       { id: "beyond-base-price", title: "The True Cost of Homeownership in Uttar Pradesh" },
@@ -940,8 +940,8 @@ Before committing to a project, explore budget-friendly verified communities suc
     dateModified: "2026-11-28T14:00:00Z",
     readTime: "7 min read",
     author: "Aastha Realators Advisory Desk",
-    coverImage: "/images/properties/sobha-aurum_cover_properties-aurum-cover.jpg",
-    coverImageAlt: "High-quality architectural construction and premium developer craftsmanship in Greater Noida",
+    coverImage: "/images/blog-builder-reputation.jpg",
+    coverImageAlt: "Evaluating developer track records, project delivery timelines, and UP RERA audits in Delhi NCR",
     excerpt: "A fancy sales lounge does not guarantee timely possession. Learn how to verify a developer's financial solvency, past project handover history, and UP RERA litigation record.",
     tableOfContents: [
       { id: "developer-risk", title: "Why Builder Due Diligence is Paramount in Delhi NCR" },
@@ -1035,8 +1035,8 @@ Explore our curated portfolio of [vetted properties from top developers](/proper
     dateModified: "2026-11-29T14:00:00Z",
     readTime: "7 min read",
     author: "Aastha Realators Advisory Desk",
-    coverImage: "/images/about-hero.png",
-    coverImageAlt: "Modern laptop interface comparing two residential NCR properties side-by-side with architectural model",
+    coverImage: "/images/blog-compare-properties.jpg",
+    coverImageAlt: "Smart methodology to compare NCR luxury properties side by side",
     excerpt: "Comparing flats based solely on price-per-square-foot can be misleading. Discover how to evaluate carpet area efficiency, elevator density, and true transit distance side-by-side.",
     tableOfContents: [
       { id: "comparison-trap", title: "The Flaw in Comparing Properties Solely by Price" },

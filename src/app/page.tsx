@@ -26,13 +26,13 @@ export const metadata: Metadata = {
     "UP-RERA verified real estate agents",
   ],
   alternates: {
-    canonical: "https://aastharealatorshomes.com",
+    canonical: "https://www.aastharealatorshomes.com",
   },
   openGraph: {
     title: "Aastha Realators Homes | Find & Compare Verified NCR Properties",
     description:
       "Explore vetted residential projects with transparent pricing, live inventory, and objective side-by-side comparison across Delhi NCR.",
-    url: "https://aastharealatorshomes.com",
+    url: "https://www.aastharealatorshomes.com",
     siteName: "Aastha Realators Homes",
     images: [
       {

@@ -178,20 +178,23 @@ export function PropertySelectorModal({
               <IconFilter className="h-3.5 w-3.5" />
               Corridor:
             </span>
-            {CORRIDORS.map((corridor) => (
-              <button
-                key={corridor}
-                type="button"
-                onClick={() => setSelectedCorridor(corridor)}
-                className={`shrink-0 rounded-full px-3.5 py-1.5 font-medium transition-all ${
-                  selectedCorridor === corridor
-                    ? "bg-primary text-white shadow-xs font-semibold"
-                    : "border border-border bg-bg text-text hover:bg-border"
-                }`}
-              >
-                {corridor}
-              </button>
-            ))}
+            {CORRIDORS.map((corridor) => {
+              const isSelected = selectedCorridor === corridor;
+              return (
+                <button
+                  key={corridor}
+                  type="button"
+                  onClick={() => setSelectedCorridor(corridor)}
+                  className={`shrink-0 rounded-full px-3.5 py-1.5 font-medium transition-all cursor-pointer border ${
+                    isSelected
+                      ? "bg-primary !text-white border-primary shadow-xs font-semibold"
+                      : "bg-slate-100 !text-slate-800 border-slate-300 hover:bg-slate-200"
+                  }`}
+                >
+                  <span className={isSelected ? "!text-white" : "!text-slate-800"}>{corridor}</span>
+                </button>
+              );
+            })}
           </div>
 
           {/* Budget Filter Pills */}
@@ -202,20 +205,23 @@ export function PropertySelectorModal({
               { id: "under150", label: "Under ₹1.5 Cr" },
               { id: "150to300", label: "₹1.5 Cr – ₹3.0 Cr" },
               { id: "above300", label: "Above ₹3.0 Cr" },
-            ].map((budget) => (
-              <button
-                key={budget.id}
-                type="button"
-                onClick={() => setPriceFilter(budget.id as typeof priceFilter)}
-                className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-medium transition-all ${
-                  priceFilter === budget.id
-                    ? "bg-primary text-white font-semibold"
-                    : "border border-border bg-surface text-muted hover:bg-bg"
-                }`}
-              >
-                {budget.label}
-              </button>
-            ))}
+            ].map((budget) => {
+              const isSelected = priceFilter === budget.id;
+              return (
+                <button
+                  key={budget.id}
+                  type="button"
+                  onClick={() => setPriceFilter(budget.id as typeof priceFilter)}
+                  className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-medium transition-all cursor-pointer border ${
+                    isSelected
+                      ? "bg-primary !text-white border-primary font-semibold"
+                      : "bg-slate-100 !text-slate-800 border-slate-300 hover:bg-slate-200"
+                  }`}
+                >
+                  <span className={isSelected ? "!text-white" : "!text-slate-800"}>{budget.label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 

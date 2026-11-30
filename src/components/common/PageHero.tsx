@@ -17,13 +17,15 @@ export interface PageHeroProps {
   description: string;
   primaryCta?: {
     label: string;
-    href: string;
+    href?: string;
+    onClick?: () => void;
     external?: boolean;
     icon?: React.ReactNode;
   };
   secondaryCta?: {
     label: string;
-    href: string;
+    href?: string;
+    onClick?: () => void;
     external?: boolean;
     icon?: React.ReactNode;
   };
@@ -178,29 +180,48 @@ export function PageHero({
             {(primaryCta || secondaryCta) && (
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1 w-full hero-load-4">
                 {primaryCta &&
-                  (primaryCta.href.startsWith("#") ? (
+                  (primaryCta.onClick ? (
+                    <button
+                      type="button"
+                      onClick={primaryCta.onClick}
+                      className={PRIMARY_CTA_CLASS}
+                    >
+                      <span>{primaryCta.label}</span>
+                      {primaryCta.icon ?? arrow}
+                    </button>
+                  ) : primaryCta.href?.startsWith("#") ? (
                     <a href={primaryCta.href} className={PRIMARY_CTA_CLASS}>
                       <span>{primaryCta.label}</span>
                       {primaryCta.icon ?? arrow}
                     </a>
                   ) : (
-                    <Link href={primaryCta.href} className={PRIMARY_CTA_CLASS}>
+                    <Link href={primaryCta.href || "#"} className={PRIMARY_CTA_CLASS}>
                       <span>{primaryCta.label}</span>
                       {primaryCta.icon ?? arrow}
                     </Link>
                   ))}
 
                 {secondaryCta &&
-                  (secondaryCta.href.startsWith("#") ||
-                    secondaryCta.href.startsWith("tel:") ||
-                    secondaryCta.href.startsWith("mailto:") ? (
+                  (secondaryCta.onClick ? (
+                    <button
+                      type="button"
+                      onClick={secondaryCta.onClick}
+                      className={secondaryCtaClass}
+                    >
+                      {secondaryCta.icon}
+                      <span>{secondaryCta.label}</span>
+                      {!secondaryCta.icon && arrow}
+                    </button>
+                  ) : secondaryCta.href?.startsWith("#") ||
+                    secondaryCta.href?.startsWith("tel:") ||
+                    secondaryCta.href?.startsWith("mailto:") ? (
                     <a href={secondaryCta.href} className={secondaryCtaClass}>
                       {secondaryCta.icon}
                       <span>{secondaryCta.label}</span>
                       {!secondaryCta.icon && arrow}
                     </a>
                   ) : (
-                    <Link href={secondaryCta.href} className={secondaryCtaClass}>
+                    <Link href={secondaryCta.href || "#"} className={secondaryCtaClass}>
                       {secondaryCta.icon}
                       <span>{secondaryCta.label}</span>
                       {!secondaryCta.icon && arrow}

@@ -35,7 +35,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://aastharealatorshomes.com"),
+  metadataBase: new URL("https://www.aastharealatorshomes.com"),
   title: "Aastha Realators Homes | Find Your Dream Property",
   description:
     "Explore residential properties and real estate opportunities with Aastha Realators Homes. Discover suitable homes and make confident property decisions.",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   creator: "Aastha Realators Homes",
   publisher: "Aastha Realators Homes",
   alternates: {
-    canonical: "https://aastharealatorshomes.com",
+    canonical: "https://www.aastharealatorshomes.com",
   },
   icons: {
     icon: "/brand/logo-icon.svg",
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     title: "Aastha Realators Homes | Find Your Dream Property",
     description:
       "Explore residential properties and real estate opportunities with Aastha Realators Homes. Discover suitable homes and make confident property decisions.",
-    url: "https://aastharealatorshomes.com",
+    url: "https://www.aastharealatorshomes.com",
     siteName: "Aastha Realators Homes",
     locale: "en_IN",
     type: "website",

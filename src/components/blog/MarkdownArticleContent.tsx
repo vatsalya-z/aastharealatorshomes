@@ -42,7 +42,7 @@ export function MarkdownArticleContent({
             <Link
               key={match.index}
               href={match[2]}
-              className="text-primary dark:text-accent font-semibold underline decoration-accent/40 hover:decoration-accent transition-colors"
+              className="text-primary hover:text-accent font-semibold underline decoration-accent/40 hover:decoration-accent decoration-2 underline-offset-2 transition-all"
             >
               {match[1]}
             </Link>
@@ -54,7 +54,7 @@ export function MarkdownArticleContent({
               href={match[2]}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary dark:text-accent font-semibold underline decoration-accent/40 hover:decoration-accent transition-colors"
+              className="text-primary hover:text-accent font-semibold underline decoration-accent/40 hover:decoration-accent decoration-2 underline-offset-2 transition-all"
             >
               {match[1]}
             </a>
@@ -63,7 +63,7 @@ export function MarkdownArticleContent({
       } else if (match[3]) {
         // **bold**
         parts.push(
-          <strong key={match.index} className="font-bold text-slate-900 dark:text-white">
+          <strong key={match.index} className="font-bold text-slate-900">
             {match[3]}
           </strong>
         );
@@ -89,13 +89,16 @@ export function MarkdownArticleContent({
   const flushList = (key: number) => {
     if (currentList.length > 0) {
       blocks.push(
-        <ul key={`ul-${key}`} className="my-4 space-y-2 pl-6 list-disc text-slate-700 dark:text-slate-300">
-          {currentList.map((item, idx) => (
-            <li key={idx} className="leading-relaxed">
-              {renderInline(item)}
-            </li>
-          ))}
-        </ul>
+        <div key={`list-wrap-${key}`} className="my-5 p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <ul className="space-y-3">
+            {currentList.map((item, idx) => (
+              <li key={idx} className="flex items-start gap-3 text-slate-700 leading-relaxed text-sm sm:text-base">
+                <span className="w-2 h-2 rounded-full bg-accent mt-2 shrink-0 shadow-xs ring-4 ring-accent/15" />
+                <div className="flex-1">{renderInline(item)}</div>
+              </li>
+            ))}
+          </ul>
+        </div>
       );
       currentList = [];
     }
@@ -106,29 +109,31 @@ export function MarkdownArticleContent({
       const header = tableRows[0];
       const body = tableRows.slice(1);
       blocks.push(
-        <div key={`table-${key}`} className="my-6 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
-          <table className="min-w-full divide-y divide-slate-200 dark:divide-slate-800 text-left text-sm">
-            <thead className="bg-slate-100 dark:bg-slate-800/80 font-bold text-slate-900 dark:text-white">
-              <tr>
-                {header.map((col, idx) => (
-                  <th key={idx} className="px-4 py-3">
-                    {renderInline(col)}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 bg-white dark:bg-slate-900">
-              {body.map((row, rIdx) => (
-                <tr key={rIdx} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                  {row.map((cell, cIdx) => (
-                    <td key={cIdx} className="px-4 py-3 text-slate-700 dark:text-slate-300">
-                      {renderInline(cell)}
-                    </td>
+        <div key={`table-${key}`} className="my-8 overflow-hidden rounded-2xl border border-slate-200/90 shadow-xs bg-white">
+          <div className="overflow-x-auto">
+            <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
+              <thead className="bg-primary text-white font-bold text-xs uppercase tracking-wider">
+                <tr>
+                  {header.map((col, idx) => (
+                    <th key={idx} className="px-5 py-4">
+                      {renderInline(col)}
+                    </th>
                   ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-slate-100 bg-white">
+                {body.map((row, rIdx) => (
+                  <tr key={rIdx} className="hover:bg-slate-50 transition-colors even:bg-slate-50/50">
+                    {row.map((cell, cIdx) => (
+                      <td key={cIdx} className="px-5 py-3.5 text-slate-700 font-medium">
+                        {renderInline(cell)}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       );
       tableRows = [];
@@ -174,7 +179,13 @@ export function MarkdownArticleContent({
     // Horizontal Rule
     if (line === "---" || line === "***") {
       blocks.push(
-        <hr key={`hr-${i}`} className="my-8 border-t border-slate-200 dark:border-slate-800" />
+        <div key={`hr-${i}`} className="my-10 flex items-center gap-4">
+          <div className="flex-1 h-px bg-slate-200" />
+          <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+          <span className="w-2 h-2 rounded-full bg-primary" />
+          <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+          <div className="flex-1 h-px bg-slate-200" />
+        </div>
       );
       continue;
     }
@@ -184,13 +195,18 @@ export function MarkdownArticleContent({
       const headingText = line.replace(/^##\s+/, "");
       const id = getHeadingId(headingText);
       blocks.push(
-        <h2
-          key={`h2-${i}`}
-          id={id}
-          className="mt-10 mb-4 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white scroll-mt-24 border-b border-slate-100 dark:border-slate-800/80 pb-2.5"
-        >
-          {renderInline(headingText)}
-        </h2>
+        <div key={`h2-${i}`} className="mt-12 mb-5 pt-3">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-accent mb-2">
+            <span className="w-2 h-4 bg-accent rounded-full" />
+            <span>Key Research Sector</span>
+          </div>
+          <h2
+            id={id}
+            className="text-2xl sm:text-3xl font-extrabold text-slate-900 scroll-mt-28 leading-snug tracking-tight pb-3 border-b border-slate-200/80"
+          >
+            {renderInline(headingText)}
+          </h2>
+        </div>
       );
       continue;
     }
@@ -203,9 +219,10 @@ export function MarkdownArticleContent({
         <h3
           key={`h3-${i}`}
           id={id}
-          className="mt-6 mb-3 text-xl sm:text-2xl font-bold text-slate-900 dark:text-white scroll-mt-24"
+          className="mt-8 mb-3 text-lg sm:text-xl font-bold text-slate-900 scroll-mt-28 flex items-center gap-2.5"
         >
-          {renderInline(headingText)}
+          <span className="w-2.5 h-2.5 rounded-full bg-primary/80 ring-4 ring-primary/10 shrink-0" />
+          <span>{renderInline(headingText)}</span>
         </h3>
       );
       continue;
@@ -215,7 +232,7 @@ export function MarkdownArticleContent({
     blocks.push(
       <p
         key={`p-${i}`}
-        className="my-4 text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-300"
+        className="my-4 text-base sm:text-[17px] leading-[1.8] text-slate-700 font-normal"
       >
         {renderInline(line)}
       </p>
@@ -226,5 +243,5 @@ export function MarkdownArticleContent({
   flushList(lines.length);
   flushTable(lines.length);
 
-  return <div className="blog-prose space-y-2">{blocks}</div>;
+  return <div className="blog-prose space-y-1">{blocks}</div>;
 }

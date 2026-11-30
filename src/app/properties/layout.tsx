@@ -16,13 +16,13 @@ export const metadata: Metadata = {
     "penthouses for sale NCR",
   ],
   alternates: {
-    canonical: "https://aastharealatorshomes.com/properties",
+    canonical: "https://www.aastharealatorshomes.com/properties",
   },
   openGraph: {
     title: "Verified Properties in Noida, Greater Noida & Yamuna Expressway | Aastha Realators Homes",
     description:
       "Explore 54+ UP-RERA registered luxury apartments, golf villas, and family townships across prime Delhi NCR corridors. Compare prices, floor plans, and RERA credentials.",
-    url: "https://aastharealatorshomes.com/properties",
+    url: "https://www.aastharealatorshomes.com/properties",
     siteName: "Aastha Realators Homes",
     images: [
       {

@@ -42,18 +42,20 @@ const FAQS: FAQItem[] = [
 ];
 
 export function FAQSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openItems, setOpenItems] = useState<number[]>([0]);
   const baseId = useId();
 
   const toggleItem = (index: number) => {
-    setOpenIndex((prev) => (prev === index ? null : index));
+    setOpenItems((prev) =>
+      prev.includes(index) ? prev.filter((i) => i !== index) : [...prev, index]
+    );
   };
 
   return (
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="ca-reveal border-t border-border bg-bg py-16 sm:py-20 lg:py-24"
+      className="ca-reveal border-t border-border bg-bg py-16 sm:py-20 lg:py-24 scroll-mt-20 sm:scroll-mt-24"
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         {/* Centered Heading and Subtitle */}
@@ -75,22 +77,21 @@ export function FAQSection() {
           </p>
         </div>
 
-        {/* Accordion List */}
-        <div className="mt-12 space-y-4">
+        {/* Accordion List - Single reveal container so child cards never lose visibility on click */}
+        <div className="reveal-up mt-10 sm:mt-12 space-y-3.5 sm:space-y-4" data-delay="150">
           {FAQS.map((faq, index) => {
-            const isOpen = openIndex === index;
+            const isOpen = openItems.includes(index);
             const buttonId = `${baseId}-btn-${index}`;
             const panelId = `${baseId}-panel-${index}`;
 
             return (
               <div
                 key={faq.question}
-                className={`reveal-up overflow-hidden rounded-2xl border transition-all duration-300 ${
+                className={`rounded-2xl border transition-all duration-300 ${
                   isOpen
                     ? "border-accent/60 bg-white shadow-md ring-1 ring-accent/20"
                     : "border-border/80 bg-white/90 hover:border-accent/40 hover:bg-white hover:shadow-md"
                 }`}
-                data-delay={`${(index % 4) * 100}`}
               >
                 <h3>
                   <button
@@ -99,34 +100,45 @@ export function FAQSection() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => toggleItem(index)}
-                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left text-base font-semibold text-foreground sm:text-lg transition-colors focus-visible:outline-accent"
+                    className="flex w-full items-center justify-between gap-3 sm:gap-4 px-4 sm:px-6 py-4 sm:py-5 text-left text-base font-semibold text-foreground sm:text-lg transition-colors cursor-pointer focus-visible:outline-accent"
                   >
-                    <span>{faq.question}</span>
+                    <span className="pr-1 sm:pr-2 leading-snug">{faq.question}</span>
                     <span
                       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors ${
                         isOpen
-                          ? "bg-primary text-primary-foreground"
-                          : "bg-muted text-foreground/70"
+                          ? "bg-primary text-white"
+                          : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                       }`}
+                      style={
+                        isOpen
+                          ? { backgroundColor: "#0F2A4A", color: "#FFFFFF" }
+                          : { backgroundColor: "#f1f5f9", color: "#1e293b" }
+                      }
                       aria-hidden="true"
                     >
                       {isOpen ? (
-                        <IconMinus className="h-4 w-4" />
+                        <IconMinus className="h-4 w-4 text-white" style={{ color: "#FFFFFF" }} />
                       ) : (
-                        <IconPlus className="h-4 w-4" />
+                        <IconPlus className="h-4 w-4 text-slate-700" style={{ color: "#1e293b" }} />
                       )}
                     </span>
                   </button>
                 </h3>
 
+                {/* Non-clipping CSS Grid Smooth Expansion */}
                 <div
                   id={panelId}
                   role="region"
                   aria-labelledby={buttonId}
-                  hidden={!isOpen}
-                  className="px-6 pb-6 pt-1 text-sm leading-relaxed text-muted-foreground sm:text-base border-t border-border/50"
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
+                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                  }`}
                 >
-                  <p>{faq.answer}</p>
+                  <div className="overflow-hidden">
+                    <div className="px-4 sm:px-6 pb-5 sm:pb-6 pt-2 text-sm leading-relaxed text-muted-foreground sm:text-base border-t border-border/50">
+                      <p>{faq.answer}</p>
+                    </div>
+                  </div>
                 </div>
               </div>
             );
@@ -137,10 +149,11 @@ export function FAQSection() {
         <div className="mt-12 text-center">
           <a
             href="#contact"
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-8 py-3.5 text-sm font-semibold text-primary-foreground shadow-sm transition-all duration-200 hover:bg-primary/90 hover:-translate-y-0.5"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary text-white border border-accent/40 px-8 py-3.5 text-sm font-bold shadow-md transition-all duration-200 hover:bg-primary-hover hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+            style={{ backgroundColor: "#0F2A4A", color: "#FFFFFF" }}
           >
-            Have More Questions? Contact Us
-            <IconArrowRight className="h-4 w-4" aria-hidden="true" />
+            <span style={{ color: "#FFFFFF" }}>Have More Questions? Contact Us</span>
+            <IconArrowRight className="h-4 w-4 text-white" aria-hidden="true" style={{ color: "#FFFFFF" }} />
           </a>
         </div>
       </div>

@@ -59,7 +59,7 @@ export const BRAND_INFO = {
   phoneHref: "tel:+919891321123",
   email: "contact@aastharealatorshomes.com",
   emailHref: "mailto:contact@aastharealatorshomes.com",
-  website: "https://aastharealatorshomes.com",
+  website: "https://www.aastharealatorshomes.com",
   hours: "Wed–Mon, 10AM–7PM",
   offices: [
     {
@@ -270,7 +270,7 @@ export const POPULAR_LOCATIONS: LocationItem[] = [
     propertyCount: 10,
     tagline: "Sector 94, 97, 98, 105, 128, 150 & 151 luxury corridors",
     image: "/images/loc-noida-expressway.jpg",
-    href: "https://aastharealatorshomes.com/#properties",
+    href: "https://www.aastharealatorshomes.com/#properties",
   },
   {
     id: "greater-noida-east",
@@ -278,7 +278,7 @@ export const POPULAR_LOCATIONS: LocationItem[] = [
     propertyCount: 10,
     tagline: "Jaypee Greens, Sector 27, 36, Sigma III & Pi-II communities",
     image: "/images/loc-greater-noida-east.jpg",
-    href: "https://aastharealatorshomes.com/#properties",
+    href: "https://www.aastharealatorshomes.com/#properties",
   },
   {
     id: "greater-noida-west",
@@ -286,7 +286,7 @@ export const POPULAR_LOCATIONS: LocationItem[] = [
     propertyCount: 5,
     tagline: "Sector 1, Sector 12 & 16B high-demand family townships",
     image: "/images/loc-greater-noida-west.jpg",
-    href: "https://aastharealatorshomes.com/#properties",
+    href: "https://www.aastharealatorshomes.com/#properties",
   },
   {
     id: "ghaziabad",
@@ -294,7 +294,7 @@ export const POPULAR_LOCATIONS: LocationItem[] = [
     propertyCount: 15,
     tagline: "NH09/NH24 expressway residential towers & integrated parks",
     image: "/images/loc-ghaziabad.jpg",
-    href: "https://aastharealatorshomes.com/#properties",
+    href: "https://www.aastharealatorshomes.com/#properties",
   },
   {
     id: "yamuna-expressway",
@@ -302,7 +302,7 @@ export const POPULAR_LOCATIONS: LocationItem[] = [
     propertyCount: 13,
     tagline: "Sector 22A, 22D & Sector 25 emerging growth destination",
     image: "/images/loc-yamuna-expressway.jpg",
-    href: "https://aastharealatorshomes.com/#properties",
+    href: "https://www.aastharealatorshomes.com/#properties",
   },
 ];
 

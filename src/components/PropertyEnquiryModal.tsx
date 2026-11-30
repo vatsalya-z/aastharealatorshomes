@@ -4,15 +4,26 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Property } from "@/types/property";
 import { IconCheck, IconPhone, IconX } from "@/components/Icons";
+import { FaWhatsapp } from "react-icons/fa6";
 import { BRAND_INFO } from "@/data/homepage";
 
 interface PropertyEnquiryModalProps {
   property: Property | null;
   isOpen: boolean;
   onClose: () => void;
+  customTitle?: string;
+  customSubtitle?: string;
+  initialMessage?: string;
 }
 
-export function PropertyEnquiryModal({ property, isOpen, onClose }: PropertyEnquiryModalProps) {
+export function PropertyEnquiryModal({
+  property,
+  isOpen,
+  onClose,
+  customTitle,
+  customSubtitle,
+  initialMessage,
+}: PropertyEnquiryModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -21,13 +32,15 @@ export function PropertyEnquiryModal({ property, isOpen, onClose }: PropertyEnqu
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [whatsappRedirectUrl, setWhatsappRedirectUrl] = useState<string | null>(null);
 
   const effectiveMessage =
     userMessage !== null
       ? userMessage
-      : property
-      ? `I am interested in ${property.name} (${property.city}). Please share the official brochure and current inventory.`
-      : "";
+      : initialMessage ||
+        (property
+          ? `I am interested in ${property.name} (${property.city}). Please share the official brochure and current inventory.`
+          : "");
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -50,14 +63,36 @@ export function PropertyEnquiryModal({ property, isOpen, onClose }: PropertyEnqu
     setIsSubmitting(true);
     setErrorMessage("");
 
+    // Prepare structured WhatsApp text with all filled information
+    const lines = [
+      `*New Property Enquiry — Aastha Realators Homes*`,
+      `━━━━━━━━━━━━━━━━━━━━`,
+      `👤 *Name:* ${name.trim()}`,
+      `📞 *Phone:* ${phone.trim()}`,
+      email.trim() ? `📧 *Email:* ${email.trim()}` : null,
+      property ? `🏢 *Property:* ${property.name}` : null,
+      property?.locality ? `📍 *Location:* ${property.locality}, ${property.city}` : null,
+      property?.priceRangeLabel ? `💰 *Price:* ${property.priceRangeLabel}` : null,
+      property?.configs ? `📐 *Configurations:* ${property.configs}` : null,
+      property?.builder?.name ? `🏗️ *Builder:* ${property.builder.name}` : null,
+      property?.reraId ? `🛡️ *UP-RERA No:* ${property.reraId}` : null,
+      customTitle ? `🎯 *Subject:* ${customTitle}` : null,
+      effectiveMessage ? `💬 *Requirement / Query:* ${effectiveMessage}` : null,
+      `━━━━━━━━━━━━━━━━━━━━`,
+      `Please connect with me and share verified brochures, price sheets & availability.`,
+    ].filter(Boolean).join("\n");
+
+    const whatsappUrl = `https://wa.me/919891321123?text=${encodeURIComponent(lines)}`;
+    setWhatsappRedirectUrl(whatsappUrl);
+
     try {
       const res = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name,
-          phone,
-          email,
+          name: name.trim(),
+          phone: phone.trim(),
+          email: email.trim() || null,
           message: effectiveMessage,
           propertySlug: property?.slug,
           propertyName: property?.name,
@@ -74,9 +109,26 @@ export function PropertyEnquiryModal({ property, isOpen, onClose }: PropertyEnqu
       setPhone("");
       setEmail("");
       setUserMessage(null);
+
+      // Automatic redirect to WhatsApp with full details
+      setTimeout(() => {
+        try {
+          const newTab = window.open(whatsappUrl, "_blank");
+          if (!newTab || newTab.closed || typeof newTab.closed === "undefined") {
+            window.location.href = whatsappUrl;
+          }
+        } catch {
+          window.location.href = whatsappUrl;
+        }
+      }, 400);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Submission error";
       setErrorMessage(msg);
+      // Still show success and allow immediate WhatsApp redirect
+      setIsSuccess(true);
+      setTimeout(() => {
+        window.location.href = whatsappUrl;
+      }, 400);
     } finally {
       setIsSubmitting(false);
     }
@@ -124,29 +176,48 @@ export function PropertyEnquiryModal({ property, isOpen, onClose }: PropertyEnqu
 
         <div className="mb-6">
           <h2 className="text-xl font-extrabold text-text">
-            Schedule VIP Advisory &amp; Site Tour
+            {customTitle || "Schedule VIP Advisory & Site Tour"}
           </h2>
           <p className="mt-1 text-xs text-muted">
-            Connect directly with an Aastha Realators certified RERA property advisor. No spam guarantee.
+            {customSubtitle || "Connect directly with an Aastha Realators certified RERA property advisor. No spam guarantee."}
           </p>
         </div>
 
         {isSuccess ? (
-          <div className="rounded-2xl border border-best-text/30 bg-best-bg p-6 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-best-text text-white">
+          <div className="rounded-2xl border border-best-text/30 bg-best-bg p-6 text-center space-y-4">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-600 text-white shadow-md">
               <IconCheck className="h-6 w-6" />
             </div>
-            <h4 className="mt-3 text-base font-bold text-best-text">Enquiry Submitted Successfully!</h4>
-            <p className="mt-1.5 text-xs text-best-text leading-relaxed">
-              Our Senior Property Advisor will reach out to you within 15 minutes with verified pricing and brochure documents.
-            </p>
-            <button
-              type="button"
-              onClick={onClose}
-              className="mt-5 inline-flex rounded-full bg-primary px-6 py-2 text-xs font-semibold text-white shadow-xs hover:bg-primary-hover"
-            >
-              Done
-            </button>
+            <div>
+              <h4 className="text-base font-bold text-slate-900">Enquiry Submitted Successfully!</h4>
+              <p className="mt-1.5 text-xs text-slate-600 leading-relaxed max-w-sm mx-auto">
+                Opening WhatsApp with all your enquiry details. If WhatsApp did not launch automatically, tap the button below:
+              </p>
+            </div>
+
+            {whatsappRedirectUrl && (
+              <div className="pt-2">
+                <a
+                  href={whatsappRedirectUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-6 py-3 shadow-md transition-all active:scale-95 cursor-pointer"
+                >
+                  <FaWhatsapp className="w-4 h-4 text-white" />
+                  <span>Open in WhatsApp</span>
+                </a>
+              </div>
+            )}
+
+            <div>
+              <button
+                type="button"
+                onClick={onClose}
+                className="mt-2 inline-flex rounded-full bg-primary px-6 py-2 text-xs font-semibold text-white shadow-xs hover:bg-primary-hover cursor-pointer"
+              >
+                Close
+              </button>
+            </div>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">

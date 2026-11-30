@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -14,16 +14,14 @@ import {
 import { BRAND_INFO } from "@/data/homepage";
 import { useCompare } from "@/context/CompareContext";
 
+const emptySubscribe = () => () => {};
+
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
   const pathname = usePathname();
   const { selectedSlugs } = useCompare();
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const compareCount = mounted ? selectedSlugs.length : 0;
 
@@ -38,7 +36,6 @@ export function Navbar() {
     },
     { label: "Blog", href: "/blog" },
     { label: "About Us", href: "/about" },
-    { label: "FAQs", href: "/#faq" },
     { label: "Contact Us", href: "/contact" },
   ];
 
@@ -140,14 +137,7 @@ export function Navbar() {
               <IconArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/navbtn:translate-x-1" aria-hidden="true" />
             </Link>
 
-            {/* Mobile/Tablet Phone Action Icon */}
-            <a
-              href={BRAND_INFO.phoneHref}
-              aria-label={`Call Aastha Realators at ${BRAND_INFO.phone}`}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white backdrop-blur-md transition-all hover:bg-white/20 hover:border-accent active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent lg:hidden"
-            >
-              <IconPhone className="h-4 w-4 text-accent" aria-hidden="true" />
-            </a>
+           
 
             {/* Modern Animated Hamburger Toggle Button (Mobile & Tablet: lg:hidden) */}
             <button
@@ -157,7 +147,7 @@ export function Navbar() {
               aria-label={drawerOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={drawerOpen}
               aria-controls="mobile-navigation-drawer"
-              className="relative inline-flex lg:hidden h-11 w-11 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white backdrop-blur-md shadow-xs transition-all duration-250 hover:bg-white/20 hover:border-accent/60 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 cursor-pointer"
+              className="relative inline-flex lg:hidden h-11 w-11 items-center justify-center rounded-xl border-2 border-accent/75 bg-white/10 text-white backdrop-blur-md shadow-xs transition-all duration-250 hover:bg-white/20 hover:border-accent active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 cursor-pointer"
             >
               <span className="sr-only">{drawerOpen ? "Close menu" : "Open menu"}</span>
               <div className="relative flex h-4 w-5 flex-col justify-between items-center" aria-hidden="true">
@@ -216,7 +206,7 @@ export function Navbar() {
                   type="button"
                   onClick={closeDrawer}
                   aria-label="Close navigation menu"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-slate-600 hover:text-primary hover:bg-slate-200 hover:border-accent border border-border/80 transition-all cursor-pointer active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white text-slate-700 hover:text-primary hover:bg-slate-100 hover:border-accent border-1.5 border-accent/50 shadow-xs transition-all cursor-pointer active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
                 >
                   <IconX className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -224,11 +214,11 @@ export function Navbar() {
 
               {/* Navigation Links in clean vertical stack */}
               <nav aria-label="Mobile Navigation" className="mt-3.5">
-                <ul className="flex flex-col space-y-1.5">
+                <ul className="flex flex-col space-y-2">
                   {navLinks.map((item) => {
                     const isActive =
                       pathname === item.href ||
-                      (item.href !== "/" && item.href !== "/#faq" && pathname.startsWith(item.href));
+                      (item.href !== "/" && pathname.startsWith(item.href));
 
                     return (
                       <li key={item.href}>
@@ -237,8 +227,8 @@ export function Navbar() {
                           onClick={closeDrawer}
                           className={`flex min-h-[44px] items-center justify-between rounded-xl px-3.5 py-2.5 text-sm transition-all active:scale-98 ${
                             isActive
-                              ? "bg-primary text-white border border-primary shadow-xs font-bold"
-                              : "border border-border/70 bg-bg text-slate-800 font-semibold hover:border-accent hover:text-primary hover:bg-slate-100"
+                              ? "bg-primary text-white border-2 border-accent shadow-xs font-bold"
+                              : "border-1.5 border-accent/40 bg-white text-slate-800 font-semibold hover:border-accent hover:text-primary hover:bg-accent/5 shadow-2xs"
                           }`}
                         >
                           <span className="flex items-center gap-2.5">
@@ -251,13 +241,13 @@ export function Navbar() {
                           {item.isCompare && compareCount > 0 ? (
                             <span
                               className={`rounded-full px-2 py-0.5 text-[10px] font-bold shadow-xs ${
-                                isActive ? "bg-accent text-white" : "bg-primary text-white"
+                                isActive ? "bg-accent text-white" : "bg-primary text-white border border-accent/40"
                               }`}
                             >
                               {compareCount}
                             </span>
                           ) : isActive ? (
-                            <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                            <span className="h-2 w-2 rounded-full bg-accent ring-2 ring-accent/30" aria-hidden="true" />
                           ) : null}
                         </Link>
                       </li>
@@ -265,29 +255,19 @@ export function Navbar() {
                   })}
                 </ul>
               </nav>
-            </div>
-
-            {/* Quick Actions at bottom of drawer */}
+               {/* Quick Actions at bottom of drawer */}
             <div className="mt-5 pt-3.5 border-t border-border flex flex-col gap-2.5">
-              {/* Primary Action Button */}
-              <Link
-                href="/properties"
-                onClick={closeDrawer}
-                className="group btn-accent-gold btn-shine flex min-h-[42px] items-center justify-center gap-2 rounded-xl text-xs font-bold text-white shadow-xs transition-all active:scale-98"
-              >
-                <span>Explore Properties</span>
-                <IconArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-              </Link>
 
-              {/* Call & WhatsApp Action Buttons */}
-              <div className="grid grid-cols-2 gap-2">
+
+              {/* Call & WhatsApp Action Buttons with colored borders */}
+              <div className="grid grid-cols-1 gap-2.5">
                 <a
                   href={BRAND_INFO.phoneHref}
                   onClick={closeDrawer}
-                  className="flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl bg-primary text-white px-2.5 py-2 text-xs font-bold shadow-xs transition-all hover:bg-primary-hover active:scale-98"
+                  className="flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-primary text-white px-3 py-2 text-xs font-bold border-2 border-accent shadow-xs transition-all hover:bg-primary-hover active:scale-98"
                 >
                   <IconPhone className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                  <span>Call</span>
+                  <span>Call Us Directly</span>
                 </a>
 
                 <a
@@ -297,10 +277,10 @@ export function Navbar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={closeDrawer}
-                  className="flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl bg-[#25D366] text-white px-2.5 py-2 text-xs font-bold shadow-xs transition-all hover:bg-[#20ba59] active:scale-98"
+                  className="flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#25D366] text-white px-3 py-2 text-xs font-bold border-2 border-[#128C7E] hover:border-emerald-300 shadow-xs transition-all hover:bg-[#20ba59] active:scale-98"
                 >
-                  <IconWhatsApp className="h-3.5 w-3.5 text-white" aria-hidden="true" />
-                  <span>WhatsApp</span>
+                  <IconWhatsApp className="h-5 w-5 text-white" aria-hidden="true" />
+                  <span>WhatsApp Advisory</span>
                 </a>
               </div>
 
@@ -308,6 +288,9 @@ export function Navbar() {
                 UP-RERA Certified • Zero Brokerage
               </p>
             </div>
+            </div>
+
+           
           </div>
         </div>
       )}

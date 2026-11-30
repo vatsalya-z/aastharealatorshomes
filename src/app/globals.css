@@ -2,6 +2,7 @@
 @import "./animations.css";
 
 :root {
+  color-scheme: light;
   --primary: #0F2A4A;
   --primary-hover: #163A63;
   --accent: #D4A017;
@@ -50,6 +51,8 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted);
   --color-border: var(--border);
+  --color-primary-foreground: #FFFFFF;
+  --color-accent-foreground: var(--on-accent);
   --color-best-bg: var(--best-bg);
   --color-best-text: var(--best-text);
   --color-bad-bg: var(--bad-bg);
@@ -923,6 +926,22 @@ dialog.ca-drawer::backdrop {
     top: 0.4rem;
     right: 0.4rem;
   }
+
+  /* Compact icon area for mobile 2-column grids */
+  .card-icon-wrapper {
+    padding: 1rem 0.5rem 0.5rem;
+  }
+
+  .card-icon-box {
+    height: 2.5rem;
+    width: 2.5rem;
+    border-radius: 0.75rem;
+  }
+
+  .card-icon-box svg {
+    height: 1.25rem;
+    width: 1.25rem;
+  }
 }
 
 /* Base Card Style */
@@ -972,7 +991,10 @@ dialog.ca-drawer::backdrop {
 /* Selected card (compare mode): 2px border var(--accent) */
 .card.card-selected,
 .card[aria-selected="true"] {
-  border: 2px solid var(--accent);
+  border: 2px solid var(--accent) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
 }
 
 /* Small check icon at the top-right in a gold circle */
@@ -1400,8 +1422,8 @@ dialog.ca-drawer::backdrop {
    All action buttons, CTAs, card buttons, form submits, navbar buttons
    ========================================================================== */
 
-/* Universal text color white for buttons & button-like links (excluding buttons with explicit dark text) */
-button:not([role="tab"]):not([aria-expanded]):not(.text-foreground):not(.btn-unstyled):not(.text-black):not([class*="text-black"]):not([class*="text-slate-"]):not([class*="!text-black"]):not([class*="!text-slate-"]),
+/* Universal text color white for buttons & button-like links (excluding buttons with explicit dark or colored text) */
+button:not([role="tab"]):not([aria-expanded]):not(.text-foreground):not(.btn-unstyled):not(.text-black):not([class*="text-black"]):not([class*="text-slate-"]):not([class*="!text-black"]):not([class*="!text-slate-"]):not(.bhk-btn-inactive):not([class*="bhk-btn-inactive"]):not([class*="text-primary"]):not([class*="text-rose-"]):not([class*="text-emerald-"]):not([class*="text-muted"]):not([class*="text-accent"]):not(.card):not([class*="bg-white"]):not([class*="bg-rose-"]):not([class*="bg-slate-100"]):not([class*="bg-slate-50"]):not(.btn-outline-navy):not(.btn-badge-rose):not(.compare-pill-inactive):not([class*="compare-pill-inactive"]):not([class*="btn-outline-navy"]):not([class*="btn-badge-rose"]),
 .card-btn,
 .card-btn-secondary,
 .btn-primary-navy,
@@ -1409,12 +1431,16 @@ button:not([role="tab"]):not([aria-expanded]):not(.text-foreground):not(.btn-uns
 a.card-btn,
 a.btn-accent-gold,
 a.btn-primary-navy,
+a.bg-primary,
+a[class*="bg-primary"],
+button.bg-primary,
+button[class*="bg-primary"],
 input[type="submit"],
 input[type="button"] {
   color: #ffffff !important;
 }
 
-/* Ensure buttons with explicit black/slate text classes render crisp dark text */
+/* Ensure buttons with explicit dark, primary, rose, or muted text render crisp high contrast */
 button.text-black,
 button[class*="text-black"],
 button[class*="text-slate-900"],
@@ -1423,15 +1449,290 @@ button[class*="text-slate-700"] {
   color: #0f172a !important;
 }
 
-/* Ensure svgs inside buttons also render white text/icon color */
-button:not([role="tab"]):not([aria-expanded]):not(.text-foreground):not(.btn-unstyled) svg,
+button.text-primary:not(:hover):not([class*="bg-primary"]):not(.bg-primary),
+button[class~="text-primary"]:not(:hover):not([class*="bg-primary"]):not(.bg-primary),
+a.text-primary:not(:hover):not([class*="bg-primary"]):not(.bg-primary),
+a[class~="text-primary"]:not(:hover):not([class*="bg-primary"]):not(.bg-primary) {
+  color: var(--primary) !important;
+}
+button.text-primary:not(:hover):not([class*="bg-primary"]):not(.bg-primary) svg,
+button[class~="text-primary"]:not(:hover):not([class*="bg-primary"]):not(.bg-primary) svg,
+a.text-primary:not(:hover):not([class*="bg-primary"]):not(.bg-primary) svg,
+a[class~="text-primary"]:not(:hover):not([class*="bg-primary"]):not(.bg-primary) svg {
+  color: var(--primary) !important;
+}
+
+/* Ensure hover:text-white and hover:bg-primary invert cleanly to white text and icon on deep navy */
+button[class*="hover:text-white"]:hover,
+button[class*="hover:text-white"]:hover *,
+button[class*="hover:text-white"]:hover span,
+button[class*="hover:text-white"]:hover svg,
+a[class*="hover:text-white"]:hover,
+a[class*="hover:text-white"]:hover *,
+a[class*="hover:text-white"]:hover span,
+a[class*="hover:text-white"]:hover svg,
+button[class*="hover:bg-primary"]:hover,
+button[class*="hover:bg-primary"]:hover *,
+button[class*="hover:bg-primary"]:hover span,
+button[class*="hover:bg-primary"]:hover svg,
+a[class*="hover:bg-primary"]:hover,
+a[class*="hover:bg-primary"]:hover *,
+a[class*="hover:bg-primary"]:hover span,
+a[class*="hover:bg-primary"]:hover svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+button[class*="hover:bg-primary"]:hover,
+a[class*="hover:bg-primary"]:hover {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+
+/* Outline buttons that invert cleanly to navy background with white text on hover */
+.btn-outline-hover-navy,
+a.btn-outline-hover-navy,
+button.btn-outline-hover-navy {
+  border: 1.5px solid var(--primary) !important;
+  background-color: transparent !important;
+  color: var(--primary) !important;
+  transition: all 200ms ease;
+}
+.btn-outline-hover-navy *,
+a.btn-outline-hover-navy *,
+button.btn-outline-hover-navy * {
+  color: var(--primary) !important;
+  stroke: var(--primary) !important;
+  transition: all 200ms ease;
+}
+.btn-outline-hover-navy:hover,
+a.btn-outline-hover-navy:hover,
+button.btn-outline-hover-navy:hover {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: #ffffff !important;
+}
+.btn-outline-hover-navy:hover *,
+a.btn-outline-hover-navy:hover *,
+button.btn-outline-hover-navy:hover * {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+button[class*="text-rose-"],
+a[class*="text-rose-"] {
+  color: #e11d48 !important;
+}
+button[class*="text-rose-"] svg,
+a[class*="text-rose-"] svg {
+  color: #e11d48 !important;
+}
+
+button[class*="text-emerald-"],
+a[class*="text-emerald-"] {
+  color: #065f46 !important;
+}
+button[class*="text-emerald-"] svg,
+a[class*="text-emerald-"] svg {
+  color: #065f46 !important;
+}
+
+button.text-muted-foreground,
+button[class*="text-muted-foreground"] {
+  color: var(--muted) !important;
+}
+
+button.text-foreground,
+button[class*="text-foreground"] {
+  color: var(--text) !important;
+}
+
+/* Card buttons (e.g. empty slots) preserve text and icon colors */
+button.card {
+  color: var(--text) !important;
+}
+button.card .card-title {
+  color: var(--primary) !important;
+}
+button.card .card-meta {
+  color: #475569 !important;
+}
+button.card .card-icon-box svg,
+button.card .card-slot-box svg,
+button.card .card-slot-icon svg {
+  color: var(--primary) !important;
+  stroke: var(--primary) !important;
+}
+
+/* BHK / Configuration Filter Buttons - Crisp Active Navy / Inactive Black Contrast */
+.bhk-btn-active,
+button.bhk-btn-active,
+button.bhk-btn-active:hover,
+button.bhk-btn-active:focus,
+button.bhk-btn-active:active {
+  background-color: var(--primary) !important;
+  color: #ffffff !important;
+  border-color: var(--primary) !important;
+}
+.bhk-btn-active span {
+  color: #ffffff !important;
+}
+
+.bhk-btn-inactive,
+button.bhk-btn-inactive,
+button.bhk-btn-inactive:focus,
+button.bhk-btn-inactive:active {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #cbd5e1 !important;
+}
+.bhk-btn-inactive:hover {
+  background-color: #f1f5f9 !important;
+  color: #000000 !important;
+  border-color: var(--primary) !important;
+}
+.bhk-btn-inactive span {
+  color: #000000 !important;
+}
+
+/* Compare Corridor & Filter Pills */
+.compare-pill-active,
+button.compare-pill-active,
+button.compare-pill-active:hover,
+button.compare-pill-active:focus,
+button.compare-pill-active:focus-visible {
+  background-color: var(--primary) !important;
+  color: #ffffff !important;
+  border-color: var(--primary) !important;
+}
+.compare-pill-active span,
+button.compare-pill-active span {
+  color: #ffffff !important;
+}
+
+.compare-pill-inactive,
+button.compare-pill-inactive,
+button.compare-pill-inactive:focus,
+button.compare-pill-inactive:focus-visible {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+.compare-pill-inactive:hover,
+button.compare-pill-inactive:hover {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+  border-color: #94a3b8 !important;
+}
+.compare-pill-inactive span,
+button.compare-pill-inactive span {
+  color: #0f172a !important;
+}
+
+/* Outline Navy Action Button (e.g. Add Another Property, Change Property) */
+.btn-outline-navy,
+button.btn-outline-navy,
+a.btn-outline-navy {
+  background-color: #ffffff !important;
+  color: var(--primary) !important;
+  border: 1.5px solid rgba(15, 42, 74, 0.35) !important;
+}
+.btn-outline-navy:hover,
+button.btn-outline-navy:hover,
+a.btn-outline-navy:hover {
+  background-color: #f8fafc !important;
+  color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+.btn-outline-navy:focus,
+.btn-outline-navy:focus-visible,
+button.btn-outline-navy:focus,
+button.btn-outline-navy:focus-visible {
+  background-color: #f8fafc !important;
+  color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+.btn-outline-navy span,
+button.btn-outline-navy span {
+  color: var(--primary) !important;
+}
+.btn-outline-navy svg,
+button.btn-outline-navy svg {
+  color: var(--primary) !important;
+  stroke: var(--primary) !important;
+}
+
+/* Rose Danger Action Button (e.g. Clear All, Clear Selection) */
+.btn-badge-rose,
+button.btn-badge-rose,
+a.btn-badge-rose {
+  background-color: #fff1f2 !important;
+  color: #e11d48 !important;
+  border: 1px solid #fecdd3 !important;
+}
+.btn-badge-rose:hover,
+button.btn-badge-rose:hover,
+a.btn-badge-rose:hover {
+  background-color: #ffe4e6 !important;
+  color: #be123c !important;
+  border-color: #fda4af !important;
+}
+.btn-badge-rose:focus,
+.btn-badge-rose:focus-visible,
+button.btn-badge-rose:focus,
+button.btn-badge-rose:focus-visible {
+  background-color: #ffe4e6 !important;
+  color: #be123c !important;
+  border-color: #fda4af !important;
+}
+.btn-badge-rose span,
+button.btn-badge-rose span {
+  color: #e11d48 !important;
+}
+.btn-badge-rose svg,
+button.btn-badge-rose svg {
+  color: #e11d48 !important;
+  stroke: #e11d48 !important;
+}
+
+/* Slot Box Icon */
+.card-slot-box,
+button.card .card-slot-box {
+  background-color: #f1f5f9 !important;
+  border: 1px solid #cbd5e1 !important;
+  color: var(--primary) !important;
+}
+.card-slot-box svg,
+button.card .card-slot-box svg,
+.card-slot-icon svg,
+button.card .card-slot-icon svg {
+  color: var(--primary) !important;
+  stroke: var(--primary) !important;
+}
+button.card:hover .card-slot-box,
+button.card:hover .card-slot-icon {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+button.card:hover .card-slot-box svg,
+button.card:hover .card-slot-icon svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Ensure svgs inside solid/dark buttons render white text/icon color */
+button:not([role="tab"]):not([aria-expanded]):not(.text-foreground):not(.btn-unstyled):not([class*="text-primary"]):not([class*="text-rose-"]):not([class*="text-emerald-"]):not([class*="text-muted"]):not(.card):not([class*="bg-white"]):not([class*="bg-rose-"]):not([class*="bg-slate-100"]):not(.btn-outline-navy):not(.btn-badge-rose):not(.compare-pill-inactive):not([class*="compare-pill-inactive"]) svg,
 .card-btn svg,
 .card-btn-secondary svg,
 .btn-primary-navy svg,
 .btn-accent-gold svg,
 a.card-btn svg,
 a.btn-accent-gold svg,
-a.btn-primary-navy svg {
+a.btn-primary-navy svg,
+a.bg-primary svg,
+a[class*="bg-primary"] svg,
+button.bg-primary svg,
+button[class*="bg-primary"] svg {
   color: #ffffff !important;
 }
 
@@ -1456,7 +1757,7 @@ a.bg-accent:hover {
 }
 
 /* Hover, active, focus-visible and disabled states */
-button:not([role="tab"]):not([aria-expanded]):hover,
+button:not([role="tab"]):not([aria-expanded]):not(.text-foreground):not(.btn-unstyled):not(.text-black):not([class*="text-black"]):not([class*="text-slate-"]):not([class*="!text-black"]):not([class*="!text-slate-"]):not(.bhk-btn-inactive):not([class*="bhk-btn-inactive"]):not([class*="text-primary"]):not([class*="text-rose-"]):not([class*="text-emerald-"]):not([class*="text-muted"]):not(.card):not([class*="bg-white"]):not([class*="bg-rose-"]):not([class*="bg-slate-100"]):not(.btn-outline-navy):not(.btn-badge-rose):not(.compare-pill-inactive):not([class*="compare-pill-inactive"]):hover,
 .card-btn:hover,
 .btn-primary-navy:hover,
 .btn-accent-gold:hover,
@@ -1466,13 +1767,19 @@ a.btn-primary-navy:hover {
   color: #ffffff !important;
 }
 
-button:focus-visible,
-.card-btn:focus-visible,
-.btn-primary-navy:focus-visible,
-.btn-accent-gold:focus-visible {
-  color: #ffffff !important;
+button:focus-visible {
   outline: 2.5px solid var(--accent);
   outline-offset: 2px;
+}
+
+.card-btn:focus-visible,
+.btn-primary-navy:focus-visible,
+.btn-accent-gold:focus-visible,
+button.bg-primary:focus-visible,
+button[class*="bg-primary"]:focus-visible,
+a.bg-primary:focus-visible,
+a[class*="bg-primary"]:focus-visible {
+  color: #ffffff !important;
 }
 
 button:disabled,

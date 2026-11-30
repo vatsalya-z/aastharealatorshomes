@@ -189,9 +189,13 @@ html.js .card-grid-reveal > .card:nth-child(9) { transition-delay: 360ms; }
 }
 
 html.js .card-grid-reveal > .card.is-visible,
-html.js .card-grid-reveal > .card.is-revealed {
+html.js .card-grid-reveal > .card.is-revealed,
+html.js .card-grid-reveal > .card.card-selected,
+html.js .card.card-selected,
+.card.card-selected {
   opacity: 1 !important;
   transform: none !important;
+  visibility: visible !important;
 }
 
 /* ==========================================================================

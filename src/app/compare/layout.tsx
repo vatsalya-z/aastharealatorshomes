@@ -12,17 +12,17 @@ export const metadata: Metadata = {
     "apartment layout comparison Greater Noida",
   ],
   alternates: {
-    canonical: "https://aastharealatorshomes.com/compare",
+    canonical: "https://www.aastharealatorshomes.com/compare",
   },
   openGraph: {
     title: "Side-by-Side Property Comparison Engine | Aastha Realators Homes",
     description:
       "Objective specification comparison across premier Delhi NCR residential developments. Evaluate pricing benchmarks, UP-RERA compliance, and layout efficiency.",
-    url: "https://aastharealatorshomes.com/compare",
+    url: "https://www.aastharealatorshomes.com/compare",
     siteName: "Aastha Realators Homes",
     images: [
       {
-        url: "/images/compare-hero-hdr.jpg",
+        url: "/images/about-hero.png",
         width: 1200,
         height: 630,
         alt: "Aastha Realators Homes Property Comparison Platform",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     title: "Compare NCR Residential Properties Side-by-Side",
     description:
       "Objective evaluation across pricing, RERA compliance, carpet efficiency, and transit connectivity.",
-    images: ["/images/compare-hero-hdr.jpg"],
+    images: ["/images/about-hero.png"],
   },
 };
 
@@ -44,11 +44,11 @@ const compareSchema = {
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      "@id": "https://aastharealatorshomes.com/compare/#app",
+      "@id": "https://www.aastharealatorshomes.com/compare/#app",
       name: "Aastha Realators Homes Property Comparison Engine",
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
-      url: "https://aastharealatorshomes.com/compare",
+      url: "https://www.aastharealatorshomes.com/compare",
       description:
         "Interactive real estate comparison tool enabling homebuyers to benchmark up to 4 residential properties across price, carpet area, UP-RERA compliance, and amenities.",
       offers: {
@@ -59,8 +59,8 @@ const compareSchema = {
     },
     {
       "@type": "WebPage",
-      "@id": "https://aastharealatorshomes.com/compare/#webpage",
-      url: "https://aastharealatorshomes.com/compare",
+      "@id": "https://www.aastharealatorshomes.com/compare/#webpage",
+      url: "https://www.aastharealatorshomes.com/compare",
       name: "Compare Properties Side-by-Side | Aastha Realators Homes",
       description:
         "Evaluate up to 4 residential projects across Delhi NCR side by side. Compare base prices, price per sq.ft., UP-RERA registration, possession dates, and metro distance.",
@@ -71,13 +71,13 @@ const compareSchema = {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://aastharealatorshomes.com",
+            item: "https://www.aastharealatorshomes.com",
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "Compare Properties",
-            item: "https://aastharealatorshomes.com/compare",
+            item: "https://www.aastharealatorshomes.com/compare",
           },
         ],
       },

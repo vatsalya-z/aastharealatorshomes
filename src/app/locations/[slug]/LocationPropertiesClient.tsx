@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Property } from "@/types/property";
 import { PropertyCard } from "@/components/PropertyCard";
 import { PropertyEnquiryModal } from "@/components/PropertyEnquiryModal";
-import { FiFilter, FiPhone } from "react-icons/fi";
+import { FiFilter } from "react-icons/fi";
 import { RiBuilding4Line } from "react-icons/ri";
 
 interface LocationPropertiesClientProps {

@@ -23,6 +23,7 @@ import {
   IconTrain,
 } from "@/components/Icons";
 import { BRAND_INFO } from "@/data/homepage";
+import { FaWhatsapp } from "react-icons/fa6";
 
 interface PropertyDetailClientProps {
   property: Property;
@@ -70,6 +71,7 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [whatsappRedirectUrl, setWhatsappRedirectUrl] = useState<string | null>(null);
 
   const handleInlineSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -81,15 +83,36 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
     setIsSubmitting(true);
     setErrorMessage("");
 
+    // Prepare full information for WhatsApp redirection
+    const lines = [
+      `New Project Enquiry — ${property.name}`,
+      `━━━━━━━━━━━━━━━━━━━━`,
+      `👤 Name: ${name.trim()}`,
+      `📞 Phone: ${phone.trim()}`,
+      email.trim() ? `📧 Email: ${email.trim()}` : null,
+      `🏢 Project: ${property.name}`,
+      `📍 Location: ${property.locality}, ${property.city}`,
+      property.priceRangeLabel ? `💰 Price: ${property.priceRangeLabel}` : null,
+      property.configs ? `📐 Configurations: ${property.configs}` : null,
+      property.builder?.name ? `🏗️ Developer: ${property.builder.name}` : null,
+      property.reraId ? `🛡️ UP-RERA No: ${property.reraId}` : null,
+      message.trim() ? `💬 Requirement / Query: ${message.trim()}` : null,
+      `━━━━━━━━━━━━━━━━━━━━`,
+      `Please share the latest brochure, floor plans & unit availability.`,
+    ].filter(Boolean).join("\n");
+
+    const whatsappUrl = `https://wa.me/919891321123?text=${encodeURIComponent(lines)}`;
+    setWhatsappRedirectUrl(whatsappUrl);
+
     try {
       const res = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name,
-          phone,
-          email,
-          message,
+          name: name.trim(),
+          phone: phone.trim(),
+          email: email.trim() || null,
+          message: message.trim(),
           propertySlug: property.slug,
           propertyName: property.name,
         }),
@@ -102,8 +125,24 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
       setName("");
       setPhone("");
       setEmail("");
+
+      // Automatic WhatsApp redirection
+      setTimeout(() => {
+        try {
+          const newTab = window.open(whatsappUrl, "_blank");
+          if (!newTab || newTab.closed || typeof newTab.closed === "undefined") {
+            window.location.href = whatsappUrl;
+          }
+        } catch {
+          window.location.href = whatsappUrl;
+        }
+      }, 400);
     } catch (err: unknown) {
       setErrorMessage(err instanceof Error ? err.message : "Error submitting enquiry");
+      setIsSuccess(true);
+      setTimeout(() => {
+        window.location.href = whatsappUrl;
+      }, 400);
     } finally {
       setIsSubmitting(false);
     }
@@ -182,9 +221,8 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
                 {allImages.slice(0, 8).map((_, i) => (
                   <span
                     key={i}
-                    className={`h-1.5 rounded-full transition-all duration-200 ${
-                      mobileGalleryIndex === i ? "w-4 bg-accent" : "w-1.5 bg-white/60"
-                    }`}
+                    className={`h-1.5 rounded-full transition-all duration-200 ${mobileGalleryIndex === i ? "w-4 bg-accent" : "w-1.5 bg-white/60"
+                      }`}
                   />
                 ))}
               </div>
@@ -235,11 +273,7 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
                   <span className="text-xs font-bold uppercase tracking-widest text-primary">
                     {property.builder?.name || "Premier Builder"}
                   </span>
-                  {property.reraId && (
-                    <span className="rounded bg-[var(--primary)] px-2.5 py-0.5 text-[10px] font-mono text-primary border border-primary/20">
-                      RERA: {property.reraId.slice(0, 15)}...
-                    </span>
-                  )}
+
                 </div>
 
                 <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
@@ -357,9 +391,8 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
                   className="sm:hidden flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-bg text-primary"
                 >
                   <IconChevronDown
-                    className={`h-5 w-5 transition-transform duration-200 ${
-                      openSections.overview ? "rotate-180" : ""
-                    }`}
+                    className={`h-5 w-5 transition-transform duration-200 ${openSections.overview ? "rotate-180" : ""
+                      }`}
                   />
                 </button>
               </div>
@@ -421,9 +454,8 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
                   className="sm:hidden flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-bg text-primary"
                 >
                   <IconChevronDown
-                    className={`h-5 w-5 transition-transform duration-200 ${
-                      openSections.amenities ? "rotate-180" : ""
-                    }`}
+                    className={`h-5 w-5 transition-transform duration-200 ${openSections.amenities ? "rotate-180" : ""
+                      }`}
                   />
                 </button>
               </div>
@@ -488,20 +520,25 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
 
                 {/* Tab selector */}
                 <div className="mt-6 flex flex-wrap gap-2 border-b border-[var(--border)] pb-4">
-                  {property.floorPlans.map((fp, idx) => (
-                    <button
-                      key={idx}
-                      type="button"
-                      onClick={() => setSelectedFloorPlan(fp)}
-                      className={`rounded-full px-4 py-2 text-xs font-bold transition-all ${
-                        selectedFloorPlan?.config === fp.config
-                          ? "bg-primary text-white shadow-sm"
-                          : "bg-[var(--primary)] text-primary hover:bg-primary/20"
-                      }`}
-                    >
-                      {fp.config} {fp.areaSqFt ? `(${fp.areaSqFt} sq.ft.)` : ""}
-                    </button>
-                  ))}
+                  {property.floorPlans.map((fp, idx) => {
+                    const isSelected = selectedFloorPlan?.config === fp.config;
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => setSelectedFloorPlan(fp)}
+                        className={`rounded-full px-4 py-2 text-xs font-bold transition-all border ${
+                          isSelected
+                            ? "bg-primary !text-white border-primary shadow-sm"
+                            : "bg-slate-100 !text-slate-800 border-slate-300 hover:bg-slate-200"
+                        }`}
+                      >
+                        <span className={isSelected ? "!text-white" : "!text-slate-800"}>
+                          {fp.config} {fp.areaSqFt ? `(${fp.areaSqFt} sq.ft.)` : ""}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
 
                 {/* Selected Floor Plan Card */}
@@ -707,7 +744,7 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
             <div id="enquire" className="sticky top-28 space-y-6">
               <div className="rounded-3xl border-2 border-primary/20 bg-white p-6 sm:p-8 shadow-xl">
                 <span className="inline-block rounded-full bg-primary/10 px-3 py-1 text-[11px] font-bold text-primary uppercase tracking-wider">
-                  Direct Developer Desk
+                  Enquiry Form
                 </span>
 
                 <h3 className="mt-3 text-xl font-extrabold text-foreground">
@@ -718,12 +755,25 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
                 </p>
 
                 {isSuccess ? (
-                  <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 text-center">
+                  <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50/80 p-5 text-center space-y-3">
                     <IconCheck className="mx-auto h-8 w-8 text-emerald-600" />
-                    <h4 className="mt-2 text-sm font-bold text-emerald-950">Enquiry Received!</h4>
-                    <p className="mt-1 text-xs text-emerald-800">
-                      Our Senior Consultant will call you shortly with the latest floor plan brochure and pricing sheet.
+                    <h4 className="text-sm font-bold text-emerald-950">Enquiry Received!</h4>
+                    <p className="text-xs text-emerald-800 leading-relaxed">
+                      Opening WhatsApp with your enquiry details. If WhatsApp did not launch automatically, tap below:
                     </p>
+                    {whatsappRedirectUrl && (
+                      <div className="pt-1">
+                        <a
+                          href={whatsappRedirectUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center gap-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-5 py-2.5 shadow-sm transition-all active:scale-95 cursor-pointer"
+                        >
+                          <FaWhatsapp className="w-3.5 h-3.5 text-white" />
+                          <span>Open in WhatsApp</span>
+                        </a>
+                      </div>
+                    )}
                   </div>
                 ) : (
                   <form onSubmit={handleInlineSubmit} className="mt-6 space-y-4">
@@ -800,15 +850,7 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
                   </form>
                 )}
 
-                <div className="mt-5 pt-4 border-t border-[var(--border)] text-center">
-                  <a
-                    href="tel:+919876543210"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline"
-                  >
-                    <IconPhone className="h-3.5 w-3.5" />
-                    Direct Helpline: +91 (0) 98765 43210
-                  </a>
-                </div>
+
               </div>
 
               {/* Developer Credibility Card */}

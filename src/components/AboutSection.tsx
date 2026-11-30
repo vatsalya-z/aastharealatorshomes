@@ -66,17 +66,21 @@ export function AboutSection() {
               verified NCR projects.
             </p>
 
-            <ul className="space-y-3 pt-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-1">
               {ABOUT_HIGHLIGHTS.map((item, idx) => (
-                <li key={item} className="reveal-up flex items-start gap-3 text-sm sm:text-base" data-delay={`${240 + idx * 60}`}>
+                <div
+                  key={item}
+                  className="reveal-up flex items-start gap-2.5 rounded-xl border border-border/80 bg-slate-50/80 p-3 sm:p-3.5 text-xs sm:text-sm shadow-2xs"
+                  data-delay={`${240 + idx * 60}`}
+                >
                   <IconCheckCircle
-                    className="mt-0.5 h-5 w-5 shrink-0 text-accent"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-accent"
                     aria-hidden="true"
                   />
-                  <span className="text-foreground/90">{item}</span>
-                </li>
+                  <span className="text-foreground/90 leading-snug">{item}</span>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
         </div>
 

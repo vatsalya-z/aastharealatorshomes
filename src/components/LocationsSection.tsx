@@ -24,7 +24,7 @@ export function LocationsSection() {
           </p>
         </div>
 
-        <div className="card-grid-reveal mt-12 grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5 min-[480px]:gap-4 md:gap-6">
+        <div className="card-grid-reveal mt-12 grid grid-cols-2 gap-2.5 sm:gap-4 md:grid-cols-3 xl:grid-cols-5">
           {POPULAR_LOCATIONS.map((loc) => (
             <Link
               key={loc.id}

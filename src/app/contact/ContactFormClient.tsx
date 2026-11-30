@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Property } from "@/types/property";
 import rawProperties from "@/data/all_properties.json";
 import { trackEvent } from "@/components/seo/AnalyticsTracker";
@@ -10,7 +11,7 @@ import {
   IconCheckCircle,
   IconPhone,
   IconShieldCheck,
-  IconWhatsApp,
+  IconWhatsAppColor,
 } from "@/components/Icons";
 
 const ALL_PROPERTIES = rawProperties as unknown as Property[];
@@ -42,12 +43,18 @@ const BUDGET_RANGES = [
 ];
 
 export function ContactFormClient() {
+  const searchParams = useSearchParams();
+
+  const initialProject = searchParams.get("project") || searchParams.get("property") || "";
+
   // Form State
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [enquiryType, setEnquiryType] = useState(ENQUIRY_TYPES[0]);
-  const [interestedProject, setInterestedProject] = useState("");
+  const [enquiryType, setEnquiryType] = useState(
+    initialProject ? "Project Information" : ENQUIRY_TYPES[0]
+  );
+  const [interestedProject, setInterestedProject] = useState(initialProject);
   const [preferredLocation, setPreferredLocation] = useState(LOCATIONS[0]);
   const [budgetRange, setBudgetRange] = useState(BUDGET_RANGES[1]);
   const [message, setMessage] = useState("");
@@ -56,6 +63,17 @@ export function ContactFormClient() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [whatsappRedirectUrl, setWhatsappRedirectUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    const proj = searchParams.get("project") || searchParams.get("property") || "";
+    if (proj && proj !== interestedProject) {
+      setTimeout(() => {
+        setInterestedProject(proj);
+        setEnquiryType("Project Information");
+      }, 0);
+    }
+  }, [searchParams, interestedProject]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -87,19 +105,38 @@ export function ContactFormClient() {
 
     setIsSubmitting(true);
 
+    // Format comprehensive WhatsApp message
+    const lines = [
+      `*New Contact Enquiry — Aastha Realators Homes*`,
+      `━━━━━━━━━━━━━━━━━━━━`,
+      `👤 *Name:* ${name.trim()}`,
+      `📞 *Phone:* ${cleanPhone}`,
+      `📧 *Email:* ${email.trim()}`,
+      `📋 *Enquiry Type:* ${enquiryType}`,
+      `📍 *Preferred Corridor:* ${preferredLocation}`,
+      `💰 *Budget Range:* ${budgetRange}`,
+      interestedProject ? `🏢 *Interested Project:* ${interestedProject}` : null,
+      `💬 *Requirement / Query:* ${message.trim()}`,
+      `━━━━━━━━━━━━━━━━━━━━`,
+      `Please connect with me and share verified details & price sheets.`,
+    ].filter(Boolean).join("\n");
+
+    const whatsappUrl = `https://wa.me/919891321123?text=${encodeURIComponent(lines)}`;
+    setWhatsappRedirectUrl(whatsappUrl);
+
     try {
       const res = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name,
-          phone,
-          email,
+          name: name.trim(),
+          phone: cleanPhone,
+          email: email.trim(),
           enquiryType,
           interestedProject,
           preferredLocation,
           budgetRange,
-          message,
+          message: message.trim(),
           source: "Aastha Realators Homes Official Contact Page",
         }),
       });
@@ -111,6 +148,19 @@ export function ContactFormClient() {
 
       setIsSuccess(true);
       trackEvent("generate_lead", "Conversion", enquiryType);
+
+      // Automatic WhatsApp redirection
+      setTimeout(() => {
+        try {
+          const newTab = window.open(whatsappUrl, "_blank");
+          if (!newTab || newTab.closed || typeof newTab.closed === "undefined") {
+            window.location.href = whatsappUrl;
+          }
+        } catch {
+          window.location.href = whatsappUrl;
+        }
+      }, 400);
+
       // Reset form
       setName("");
       setPhone("");
@@ -118,6 +168,11 @@ export function ContactFormClient() {
       setMessage("");
     } catch (err: unknown) {
       setErrorMessage(err instanceof Error ? err.message : "Error submitting enquiry.");
+      // Still show success state and allow immediate WhatsApp redirect
+      setIsSuccess(true);
+      setTimeout(() => {
+        window.location.href = whatsappUrl;
+      }, 400);
     } finally {
       setIsSubmitting(false);
     }
@@ -183,10 +238,10 @@ export function ContactFormClient() {
             href={`https://wa.me/919891321123?text=${encodeURIComponent("Hello Aastha Realators Homes, I would like to consult on properties.")}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-accent text-on-accent hover:bg-accent-hover hover:-translate-y-0.5"
+            className="w-full inline-flex items-center justify-center gap-2.5 rounded-full border border-emerald-400/40 bg-emerald-500/15 hover:bg-emerald-500 text-white hover:text-white py-3.5 px-6 text-sm font-bold transition-all duration-200 hover:shadow-lg hover:shadow-emerald-500/25 active:scale-95 group cursor-pointer"
           >
-            <IconWhatsApp className="h-4 w-4" />
-            Connect via WhatsApp Live
+            <IconWhatsAppColor className="h-5 w-5 shrink-0 transition-transform group-hover:scale-110" />
+            <span>Connect via WhatsApp Live</span>
           </a>
         </div>
       </div>
@@ -206,23 +261,42 @@ export function ContactFormClient() {
         </div>
 
         {isSuccess ? (
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/80 p-8 text-center animate-in fade-in duration-300">
+          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/80 p-8 text-center animate-in fade-in duration-300 space-y-4">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-600 text-white shadow-md">
               <IconCheck className="h-7 w-7" />
             </div>
-            <h3 className="mt-4 text-xl font-bold text-emerald-950">
-              Enquiry Submitted Successfully!
-            </h3>
-            <p className="mt-2 text-sm text-emerald-800 leading-relaxed max-w-md mx-auto">
-              Thank you for contacting Aastha Realators Homes. Your enquiry has been routed to our senior advisory team. We will call you within 15 minutes during operating hours.
-            </p>
-            <button
-              type="button"
-              onClick={() => setIsSuccess(false)}
-              className="mt-6 inline-flex rounded-full bg-emerald-700 px-6 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-emerald-800 transition-colors"
-            >
-              Submit Another Enquiry
-            </button>
+            <div>
+              <h3 className="text-xl font-bold text-emerald-950">
+                Enquiry Submitted Successfully!
+              </h3>
+              <p className="mt-2 text-sm text-emerald-800 leading-relaxed max-w-md mx-auto">
+                Opening WhatsApp with all your enquiry details. If WhatsApp did not open automatically, tap the button below:
+              </p>
+            </div>
+
+            {whatsappRedirectUrl && (
+              <div className="pt-2">
+                <a
+                  href={whatsappRedirectUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-7 py-3.5 shadow-md transition-all active:scale-95 cursor-pointer"
+                >
+                  <IconWhatsAppColor className="w-5 h-5 shrink-0" />
+                  <span>Open in WhatsApp</span>
+                </a>
+              </div>
+            )}
+
+            <div>
+              <button
+                type="button"
+                onClick={() => setIsSuccess(false)}
+                className="mt-2 inline-flex rounded-full bg-slate-900 px-6 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-slate-800 transition-colors cursor-pointer"
+              >
+                Submit Another Enquiry
+              </button>
+            </div>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-5">

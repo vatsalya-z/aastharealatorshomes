@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
     };
   }
 
-  const canonicalUrl = `https://aastharealatorshomes.com/blog/category/${category.slug}`;
+  const canonicalUrl = `https://www.aastharealatorshomes.com/blog/category/${category.slug}`;
 
   return {
     title: `${category.name} Property Guides & Market Insights | Aastha Realators Homes`,
@@ -95,8 +95,8 @@ export default async function CategoryHubPage({ params }: CategoryPageProps) {
     "@graph": [
       {
         "@type": "CollectionPage",
-        "@id": `https://aastharealatorshomes.com/blog/category/${category.slug}/#webpage`,
-        url: `https://aastharealatorshomes.com/blog/category/${category.slug}`,
+        "@id": `https://www.aastharealatorshomes.com/blog/category/${category.slug}/#webpage`,
+        url: `https://www.aastharealatorshomes.com/blog/category/${category.slug}`,
         name: `${category.name} Guides | Aastha Realators Homes`,
         description: category.description,
       },
@@ -107,19 +107,19 @@ export default async function CategoryHubPage({ params }: CategoryPageProps) {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://aastharealatorshomes.com",
+            item: "https://www.aastharealatorshomes.com",
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "Real Estate Blog",
-            item: "https://aastharealatorshomes.com/blog",
+            item: "https://www.aastharealatorshomes.com/blog",
           },
           {
             "@type": "ListItem",
             position: 3,
             name: category.name,
-            item: `https://aastharealatorshomes.com/blog/category/${category.slug}`,
+            item: `https://www.aastharealatorshomes.com/blog/category/${category.slug}`,
           },
         ],
       },
@@ -217,7 +217,7 @@ export default async function CategoryHubPage({ params }: CategoryPageProps) {
           </div>
 
           {posts.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-7">
               {posts.map((post, idx) => (
                 <BlogCard key={post.slug} post={post} priority={idx === 0} />
               ))}

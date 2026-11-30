@@ -16,6 +16,7 @@ import {
 } from "@/components/Icons";
 import { BRAND_INFO, TRUST_STATS } from "@/data/homepage";
 import { getAboutPageSchema } from "@/lib/seo/schema";
+import { RelatedPages } from "@/components/seo/RelatedPages";
 
 export const metadata: Metadata = {
   title: "About Us — RERA Registered Real Estate Advisory | Aastha Realators Homes",
@@ -30,20 +31,20 @@ export const metadata: Metadata = {
     "Techzone 4 Greater Noida real estate",
   ],
   alternates: {
-    canonical: "https://aastharealatorshomes.com/about",
+    canonical: "https://www.aastharealatorshomes.com/about",
   },
   openGraph: {
     title: "About Aastha Realators Homes | UP-RERA Registered Advisory",
     description:
       "Building Trust, Finding Your Perfect Home. Discover how Aastha Realators Homes brings transparency and verified advisory to NCR residential real estate.",
-    url: "https://aastharealatorshomes.com/about",
+    url: "https://www.aastharealatorshomes.com/about",
     siteName: "Aastha Realators Homes",
     images: [
       {
-        url: "/images/about-hero-hdr.jpg",
+        url: "/images/compare-hero-hdr.jpg",
         width: 1280,
         height: 720,
-        alt: "Aastha Realators Homes — Panoramic Architectural Overview of Modern NCR Luxury Developments",
+        alt: "Aastha Realators Homes — Twin Tower Symmetrical Architecture",
       },
     ],
     type: "website",
@@ -52,7 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "About Us | Aastha Realators Homes",
     description: "UP-RERA registered residential real estate advisory across Delhi NCR.",
-    images: ["/images/about-hero-hdr.jpg"],
+    images: ["/images/compare-hero-hdr.jpg"],
   },
 };
 
@@ -127,31 +128,31 @@ export default function AboutPage() {
       />
       <Navbar />
       <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
-        {/* Universal Split Hero Section */}
+        {/* Universal Split Hero Section - Exchanged with Compare Hero */}
         <PageHero
           id="about-hero"
           breadcrumbs={[{ name: "About Us", url: "/about" }]}
-          eyebrow="OUR STORY & VALUES"
-          titlePrefix="Building Trust,"
-          titleHighlight="Finding Your Perfect Home"
+          eyebrow="SMART PROPERTY COMPARISON TOOL"
+          titlePrefix="Compare Properties"
+          titleHighlight="Side-by-Side"
           animatedWords={[
-            "Your Property Journey",
-            "Trust and Transparency",
-            "Verified Guidance",
-            "UP-RERA Certified",
+            "Compare Smarter",
+            "Choose Better",
+            "Evaluate Confidently",
+            "Side-by-Side Analysis",
           ]}
-          description={BRAND_INFO.footerDescription}
+          description="Select 2 or 3 residential projects to compare prices, floor plan configurations, RERA compliance, amenities and metro proximity side by side."
           primaryCta={{
+            label: "Compare Properties",
+            href: "/compare",
+          }}
+          secondaryCta={{
             label: "Explore Properties",
             href: "/properties",
           }}
-          secondaryCta={{
-            label: "Contact Our Advisors",
-            href: "/contact",
-          }}
-          supportingLine={`UP-RERA Registration No: ${BRAND_INFO.reraNumber} • Certified NCR Advisory`}
-          imageSrc="/images/about-hero.png"
-          imageAlt="Aastha Realators Homes Panoramic Architectural View of Modern NCR Luxury Towers and Advisory Excellence"
+          supportingLine="Objective 5-factor analysis for informed homebuying decisions"
+          imageSrc="/images/compare-hero-hdr.jpg"
+          imageAlt="Aastha Realators Homes Twin Tower Symmetrical Architecture for Side-by-Side Comparison"
           imagePriority={true}
         />
 
@@ -223,14 +224,14 @@ export default function AboutPage() {
                     <IconSparkles className="h-4 w-4 text-accent" />
                     Our Service Guarantee
                   </h3>
-                  <ul className="space-y-2 text-sm text-foreground/85">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-foreground/85">
                     {LEADERSHIP_COMMITMENTS.map((commitment) => (
-                      <li key={commitment} className="flex items-start gap-2.5">
+                      <div key={commitment} className="flex items-start gap-2.5">
                         <IconCheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                         <span>{commitment}</span>
-                      </li>
+                      </div>
                     ))}
-                  </ul>
+                  </div>
                 </div>
               </div>
             </div>
@@ -253,7 +254,7 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="card-grid-reveal mt-12 grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3.5 min-[480px]:gap-4 md:gap-6">
+            <div className="card-grid-reveal mt-12 grid grid-cols-2 gap-2.5 sm:gap-4 md:grid-cols-2 lg:grid-cols-4">
               {VALUES.map((val) => {
                 const Icon = val.icon;
                 return (
@@ -302,7 +303,7 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="card-grid-reveal mt-12 grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3.5 min-[480px]:gap-4 md:gap-6">
+            <div className="card-grid-reveal mt-12 grid grid-cols-2 gap-2.5 sm:gap-4 md:grid-cols-2 lg:grid-cols-4">
               {MILESTONES.map((m) => (
                 <div
                   key={m.title}
@@ -337,6 +338,34 @@ export default function AboutPage() {
           title="Our Physical Consultation Hubs & Direct Desk"
           subtitle="Meet our RERA-registered property advisors in person for one-on-one portfolio reviews, project comparisons, or scheduled site tours with complimentary cab assistance."
         />
+
+        {/* Connected Resources & Advisory Guides (SEO Silo Architecture) */}
+        <section className="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+          <RelatedPages
+            title="Explore Related Real Estate Intelligence & Advisory"
+            subtitle="Navigate verified project listings, corridor growth forecasts, and official UP-RERA validation procedures:"
+            items={[
+              {
+                title: "How to Verify UP-RERA Project Compliance",
+                description: "A step-by-step portal tutorial to cross-check promoter registration, sanctioned maps, and escrow accounts.",
+                href: "/blog/step-by-step-guide-verify-up-rera-property",
+                badge: "Regulatory Guide",
+              },
+              {
+                title: "Delhi NCR High-Growth Investment Corridors",
+                description: "Explore micro-market price benchmarks and infrastructure connectivity across Noida, Greater Noida & Yamuna Expressway.",
+                href: "/locations",
+                badge: "Location Guide",
+              },
+              {
+                title: "Multi-Property Side-by-Side Comparator",
+                description: "Compare layout efficiencies, amenities, carpet area rates, and builder track records across 54+ verified projects.",
+                href: "/compare",
+                badge: "Decision Tool",
+              },
+            ]}
+          />
+        </section>
 
         {/* Final CTA Strip with Comparison Image Background (No Gradient on Image) */}
         <section className="relative overflow-hidden py-20 sm:py-24 lg:py-28 text-white min-h-[520px] flex items-center justify-center">

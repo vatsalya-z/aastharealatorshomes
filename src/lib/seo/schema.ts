@@ -1,7 +1,7 @@
 import { Property } from "@/types/property";
 import { BRAND_INFO } from "@/data/homepage";
 
-const BASE_URL = "https://aastharealatorshomes.com";
+const BASE_URL = "https://www.aastharealatorshomes.com";
 
 /**
  * 1. Organization Schema
@@ -505,5 +505,94 @@ export function getBlogPostingSchema(blog: {
     },
     articleSection: blog.category,
     inLanguage: "en-IN",
+  };
+}
+
+/**
+ * 12. Location Hub & Corridor Page Schema (Place + ItemList)
+ */
+export function getLocationPageSchema(
+  location: {
+    slug: string;
+    name: string;
+    metaDescription: string;
+    keySectors: string[];
+    geoCoordinates?: { latitude: number; longitude: number };
+  },
+  properties: Property[]
+) {
+  const locationUrl = `${BASE_URL}/locations/${location.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Place",
+    "@id": `${locationUrl}#place`,
+    name: `${location.name} Real Estate Corridor`,
+    description: location.metaDescription,
+    url: locationUrl,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: location.name,
+      addressRegion: "Uttar Pradesh",
+      addressCountry: "IN",
+    },
+    geo: location.geoCoordinates
+      ? {
+          "@type": "GeoCoordinates",
+          latitude: location.geoCoordinates.latitude,
+          longitude: location.geoCoordinates.longitude,
+        }
+      : undefined,
+    containsPlace: location.keySectors.map((sector) => ({
+      "@type": "Place",
+      name: sector,
+    })),
+    mainEntity: {
+      "@type": "ItemList",
+      name: `RERA-Registered Properties in ${location.name}`,
+      itemListElement: properties.map((p, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        url: `${BASE_URL}/properties/${p.slug}`,
+        name: `${p.name} by ${p.builder?.name || "Developer"}`,
+      })),
+    },
+  };
+}
+
+/**
+ * 13. Blog Category Hub Schema (CollectionPage + ItemList)
+ */
+export function getBlogCategoryPageSchema(
+  category: {
+    slug: string;
+    name: string;
+    description: string;
+  },
+  blogs: {
+    slug: string;
+    title: string;
+  }[]
+) {
+  const categoryUrl = `${BASE_URL}/blog/category/${category.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${categoryUrl}#collection`,
+    url: categoryUrl,
+    name: `${category.name} Guides & Intelligence | Aastha Realators Homes`,
+    description: category.description,
+    isPartOf: {
+      "@id": `${BASE_URL}/#website`,
+    },
+    mainEntity: {
+      "@type": "ItemList",
+      name: `${category.name} Articles`,
+      itemListElement: blogs.map((b, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        url: `${BASE_URL}/blog/${b.slug}`,
+        name: b.title,
+      })),
+    },
   };
 }

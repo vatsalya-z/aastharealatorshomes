@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/admin/", "/api/"],
     },
-    sitemap: "https://aastharealatorshomes.com/sitemap.xml",
-    host: "https://aastharealatorshomes.com",
+    sitemap: "https://www.aastharealatorshomes.com/sitemap.xml",
+    host: "https://www.aastharealatorshomes.com",
   };
 }

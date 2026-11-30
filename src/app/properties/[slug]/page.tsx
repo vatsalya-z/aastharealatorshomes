@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const ogImage = property.image.startsWith("http")
     ? property.image
-    : `https://aastharealatorshomes.com${property.image}`;
+    : `https://www.aastharealatorshomes.com${property.image}`;
 
   return {
     title,
@@ -59,12 +59,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       `luxury apartments ${property.locality || property.city}`,
     ],
     alternates: {
-      canonical: `https://aastharealatorshomes.com/properties/${property.slug}`,
+      canonical: `https://www.aastharealatorshomes.com/properties/${property.slug}`,
     },
     openGraph: {
       title,
       description,
-      url: `https://aastharealatorshomes.com/properties/${property.slug}`,
+      url: `https://www.aastharealatorshomes.com/properties/${property.slug}`,
       siteName: "Aastha Realators Homes",
       images: [
         {

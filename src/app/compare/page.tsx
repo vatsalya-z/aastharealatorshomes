@@ -1,4 +1,4 @@
-"use client";
+ "use client";
 
 import { useState, useMemo } from "react";
 import Image from "next/image";
@@ -8,6 +8,7 @@ import { Footer } from "@/components/Footer";
 import { useCompare } from "@/context/CompareContext";
 import { PropertySelectorModal } from "@/components/compare/PropertySelectorModal";
 import { PageHero } from "@/components/common/PageHero";
+import { BRAND_INFO } from "@/data/homepage";
 import { Property } from "@/types/property";
 import {
   IconArrowRight,
@@ -125,20 +126,20 @@ export default function ComparePage() {
       <Navbar />
 
       <main className="flex-1 pb-16 lg:pb-24">
-        {/* Universal Split Hero Section */}
+        {/* Universal Split Hero Section - Exchanged with About Hero */}
         <PageHero
           id="compare-hero"
           breadcrumbs={[{ name: "Compare Properties", url: "/compare" }]}
-          eyebrow="SMART PROPERTY COMPARISON TOOL"
-          titlePrefix="Compare Properties"
-          titleHighlight="Side-by-Side"
+          eyebrow="OUR STORY & VALUES"
+          titlePrefix="Building Trust,"
+          titleHighlight="Finding Your Perfect Home"
           animatedWords={[
-            "Compare Smarter",
-            "Choose Better",
-            "Evaluate Confidently",
-            "Side-by-Side Analysis",
+            "Your Property Journey",
+            "Trust and Transparency",
+            "Verified Guidance",
+            "UP-RERA Certified",
           ]}
-          description="Select 2 or 3 residential projects to compare prices, floor plan configurations, RERA compliance, amenities and metro proximity side by side."
+          description={BRAND_INFO.footerDescription}
           primaryCta={
             count >= 2
               ? { label: "View Comparison Matrix", href: "#comparison-matrix" }
@@ -148,9 +149,9 @@ export default function ComparePage() {
             label: "Explore Properties",
             href: "/properties",
           }}
-          supportingLine="Objective 5-factor analysis for informed homebuying decisions"
-          imageSrc="/images/compare-hero-hdr.jpg"
-          imageAlt="Aastha Realators Homes Twin Tower Symmetrical Architecture for Side-by-Side Comparison"
+          supportingLine={`UP-RERA Registration No: ${BRAND_INFO.reraNumber} • Certified NCR Advisory`}
+          imageSrc="/images/about-hero.png"
+          imageAlt="Aastha Realators Homes Panoramic Architectural View of Modern NCR Luxury Towers and Advisory Excellence"
           imagePriority={true}
         >
           {/* Status Badges & Quick Reset Actions */}
@@ -164,7 +165,7 @@ export default function ComparePage() {
               <button
                 type="button"
                 onClick={clearCompare}
-                className="rounded-full border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100 transition-colors"
+                className="btn-badge-rose rounded-full px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
               >
                 Clear Selection
               </button>
@@ -273,6 +274,7 @@ export default function ComparePage() {
                             type="button"
                             onClick={() => removeFromCompare(property.slug)}
                             className="text-xs font-semibold text-rose-600 hover:text-rose-700 transition-colors py-1 cursor-pointer"
+                            style={{ color: "#e11d48" }}
                           >
                             Remove from Comparison
                           </button>
@@ -290,7 +292,7 @@ export default function ComparePage() {
                     onClick={() => openSelectorForSlot(index)}
                     className="card group border-2 border-dashed border-border bg-bg/50 p-6 flex flex-col items-center justify-center text-center cursor-pointer min-h-[360px]"
                   >
-                    <div className="card-icon-box mb-4">
+                    <div className="card-slot-box card-slot-icon mb-4 w-14 h-14 rounded-2xl flex items-center justify-center transition-all">
                       <IconPlus className="h-7 w-7 text-primary" />
                     </div>
 
@@ -298,7 +300,7 @@ export default function ComparePage() {
                       Slot {index + 1}
                     </span>
 
-                    <h3 className="card-title mt-1">
+                    <h3 className="card-title mt-1 text-primary">
                       + Select Property {index + 1}
                     </h3>
 
@@ -306,9 +308,9 @@ export default function ComparePage() {
                       Click to choose from 54+ verified projects across Delhi NCR corridors
                     </p>
 
-                    <span className="card-btn mt-auto">
-                      <span>Choose Property</span>
-                      <IconArrowRight className="h-3.5 w-3.5" />
+                    <span className="card-btn mt-auto" style={{ backgroundColor: "#0F2A4A", color: "#ffffff" }}>
+                      <span style={{ color: "#ffffff" }}>Choose Property</span>
+                      <IconArrowRight className="h-3.5 w-3.5 text-white" />
                     </span>
                   </button>
                 );
@@ -330,14 +332,14 @@ export default function ComparePage() {
                       <button
                         type="button"
                         onClick={() => openSelectorForSlot(3, selectedProperties[3].slug)}
-                        className="rounded-full border border-primary/30 bg-white px-3 py-1 text-xs font-semibold text-primary hover:bg-white"
+                        className="btn-outline-navy rounded-full px-3 py-1 text-xs font-semibold cursor-pointer"
                       >
                         Change
                       </button>
                       <button
                         type="button"
                         onClick={() => removeFromCompare(selectedProperties[3].slug)}
-                        className="rounded-full bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-600 hover:bg-rose-100"
+                        className="btn-badge-rose rounded-full px-3 py-1 text-xs font-semibold cursor-pointer"
                       >
                         Remove
                       </button>
@@ -347,10 +349,10 @@ export default function ComparePage() {
                   <button
                     type="button"
                     onClick={() => openSelectorForSlot(3)}
-                    className="inline-flex items-center gap-2 rounded-full border border-dashed border-primary/50 bg-[var(--bg)] px-5 py-2.5 text-xs font-bold text-primary hover:bg-primary hover:text-white transition-all shadow-xs"
+                    className="btn-outline-navy inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold transition-all shadow-xs cursor-pointer"
                   >
                     <IconPlus className="h-4 w-4" />
-                    Add a 4th Property to Compare
+                    <span>Add a 4th Property to Compare</span>
                   </button>
                 )}
               </div>
@@ -373,27 +375,27 @@ export default function ComparePage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 min-[480px]:gap-4">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-4 md:grid-cols-2 lg:grid-cols-4">
               {POPULAR_PRESETS.map((preset) => (
                 <div
                   key={preset.title}
-                  className="group flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-5 transition-all duration-200 hover:border-primary/50 hover:bg-white hover:shadow-md"
+                  className="group flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-3 sm:p-5 transition-all duration-200 hover:border-primary/50 hover:bg-white hover:shadow-md"
                 >
                   <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="rounded-full bg-primary px-2.5 py-0.5 text-[10px] font-bold text-white">
+                    <div className="flex items-center justify-between gap-1 mb-1.5 sm:mb-2">
+                      <span className="rounded-full bg-primary px-2 py-0.5 text-[9px] sm:text-[10px] font-bold text-white truncate max-w-[90px] sm:max-w-none">
                         {preset.corridor}
                       </span>
-                      <span className="text-[11px] font-semibold text-muted-foreground">
-                        {preset.count} Properties
+                      <span className="text-[10px] sm:text-[11px] font-semibold text-muted-foreground whitespace-nowrap">
+                        {preset.count} Pts
                       </span>
                     </div>
 
-                    <h3 className="text-sm font-extrabold text-foreground group-hover:text-primary transition-colors">
+                    <h3 className="text-xs sm:text-sm font-extrabold text-foreground group-hover:text-primary transition-colors line-clamp-2">
                       {preset.title}
                     </h3>
 
-                    <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
+                    <p className="text-[11px] sm:text-xs text-muted-foreground mt-1 leading-relaxed line-clamp-2 sm:line-clamp-none">
                       {preset.description}
                     </p>
                   </div>
@@ -407,10 +409,10 @@ export default function ComparePage() {
                         el.scrollIntoView({ behavior: "smooth" });
                       }
                     }}
-                    className="mt-4 inline-flex items-center justify-center gap-1.5 rounded-full bg-primary hover:bg-primary-hover py-2 text-xs font-bold text-white transition-all shadow-xs"
+                    className="mt-3 sm:mt-4 inline-flex items-center justify-center gap-1 rounded-full bg-primary hover:bg-primary-hover py-1.5 sm:py-2 px-2 text-[10px] sm:text-xs font-bold text-white transition-all shadow-xs"
                   >
-                    Compare These {preset.count} Projects
-                    <IconArrowRight className="h-3.5 w-3.5 text-white" />
+                    Compare {preset.count}
+                    <IconArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-white" />
                   </button>
                 </div>
               ))}
@@ -434,22 +436,25 @@ export default function ComparePage() {
                 </div>
 
                 {/* Corridor Tabs */}
-                <div className="flex items-center justify-center gap-1 overflow-x-auto text-xs scrollbar-none max-w-full">
+                <div className="flex items-center justify-center gap-1.5 overflow-x-auto text-xs scrollbar-none max-w-full py-1">
                   {["All", "Noida Expressway", "Greater Noida West", "Yamuna Expressway", "Ghaziabad"].map(
-                    (corridor) => (
-                      <button
-                        key={corridor}
-                        type="button"
-                        onClick={() => setInlineCorridor(corridor)}
-                        className={`shrink-0 rounded-full px-3 py-1 font-medium transition-all ${
-                          inlineCorridor === corridor
-                            ? "bg-primary text-white font-semibold shadow-xs"
-                            : "bg-[var(--bg)] text-[var(--primary)] hover:bg-[var(--border)]"
-                        }`}
-                      >
-                        {corridor}
-                      </button>
-                    )
+                    (corridor) => {
+                      const isActive = inlineCorridor === corridor;
+                      return (
+                        <button
+                          key={corridor}
+                          type="button"
+                          onClick={() => setInlineCorridor(corridor)}
+                          className={`shrink-0 rounded-full px-3.5 py-1.5 font-semibold transition-all cursor-pointer text-xs border ${
+                            isActive
+                              ? "bg-primary !text-white border-primary shadow-xs"
+                              : "bg-slate-100 !text-slate-800 border-slate-300 hover:bg-slate-200"
+                          }`}
+                        >
+                          <span className={isActive ? "!text-white" : "!text-slate-800"}>{corridor}</span>
+                        </button>
+                      );
+                    }
                   )}
                 </div>
               </div>
@@ -468,7 +473,8 @@ export default function ComparePage() {
                   <button
                     type="button"
                     onClick={() => setInlineSearch("")}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground text-xs"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground text-xs cursor-pointer"
+                    style={{ color: "#64748b" }}
                   >
                     ✕
                   </button>
@@ -515,18 +521,21 @@ export default function ComparePage() {
                           <button
                             type="button"
                             onClick={() => removeFromCompare(p.slug)}
-                            className="rounded-full bg-emerald-100 text-emerald-800 px-3 py-1 text-[11px] font-bold flex items-center gap-1 hover:bg-rose-100 hover:text-rose-700 transition-colors"
+                            className="rounded-full bg-emerald-100 text-emerald-800 px-3 py-1 text-[11px] font-bold flex items-center gap-1 hover:bg-rose-100 hover:text-rose-700 transition-colors cursor-pointer"
                             title="Click to remove"
+                            style={{ color: "#065f46", backgroundColor: "#d1fae5" }}
                           >
-                            <IconCheck className="h-3 w-3" /> Added
+                            <IconCheck className="h-3 w-3" style={{ color: "#065f46" }} />
+                            <span style={{ color: "#065f46" }}>Added</span>
                           </button>
                         ) : (
                           <button
                             type="button"
                             onClick={() => addToCompare(p.slug)}
-                            className="rounded-full bg-primary px-3 py-1 text-[11px] font-bold text-white shadow-xs hover:bg-primary/90 transition-all hover:scale-102"
+                            className="rounded-full bg-primary px-3 py-1 text-[11px] font-bold text-white shadow-xs hover:bg-primary-hover transition-all hover:scale-102 cursor-pointer"
+                            style={{ backgroundColor: "#0F2A4A", color: "#ffffff" }}
                           >
-                            + Compare
+                            <span style={{ color: "#ffffff" }}>+ Compare</span>
                           </button>
                         )}
                       </div>
@@ -543,34 +552,34 @@ export default function ComparePage() {
               <span className="inline-block text-xs font-semibold tracking-wider text-accent uppercase">
                 Step 2: Deep Analysis
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground mt-0.5">
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-foreground mt-0.5 px-2 break-words text-balance text-center">
                 Side-by-Side Property Comparison Matrix
               </h2>
-              <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
+              <p className="text-xs sm:text-sm text-muted-foreground mt-1 px-2 leading-relaxed">
                 {count >= 2
                   ? `Evaluating ${count} projects across 5 objective pillars: pricing, RERA compliance, layout efficiency, builder delivery records, and transit connectivity.`
                   : "Compare projects side-by-side across pricing benchmarks, floor plans, RERA approvals, amenities, and metro transit distances."}
               </p>
 
               {count >= 2 ? (
-                <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
                   {count < 4 && (
                     <button
                       type="button"
                       onClick={() => openSelectorForSlot(count)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-white px-4 py-2 text-xs font-bold text-primary hover:bg-[var(--row-stripe)] shadow-xs transition-all"
+                      className="btn-outline-navy inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold shadow-xs transition-all cursor-pointer"
                     >
                       <IconPlus className="h-3.5 w-3.5" />
-                      Add Another Property
+                      <span>Add Another Property</span>
                     </button>
                   )}
 
                   <button
                     type="button"
                     onClick={clearCompare}
-                    className="rounded-full bg-rose-50 border border-rose-200 px-4 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-100 transition-colors"
+                    className="btn-badge-rose rounded-full px-4 py-2 text-xs font-semibold transition-colors cursor-pointer"
                   >
-                    Clear All
+                    <span>Clear All</span>
                   </button>
                 </div>
               ) : null}
@@ -594,39 +603,43 @@ export default function ComparePage() {
                 >
                   {/* Mobile "Swipe to compare" hint */}
                   {!hasScrolledTable && (
-                    <div className="lg:hidden flex items-center justify-between py-2 px-4 bg-accent/20 border-b border-accent/30 text-primary text-xs font-bold">
+                    <div className="lg:hidden flex items-center justify-between py-2 px-3 sm:px-4 bg-accent/20 border-b border-accent/30 text-primary text-[11px] sm:text-xs font-bold">
                       <span className="flex items-center gap-1.5">
                         <span>👉 Swipe horizontally to compare properties</span>
                       </span>
                       <span className="text-[10px] text-muted font-normal">(Auto-hides on swipe)</span>
                     </div>
                   )}
-                  <table className="compare-table is-visible is-revealed w-full min-w-[620px] sm:min-w-[760px] border-collapse text-left text-xs">
+                  <table className="compare-table is-visible is-revealed w-full min-w-[560px] sm:min-w-[760px] md:min-w-[860px] border-collapse text-left text-xs">
                   {/* Sticky Table Header: Property Cards Columns */}
                   <thead>
                     <tr className="border-b border-[var(--border)] bg-[var(--bg)]">
-                      <th className="sticky left-0 z-30 w-36 sm:w-48 min-w-[130px] sm:min-w-[190px] bg-surface p-3.5 sm:p-5 font-bold uppercase tracking-wider text-muted-foreground border-r border-[var(--border)] shadow-xs">
-                        Specifications
+                      <th className="sticky left-0 z-30 w-38 sm:w-52 min-w-[140px] sm:min-w-[210px] bg-white p-3 sm:p-5 font-bold uppercase tracking-wider text-foreground border-r border-[var(--border)] shadow-[2px_0_6px_-2px_rgba(0,0,0,0.08)] align-bottom">
+                        <span className="text-[10px] sm:text-xs font-extrabold tracking-wider text-muted-foreground uppercase">
+                          Specifications
+                        </span>
                       </th>
 
                       {selectedProperties.map((p, pIndex) => (
                         <th
                           key={p.slug}
-                          className="min-w-[150px] sm:min-w-[260px] p-3.5 sm:p-5 align-top border-r border-[var(--border)] last:border-r-0"
+                          className="min-w-[190px] sm:min-w-[260px] p-3 sm:p-5 align-top border-r border-[var(--border)] last:border-r-0 bg-white"
+                          style={{ scrollSnapAlign: "start" }}
                         >
-                          <div className="flex flex-col space-y-3">
+                          <div className="flex flex-col space-y-2.5 sm:space-y-3">
                             {/* Card Thumbnail */}
-                            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[var(--border)] bg-muted">
+                            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl sm:rounded-2xl border border-[var(--border)] bg-muted">
                               <Image
                                 src={p.image || "/images/properties/default-prop.jpg"}
                                 alt={p.name}
                                 fill
+                                sizes="(max-width: 640px) 200px, 260px"
                                 className="object-cover"
                               />
                               <button
                                 type="button"
                                 onClick={() => removeFromCompare(p.slug)}
-                                className="absolute top-2 right-2 flex h-7 w-7 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-xs hover:bg-rose-600 transition-colors"
+                                className="absolute top-2 right-2 flex h-7 w-7 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-xs hover:bg-rose-600 transition-colors cursor-pointer"
                                 title={`Remove ${p.name}`}
                                 aria-label={`Remove ${p.name}`}
                               >
@@ -634,42 +647,42 @@ export default function ComparePage() {
                               </button>
                             </div>
 
-                            <div>
-                              <div className="flex items-center justify-between">
-                                <span className="text-[11px] font-bold uppercase text-primary tracking-wider">
+                            <div className="space-y-1">
+                              <div className="flex items-center justify-between gap-1">
+                                <span className="text-[10px] sm:text-[11px] font-bold uppercase text-primary tracking-wider truncate">
                                   {p.builder?.name}
                                 </span>
-                                <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary">
+                                <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] sm:text-[10px] font-bold text-primary shrink-0">
                                   Slot {pIndex + 1}
                                 </span>
                               </div>
-                              <h3 className="text-base font-extrabold text-foreground line-clamp-1 mt-0.5">
+                              <h3 className="text-xs sm:text-base font-extrabold text-foreground leading-snug break-words">
                                 {p.name}
                               </h3>
-                              <p className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5">
-                                <IconMapPin className="h-3 w-3 text-primary shrink-0" />
-                                {p.locality ? `${p.locality}, ` : ""}{p.city}
+                              <p className="text-[11px] sm:text-xs text-muted-foreground flex items-start gap-1 leading-snug break-words">
+                                <IconMapPin className="h-3 w-3 text-primary shrink-0 mt-0.5" />
+                                <span>{p.locality ? `${p.locality}, ` : ""}{p.city}</span>
                               </p>
-                              <div className="mt-2 text-sm font-extrabold text-primary">
+                              <div className="pt-1 text-xs sm:text-sm font-extrabold text-primary whitespace-nowrap">
                                 {p.priceRangeLabel}
                               </div>
                             </div>
 
-                            <div className="flex items-center gap-2 pt-1">
+                            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 sm:gap-2 pt-1 w-full">
                               <Link
                                 href={`/properties/${p.slug}`}
-                                className="flex-1 inline-flex items-center justify-center gap-1 rounded-full bg-primary/10 hover:bg-primary py-2 text-xs font-semibold text-primary hover:text-white transition-colors"
+                                className="w-full sm:flex-1 inline-flex items-center justify-center gap-1 rounded-full bg-primary/10 hover:bg-primary py-1.5 sm:py-2 px-2 text-[11px] sm:text-xs font-semibold text-primary hover:text-white transition-colors text-center"
                               >
                                 View Details
-                                <IconArrowRight className="h-3 w-3" />
+                                <IconArrowRight className="h-3 w-3 shrink-0" />
                               </Link>
                               <button
                                 type="button"
                                 onClick={() => openSelectorForSlot(pIndex, p.slug)}
-                                className="inline-flex rounded-full border border-[var(--border)] bg-white px-3 py-2 text-xs font-semibold text-foreground hover:bg-[var(--bg)] transition-colors"
+                                className="btn-outline-navy w-full sm:w-auto inline-flex items-center justify-center rounded-full px-2.5 sm:px-3 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer text-center"
                                 title="Swap this property"
                               >
-                                Swap
+                                <span>Swap</span>
                               </button>
                             </div>
                           </div>
@@ -678,13 +691,13 @@ export default function ComparePage() {
 
                       {/* Add Slot Column if < 4 */}
                       {count < 4 && (
-                        <th className="min-w-[200px] p-5 align-middle text-center bg-[var(--bg)]/50">
+                        <th className="min-w-[170px] sm:min-w-[200px] p-3 sm:p-5 align-middle text-center bg-[var(--bg)]/50">
                           <button
                             type="button"
                             onClick={() => openSelectorForSlot(count)}
-                            className="flex flex-col items-center justify-center w-full min-h-[220px] rounded-2xl border-2 border-dashed border-[var(--border)] bg-white p-4 text-center transition-all hover:border-primary hover:bg-primary/5 cursor-pointer"
+                            className="flex flex-col items-center justify-center w-full min-h-[200px] sm:min-h-[220px] rounded-2xl border-2 border-dashed border-[var(--border)] bg-white p-3 sm:p-4 text-center transition-all hover:border-primary hover:bg-primary/5 cursor-pointer group"
                           >
-                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--row-stripe)] text-primary mb-2">
+                            <div className="card-slot-box card-slot-icon flex h-10 w-10 items-center justify-center rounded-xl mb-2 transition-colors">
                               <IconPlus className="h-5 w-5" />
                             </div>
                             <span className="text-xs font-bold text-primary">
@@ -701,101 +714,105 @@ export default function ComparePage() {
 
                   <tbody className="divide-y divide-[var(--border)]">
                     {/* SECTION: BASIC INFORMATION */}
-                    <tr className="bg-[var(--row-stripe)]/60 font-extrabold text-primary">
-                      <td colSpan={count + (count < 4 ? 2 : 1)} className="p-3.5 pl-5 uppercase tracking-wider text-[11px]">
-                        1. Basic Project Information
+                    <tr className="bg-[var(--row-stripe)]/80 font-extrabold text-primary border-t-2 border-b border-[var(--border)]">
+                      <td colSpan={count + (count < 4 ? 2 : 1)} className="p-2.5 sm:p-3 pl-3 sm:pl-5 uppercase tracking-wider text-[11px] font-extrabold text-primary">
+                        <span className="sticky left-3 sm:left-5 inline-flex items-center font-extrabold uppercase tracking-wider text-[11px] text-primary">
+                          1. Basic Project Information
+                        </span>
                       </td>
                     </tr>
                     <tr>
-                      <td className="sticky left-0 bg-white p-3.5 pl-5 font-bold text-foreground border-r border-[var(--border)]">
+                      <td className="sticky left-0 z-20 bg-white p-3 sm:p-3.5 pl-3 sm:pl-5 text-xs font-bold text-foreground border-r border-[var(--border)] shadow-[2px_0_6px_-2px_rgba(0,0,0,0.08)] leading-snug break-words">
                         Project Name
                       </td>
                       {selectedProperties.map((p) => (
-                        <td key={p.slug} className="p-3.5 font-bold text-foreground border-r border-[var(--border)] last:border-r-0">
+                        <td key={p.slug} className="p-3 sm:p-3.5 text-xs sm:text-sm font-bold text-foreground border-r border-[var(--border)] last:border-r-0 leading-relaxed break-words">
                           {p.name}
                         </td>
                       ))}
-                      {count < 4 && <td className="p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
+                      {count < 4 && <td className="p-3 sm:p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
                     </tr>
                     <tr>
-                      <td className="sticky left-0 bg-white p-3.5 pl-5 font-bold text-foreground border-r border-[var(--border)]">
+                      <td className="sticky left-0 z-20 bg-white p-3 sm:p-3.5 pl-3 sm:pl-5 text-xs font-bold text-foreground border-r border-[var(--border)] shadow-[2px_0_6px_-2px_rgba(0,0,0,0.08)] leading-snug break-words">
                         Developer Group
                       </td>
                       {selectedProperties.map((p) => (
-                        <td key={p.slug} className="p-3.5 text-primary font-semibold border-r border-[var(--border)] last:border-r-0">
+                        <td key={p.slug} className="p-3 sm:p-3.5 text-xs sm:text-sm text-primary font-semibold border-r border-[var(--border)] last:border-r-0 leading-relaxed break-words">
                           {p.builder?.name || "Not Available"}
                         </td>
                       ))}
-                      {count < 4 && <td className="p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
+                      {count < 4 && <td className="p-3 sm:p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
                     </tr>
                     <tr>
-                      <td className="sticky left-0 bg-white p-3.5 pl-5 font-bold text-foreground border-r border-[var(--border)]">
+                      <td className="sticky left-0 z-20 bg-white p-3 sm:p-3.5 pl-3 sm:pl-5 text-xs font-bold text-foreground border-r border-[var(--border)] shadow-[2px_0_6px_-2px_rgba(0,0,0,0.08)] leading-snug break-words">
                         Corridor &amp; Locality
                       </td>
                       {selectedProperties.map((p) => (
-                        <td key={p.slug} className="p-3.5 text-muted-foreground border-r border-[var(--border)] last:border-r-0">
+                        <td key={p.slug} className="p-3 sm:p-3.5 text-xs text-muted-foreground border-r border-[var(--border)] last:border-r-0 leading-relaxed break-words">
                           {p.city}{p.locality ? ` (${p.locality})` : ""}
                         </td>
                       ))}
-                      {count < 4 && <td className="p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
+                      {count < 4 && <td className="p-3 sm:p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
                     </tr>
                     <tr>
-                      <td className="sticky left-0 bg-white p-3.5 pl-5 font-bold text-foreground border-r border-[var(--border)]">
+                      <td className="sticky left-0 z-20 bg-white p-3 sm:p-3.5 pl-3 sm:pl-5 text-xs font-bold text-foreground border-r border-[var(--border)] shadow-[2px_0_6px_-2px_rgba(0,0,0,0.08)] leading-snug break-words">
                         Property Segment
                       </td>
                       {selectedProperties.map((p) => (
-                        <td key={p.slug} className="p-3.5 text-foreground border-r border-[var(--border)] last:border-r-0">
+                        <td key={p.slug} className="p-3 sm:p-3.5 text-xs text-foreground border-r border-[var(--border)] last:border-r-0 leading-relaxed break-words">
                           {p.category} ({p.kind})
                         </td>
                       ))}
-                      {count < 4 && <td className="p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
+                      {count < 4 && <td className="p-3 sm:p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
                     </tr>
                     <tr>
-                      <td className="sticky left-0 bg-white p-3.5 pl-5 font-bold text-foreground border-r border-[var(--border)]">
+                      <td className="sticky left-0 z-20 bg-white p-3 sm:p-3.5 pl-3 sm:pl-5 text-xs font-bold text-foreground border-r border-[var(--border)] shadow-[2px_0_6px_-2px_rgba(0,0,0,0.08)] leading-snug break-words">
                         Price Range
                       </td>
                       {selectedProperties.map((p) => (
-                        <td key={p.slug} className="p-3.5 font-extrabold text-primary border-r border-[var(--border)] last:border-r-0">
+                        <td key={p.slug} className="p-3 sm:p-3.5 text-xs sm:text-sm font-extrabold text-primary border-r border-[var(--border)] last:border-r-0 whitespace-nowrap">
                           {p.priceRangeLabel}
                         </td>
                       ))}
-                      {count < 4 && <td className="p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
+                      {count < 4 && <td className="p-3 sm:p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
                     </tr>
 
                     {/* SECTION: CONFIGURATION & AREA */}
-                    <tr className="bg-[var(--row-stripe)]/60 font-extrabold text-primary">
-                      <td colSpan={count + (count < 4 ? 2 : 1)} className="p-3.5 pl-5 uppercase tracking-wider text-[11px]">
-                        2. Configuration &amp; Area
+                    <tr className="bg-[var(--row-stripe)]/80 font-extrabold text-primary border-t-2 border-b border-[var(--border)]">
+                      <td colSpan={count + (count < 4 ? 2 : 1)} className="p-2.5 sm:p-3 pl-3 sm:pl-5 uppercase tracking-wider text-[11px] font-extrabold text-primary">
+                        <span className="sticky left-3 sm:left-5 inline-flex items-center font-extrabold uppercase tracking-wider text-[11px] text-primary">
+                          2. Configuration &amp; Area
+                        </span>
                       </td>
                     </tr>
                     <tr>
-                      <td className="sticky left-0 bg-white p-3.5 pl-5 font-bold text-foreground border-r border-[var(--border)]">
+                      <td className="sticky left-0 z-20 bg-white p-3 sm:p-3.5 pl-3 sm:pl-5 text-xs font-bold text-foreground border-r border-[var(--border)] shadow-[2px_0_6px_-2px_rgba(0,0,0,0.08)] leading-snug break-words">
                         Available BHKs
                       </td>
                       {selectedProperties.map((p) => (
-                        <td key={p.slug} className="p-3.5 font-bold text-foreground border-r border-[var(--border)] last:border-r-0">
+                        <td key={p.slug} className="p-3 sm:p-3.5 text-xs font-bold text-foreground border-r border-[var(--border)] last:border-r-0 leading-relaxed break-words">
                           {p.configs || "Not Available"}
                         </td>
                       ))}
-                      {count < 4 && <td className="p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
+                      {count < 4 && <td className="p-3 sm:p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
                     </tr>
                     <tr>
-                      <td className="sticky left-0 bg-white p-3.5 pl-5 font-bold text-foreground border-r border-[var(--border)]">
+                      <td className="sticky left-0 z-20 bg-white p-3 sm:p-3.5 pl-3 sm:pl-5 text-xs font-bold text-foreground border-r border-[var(--border)] shadow-[2px_0_6px_-2px_rgba(0,0,0,0.08)] leading-snug break-words">
                         Site Land Area
                       </td>
                       {selectedProperties.map((p) => (
-                        <td key={p.slug} className="p-3.5 text-muted-foreground border-r border-[var(--border)] last:border-r-0">
+                        <td key={p.slug} className="p-3 sm:p-3.5 text-xs text-muted-foreground border-r border-[var(--border)] last:border-r-0 leading-relaxed break-words">
                           {p.areaAcres ? `${p.areaAcres} Acres` : "Not Available"}
                         </td>
                       ))}
-                      {count < 4 && <td className="p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
+                      {count < 4 && <td className="p-3 sm:p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
                     </tr>
                     <tr>
-                      <td className="sticky left-0 bg-white p-3.5 pl-5 font-bold text-foreground border-r border-[var(--border)]">
+                      <td className="sticky left-0 z-20 bg-white p-3 sm:p-3.5 pl-3 sm:pl-5 text-xs font-bold text-foreground border-r border-[var(--border)] shadow-[2px_0_6px_-2px_rgba(0,0,0,0.08)] leading-snug break-words">
                         Floor Plans Available
                       </td>
                       {selectedProperties.map((p) => (
-                        <td key={p.slug} className="p-3.5 text-foreground border-r border-[var(--border)] last:border-r-0">
+                        <td key={p.slug} className="p-3 sm:p-3.5 text-xs text-foreground border-r border-[var(--border)] last:border-r-0 leading-relaxed break-words">
                           {p.floorPlans && p.floorPlans.length > 0 ? (
                             <span className="font-semibold text-emerald-700">
                               {p.floorPlans.length} Architectural Layouts
@@ -805,70 +822,76 @@ export default function ComparePage() {
                           )}
                         </td>
                       ))}
-                      {count < 4 && <td className="p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
+                      {count < 4 && <td className="p-3 sm:p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
                     </tr>
 
                     {/* SECTION: PROJECT STATUS */}
-                    <tr className="bg-[var(--row-stripe)]/60 font-extrabold text-primary">
-                      <td colSpan={count + (count < 4 ? 2 : 1)} className="p-3.5 pl-5 uppercase tracking-wider text-[11px]">
-                        3. Project Scale &amp; RERA Compliance
+                    <tr className="bg-[var(--row-stripe)]/80 font-extrabold text-primary border-t-2 border-b border-[var(--border)]">
+                      <td colSpan={count + (count < 4 ? 2 : 1)} className="p-2.5 sm:p-3 pl-3 sm:pl-5 uppercase tracking-wider text-[11px] font-extrabold text-primary">
+                        <span className="sticky left-3 sm:left-5 inline-flex items-center font-extrabold uppercase tracking-wider text-[11px] text-primary">
+                          3. Project Scale &amp; RERA Compliance
+                        </span>
                       </td>
                     </tr>
                     <tr>
-                      <td className="sticky left-0 bg-white p-3.5 pl-5 font-bold text-foreground border-r border-[var(--border)]">
+                      <td className="sticky left-0 z-20 bg-white p-3 sm:p-3.5 pl-3 sm:pl-5 text-xs font-bold text-foreground border-r border-[var(--border)] shadow-[2px_0_6px_-2px_rgba(0,0,0,0.08)] leading-snug break-words">
                         Construction Status
                       </td>
                       {selectedProperties.map((p) => (
-                        <td key={p.slug} className="p-3.5 font-semibold text-foreground border-r border-[var(--border)] last:border-r-0">
-                          <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-primary text-[11px] font-bold">
+                        <td key={p.slug} className="p-3 sm:p-3.5 font-semibold text-foreground border-r border-[var(--border)] last:border-r-0 leading-relaxed">
+                          <span className="inline-block rounded-full bg-primary/10 px-2.5 py-0.5 text-primary text-[10px] sm:text-[11px] font-bold whitespace-nowrap">
                             {p.possession}
                           </span>
                         </td>
                       ))}
-                      {count < 4 && <td className="p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
+                      {count < 4 && <td className="p-3 sm:p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
                     </tr>
                     <tr>
-                      <td className="sticky left-0 bg-white p-3.5 pl-5 font-bold text-foreground border-r border-[var(--border)]">
+                      <td className="sticky left-0 z-20 bg-white p-3 sm:p-3.5 pl-3 sm:pl-5 text-xs font-bold text-foreground border-r border-[var(--border)] shadow-[2px_0_6px_-2px_rgba(0,0,0,0.08)] leading-snug break-words">
                         Target Possession
                       </td>
                       {selectedProperties.map((p) => (
-                        <td key={p.slug} className="p-3.5 text-muted-foreground border-r border-[var(--border)] last:border-r-0">
+                        <td key={p.slug} className="p-3 sm:p-3.5 text-xs text-muted-foreground border-r border-[var(--border)] last:border-r-0 leading-relaxed break-words">
                           {p.possessionDate || "As per RERA"}
                         </td>
                       ))}
-                      {count < 4 && <td className="p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
+                      {count < 4 && <td className="p-3 sm:p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
                     </tr>
                     <tr>
-                      <td className="sticky left-0 bg-white p-3.5 pl-5 font-bold text-foreground border-r border-[var(--border)]">
+                      <td className="sticky left-0 z-20 bg-white p-3 sm:p-3.5 pl-3 sm:pl-5 text-xs font-bold text-foreground border-r border-[var(--border)] shadow-[2px_0_6px_-2px_rgba(0,0,0,0.08)] leading-snug break-words">
                         Towers &amp; Units
                       </td>
                       {selectedProperties.map((p) => (
-                        <td key={p.slug} className="p-3.5 text-muted-foreground border-r border-[var(--border)] last:border-r-0">
-                          {p.towers ? `${p.towers} Towers` : "Not Available"} • {p.totalUnits ? `${p.totalUnits} Units` : ""}
+                        <td key={p.slug} className="p-3 sm:p-3.5 text-xs text-muted-foreground border-r border-[var(--border)] last:border-r-0 leading-relaxed break-words">
+                          {p.towers ? `${p.towers} Towers` : "Not Available"}{p.totalUnits ? ` • ${p.totalUnits} Units` : ""}
                         </td>
                       ))}
-                      {count < 4 && <td className="p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
+                      {count < 4 && <td className="p-3 sm:p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
                     </tr>
                     <tr>
-                      <td className="sticky left-0 bg-white p-3.5 pl-5 font-bold text-foreground border-r border-[var(--border)]">
+                      <td className="sticky left-0 z-20 bg-white p-3 sm:p-3.5 pl-3 sm:pl-5 text-xs font-bold text-foreground border-r border-[var(--border)] shadow-[2px_0_6px_-2px_rgba(0,0,0,0.08)] leading-snug break-words">
                         UP-RERA Registration
                       </td>
                       {selectedProperties.map((p) => (
-                        <td key={p.slug} className="p-3.5 font-mono text-[11px] text-muted-foreground border-r border-[var(--border)] last:border-r-0">
+                        <td key={p.slug} className="p-3 sm:p-3.5 font-mono text-[10px] sm:text-[11px] text-muted-foreground border-r border-[var(--border)] last:border-r-0 leading-relaxed break-words">
                           {p.reraId ? (
-                            <span className="text-emerald-700 font-semibold">{p.reraId}</span>
+                            <span className="text-emerald-700 font-semibold break-all leading-tight">
+                              {p.reraId}
+                            </span>
                           ) : (
                             "Not Available"
                           )}
                         </td>
                       ))}
-                      {count < 4 && <td className="p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
+                      {count < 4 && <td className="p-3 sm:p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
                     </tr>
 
                     {/* SECTION: AMENITIES */}
-                    <tr className="bg-[var(--row-stripe)]/60 font-extrabold text-primary">
-                      <td colSpan={count + (count < 4 ? 2 : 1)} className="p-3.5 pl-5 uppercase tracking-wider text-[11px]">
-                        4. Amenities &amp; Facilities
+                    <tr className="bg-[var(--row-stripe)]/80 font-extrabold text-primary border-t-2 border-b border-[var(--border)]">
+                      <td colSpan={count + (count < 4 ? 2 : 1)} className="p-2.5 sm:p-3 pl-3 sm:pl-5 uppercase tracking-wider text-[11px] font-extrabold text-primary">
+                        <span className="sticky left-3 sm:left-5 inline-flex items-center font-extrabold uppercase tracking-wider text-[11px] text-primary">
+                          4. Amenities &amp; Facilities
+                        </span>
                       </td>
                     </tr>
                     {[
@@ -881,7 +904,7 @@ export default function ComparePage() {
                       { key: "garden", label: "Landscaped Gardens" },
                     ].map((amenity) => (
                       <tr key={amenity.key}>
-                        <td className="sticky left-0 bg-white p-3.5 pl-5 font-bold text-foreground border-r border-[var(--border)]">
+                        <td className="sticky left-0 z-20 bg-white p-3 sm:p-3.5 pl-3 sm:pl-5 text-xs font-bold text-foreground border-r border-[var(--border)] shadow-[2px_0_6px_-2px_rgba(0,0,0,0.08)] leading-snug break-words">
                           {amenity.label}
                         </td>
                         {selectedProperties.map((p) => {
@@ -890,89 +913,92 @@ export default function ComparePage() {
                             (p.amenityList && p.amenityList.some((a) => a.key.includes(amenity.key) && a.available));
 
                           return (
-                            <td key={p.slug} className="p-3.5 border-r border-[var(--border)] last:border-r-0">
+                            <td key={p.slug} className="p-3 sm:p-3.5 border-r border-[var(--border)] last:border-r-0 leading-relaxed">
                               {hasAmenity ? (
-                                <span className="inline-flex items-center gap-1.5 font-bold text-emerald-700">
-                                  <IconCheck className="h-4 w-4" /> Available
+                                <span className="inline-flex items-center gap-1.5 font-bold text-emerald-700 text-xs">
+                                  <IconCheck className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" /> Available
                                 </span>
                               ) : (
-                                <span className="text-muted-foreground">Standard</span>
+                                <span className="text-muted-foreground text-xs">Standard</span>
                               )}
                             </td>
                           );
                         })}
-                        {count < 4 && <td className="p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
+                        {count < 4 && <td className="p-3 sm:p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
                       </tr>
                     ))}
 
                     {/* SECTION: CONNECTIVITY */}
-                    <tr className="bg-[var(--row-stripe)]/60 font-extrabold text-primary">
-                      <td colSpan={count + (count < 4 ? 2 : 1)} className="p-3.5 pl-5 uppercase tracking-wider text-[11px]">
-                        5. Arterial Connectivity &amp; Transit
+                    <tr className="bg-[var(--row-stripe)]/80 font-extrabold text-primary border-t-2 border-b border-[var(--border)]">
+                      <td colSpan={count + (count < 4 ? 2 : 1)} className="p-2.5 sm:p-3 pl-3 sm:pl-5 uppercase tracking-wider text-[11px] font-extrabold text-primary">
+                        <span className="sticky left-3 sm:left-5 inline-flex items-center font-extrabold uppercase tracking-wider text-[11px] text-primary">
+                          5. Arterial Connectivity &amp; Transit
+                        </span>
                       </td>
                     </tr>
                     <tr>
-                      <td className="sticky left-0 bg-white p-3.5 pl-5 font-bold text-foreground border-r border-[var(--border)]">
+                      <td className="sticky left-0 z-20 bg-white p-3 sm:p-3.5 pl-3 sm:pl-5 text-xs font-bold text-foreground border-r border-[var(--border)] shadow-[2px_0_6px_-2px_rgba(0,0,0,0.08)] leading-snug break-words">
                         Nearest Metro Station
                       </td>
                       {selectedProperties.map((p) => (
-                        <td key={p.slug} className="p-3.5 text-foreground font-semibold border-r border-[var(--border)] last:border-r-0">
+                        <td key={p.slug} className="p-3 sm:p-3.5 text-xs sm:text-sm text-foreground font-semibold border-r border-[var(--border)] last:border-r-0 leading-relaxed break-words">
                           {p.location?.metroKm ? `${p.location.metroKm} km` : "Expressway Transit"}
                         </td>
                       ))}
-                      {count < 4 && <td className="p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
+                      {count < 4 && <td className="p-3 sm:p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
                     </tr>
                     <tr>
-                      <td className="sticky left-0 bg-white p-3.5 pl-5 font-bold text-foreground border-r border-[var(--border)]">
+                      <td className="sticky left-0 z-20 bg-white p-3 sm:p-3.5 pl-3 sm:pl-5 text-xs font-bold text-foreground border-r border-[var(--border)] shadow-[2px_0_6px_-2px_rgba(0,0,0,0.08)] leading-snug break-words">
                         Noida Int&apos;l Airport
                       </td>
                       {selectedProperties.map((p) => (
-                        <td key={p.slug} className="p-3.5 text-muted-foreground border-r border-[var(--border)] last:border-r-0">
+                        <td key={p.slug} className="p-3 sm:p-3.5 text-xs text-muted-foreground border-r border-[var(--border)] last:border-r-0 leading-relaxed break-words">
                           {p.location?.airportKm ? `${p.location.airportKm} km` : "Signal-Free Corridor"}
                         </td>
                       ))}
-                      {count < 4 && <td className="p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
+                      {count < 4 && <td className="p-3 sm:p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
                     </tr>
                     <tr>
-                      <td className="sticky left-0 bg-white p-3.5 pl-5 font-bold text-foreground border-r border-[var(--border)]">
+                      <td className="sticky left-0 z-20 bg-white p-3 sm:p-3.5 pl-3 sm:pl-5 text-xs font-bold text-foreground border-r border-[var(--border)] shadow-[2px_0_6px_-2px_rgba(0,0,0,0.08)] leading-snug break-words">
                         Leading Hospitals
                       </td>
                       {selectedProperties.map((p) => (
-                        <td key={p.slug} className="p-3.5 text-muted-foreground border-r border-[var(--border)] last:border-r-0">
+                        <td key={p.slug} className="p-3 sm:p-3.5 text-xs text-muted-foreground border-r border-[var(--border)] last:border-r-0 leading-relaxed break-words">
                           {p.location?.hospitalKm ? `${p.location.hospitalKm} km` : "5–10 Mins"}
                         </td>
                       ))}
-                      {count < 4 && <td className="p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
+                      {count < 4 && <td className="p-3 sm:p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
                     </tr>
                     <tr>
-                      <td className="sticky left-0 bg-white p-3.5 pl-5 font-bold text-foreground border-r border-[var(--border)]">
+                      <td className="sticky left-0 z-20 bg-white p-3 sm:p-3.5 pl-3 sm:pl-5 text-xs font-bold text-foreground border-r border-[var(--border)] shadow-[2px_0_6px_-2px_rgba(0,0,0,0.08)] leading-snug break-words">
                         Top Tier Schools
                       </td>
                       {selectedProperties.map((p) => (
-                        <td key={p.slug} className="p-3.5 text-muted-foreground border-r border-[var(--border)] last:border-r-0">
+                        <td key={p.slug} className="p-3 sm:p-3.5 text-xs text-muted-foreground border-r border-[var(--border)] last:border-r-0 leading-relaxed break-words">
                           {p.location?.schoolKm ? `${p.location.schoolKm} km` : "3–5 Mins"}
                         </td>
                       ))}
-                      {count < 4 && <td className="p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
+                      {count < 4 && <td className="p-3 sm:p-3.5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
                     </tr>
 
                     {/* SECTION: FINAL ACTIONS */}
                     <tr className="bg-[var(--bg)]">
-                      <td className="sticky left-0 bg-[var(--bg)] p-5 font-bold text-foreground border-r border-[var(--border)]">
+                      <td className="sticky left-0 z-20 bg-[var(--bg)] p-3 sm:p-5 font-bold text-foreground border-r border-[var(--border)] shadow-[2px_0_6px_-2px_rgba(0,0,0,0.08)] text-xs">
                         Action
                       </td>
                       {selectedProperties.map((p) => (
-                        <td key={p.slug} className="p-5 border-r border-[var(--border)] last:border-r-0">
+                        <td key={p.slug} className="p-3 sm:p-5 border-r border-[var(--border)] last:border-r-0">
                           <Link
                             href={`/properties/${p.slug}#enquire`}
-                            className="w-full inline-flex items-center justify-center gap-1.5 rounded-full bg-primary hover:bg-primary/90 py-2.5 text-xs font-bold text-white shadow-md transition-all hover:-translate-y-0.5"
+                            className="w-full inline-flex items-center justify-center gap-1.5 rounded-full bg-primary hover:bg-primary-hover py-2 sm:py-2.5 px-2 text-[11px] sm:text-xs font-bold text-white shadow-md transition-all hover:-translate-y-0.5 text-center cursor-pointer"
+                            style={{ color: "#ffffff" }}
                           >
-                            Schedule Site Tour
-                            <IconArrowRight className="h-3.5 w-3.5" />
+                            <span>Schedule Site Tour</span>
+                            <IconArrowRight className="h-3.5 w-3.5 shrink-0 text-white" />
                           </Link>
                         </td>
                       ))}
-                      {count < 4 && <td className="p-5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
+                      {count < 4 && <td className="p-3 sm:p-5 text-center text-muted-foreground bg-[var(--bg)]/30">—</td>}
                     </tr>
                   </tbody>
                 </table>
@@ -980,44 +1006,44 @@ export default function ComparePage() {
             </>
           ) : (
             /* When count < 2: Empty/Prompt state inside Section 4 */
-            <div className="rounded-2xl sm:rounded-3xl border border-[var(--border)] bg-surface p-6 sm:p-10 text-center shadow-xs">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-accent/15 text-accent mb-4">
-                <IconSparkles className="h-7 w-7" />
+            <div className="rounded-2xl sm:rounded-3xl border border-[var(--border)] bg-surface p-5 sm:p-10 text-center shadow-xs">
+              <div className="mx-auto flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-2xl bg-accent/15 text-accent mb-4">
+                <IconSparkles className="h-6 w-6 sm:h-7 sm:w-7" />
               </div>
-              <h3 className="text-lg sm:text-xl font-bold text-foreground">
+              <h3 className="text-base sm:text-xl font-bold text-foreground px-2">
                 {count === 1
                   ? "Add at least 1 more property to activate comparison"
                   : "Select 2 to 4 properties to view the side-by-side matrix"}
               </h3>
-              <p className="mt-2 text-xs sm:text-sm text-muted-foreground max-w-lg mx-auto">
+              <p className="mt-2 text-xs sm:text-sm text-muted-foreground max-w-lg mx-auto px-2 leading-relaxed">
                 {count === 1
                   ? "You currently have 1 property selected. Add another to evaluate layouts, pricing, RERA data and amenities side-by-side."
                   : "Choose verified properties from above or instantly launch one of our curated popular comparison presets below:"}
               </p>
 
               {/* Quick Presets Grid */}
-              <div className="mt-6 grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 min-[480px]:gap-3.5 max-w-4xl mx-auto text-left">
+              <div className="mt-6 grid grid-cols-2 gap-2.5 sm:gap-3.5 md:grid-cols-2 lg:grid-cols-4 max-w-4xl mx-auto text-left">
                 {POPULAR_PRESETS.map((preset) => (
                   <button
                     key={preset.title}
                     type="button"
                     onClick={() => setCompareProperties(preset.slugs)}
-                    className="group flex flex-col justify-between p-4 rounded-xl border border-[var(--border)] bg-[var(--bg)] hover:border-accent hover:bg-surface transition-all text-left cursor-pointer"
+                    className="group flex flex-col justify-between p-3 sm:p-4 rounded-xl border border-[var(--border)] bg-[var(--bg)] hover:border-accent hover:bg-surface transition-all text-left cursor-pointer"
                   >
                     <div>
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-accent">
+                      <div className="flex items-center justify-between gap-1 mb-1">
+                        <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-accent truncate" style={{ color: "#D4A017" }}>
                           {preset.corridor}
                         </span>
-                        <span className="text-[10px] font-semibold text-muted-foreground">
-                          {preset.count} Projects
+                        <span className="text-[9px] sm:text-[10px] font-semibold text-muted-foreground whitespace-nowrap" style={{ color: "#64748b" }}>
+                          {preset.count} Pts
                         </span>
                       </div>
-                      <h4 className="text-xs font-bold text-foreground group-hover:text-primary transition-colors">
+                      <h4 className="text-xs font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2" style={{ color: "#0f172a" }}>
                         {preset.title}
                       </h4>
                     </div>
-                    <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-primary group-hover:text-accent">
+                    <span className="mt-2.5 inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold text-primary group-hover:text-accent" style={{ color: "#0F2A4A" }}>
                       Load Comparison →
                     </span>
                   </button>
@@ -1028,10 +1054,11 @@ export default function ComparePage() {
                 <button
                   type="button"
                   onClick={() => openSelectorForSlot(count)}
-                  className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-xs font-bold text-white shadow-xs hover:bg-accent-hover transition-all active:scale-98"
+                  className="inline-flex items-center gap-2 rounded-full bg-accent px-5 sm:px-6 py-2.5 sm:py-3 text-xs font-bold text-white shadow-xs hover:bg-accent-hover transition-all active:scale-98 cursor-pointer"
+                  style={{ color: "#ffffff" }}
                 >
-                  <IconPlus className="h-4 w-4" />
-                  Browse &amp; Add Property
+                  <IconPlus className="h-4 w-4 text-white" />
+                  <span>Browse &amp; Add Property</span>
                 </button>
               </div>
             </div>

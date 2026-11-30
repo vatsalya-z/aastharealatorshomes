@@ -1,11 +1,10 @@
 "use client";
 
-import { Suspense, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PropertyCard } from "@/components/PropertyCard";
-import { PropertyEnquiryModal } from "@/components/PropertyEnquiryModal";
 import { CorridorLinks } from "@/components/seo/CorridorLinks";
 import { Property } from "@/types/property";
 import rawProperties from "@/data/all_properties.json";
@@ -19,36 +18,119 @@ import {
 
 const ALL_PROPERTIES = rawProperties as unknown as Property[];
 
+const LOCATION_OPTIONS = [
+  { value: "all", label: "All Locations", shortLabel: "All", count: 54 },
+  { value: "Noida Expressway", label: "Noida Expressway", shortLabel: "Noida Exp.", count: 10 },
+  { value: "Greater Noida East", label: "Greater Noida East", shortLabel: "Gr. Noida East", count: 10 },
+  { value: "Greater Noida West", label: "Greater Noida West", shortLabel: "Gr. Noida West", count: 5 },
+  { value: "Yamuna Expressway", label: "Yamuna Expressway", shortLabel: "Yamuna Exp.", count: 13 },
+  { value: "Ghaziabad", label: "Ghaziabad", shortLabel: "Ghaziabad", count: 16 },
+];
+
+function matchesLocation(propCity: string, filterLocation: string): boolean {
+  if (!filterLocation || filterLocation === "all") return true;
+  if (!propCity) return false;
+
+  const p = propCity.trim().toLowerCase();
+  const f = filterLocation.trim().toLowerCase();
+
+  // Direct match
+  if (p === f) return true;
+
+  // Hyphenated slug match
+  const pSlug = p.replace(/[\s_]+/g, "-");
+  const fSlug = f.replace(/[\s_]+/g, "-");
+  if (pSlug === fSlug) return true;
+
+  // Noida Expressway
+  if (f === "noida" || fSlug === "noida" || fSlug === "noida-expressway" || f === "noida expressway") {
+    return p.includes("noida expressway") || p === "noida";
+  }
+
+  // Greater Noida (all)
+  if (f === "greater noida" || fSlug === "greater-noida") {
+    return p.includes("greater noida");
+  }
+
+  // Greater Noida East
+  if (f.includes("greater noida east") || fSlug.includes("greater-noida-east") || (f.includes("east") && !f.includes("west"))) {
+    return p.includes("greater noida east");
+  }
+
+  // Greater Noida West
+  if (f.includes("greater noida west") || fSlug.includes("greater-noida-west") || f.includes("west") || f.includes("extension")) {
+    return p.includes("greater noida west");
+  }
+
+  // Yamuna Expressway
+  if (f.includes("yamuna") || fSlug.includes("yamuna")) {
+    return p.includes("yamuna");
+  }
+
+  // Ghaziabad
+  if (f.includes("ghazi") || f.includes("ghazibad") || fSlug.includes("ghazi")) {
+    return p.includes("ghazi") || p.includes("ghazibad");
+  }
+
+  return p.includes(f) || f.includes(p);
+}
+
 function PropertiesPageContent() {
   const searchParams = useSearchParams();
 
-  // Filter States
+  // Filter States - Focused strictly on Search, Location, and Sort
   const [search, setSearch] = useState(searchParams.get("search") || "");
-  const [city, setCity] = useState(searchParams.get("city") || "all");
-  const [builder, setBuilder] = useState(searchParams.get("builder") || "all");
-  const [bhk, setBhk] = useState(searchParams.get("bhk") || "all");
-  const [possession, setPossession] = useState(searchParams.get("possession") || "all");
-  const [category, setCategory] = useState(searchParams.get("category") || "all");
+  const [city, setCity] = useState(
+    searchParams.get("city") || searchParams.get("location") || "all"
+  );
   const [sort, setSort] = useState(searchParams.get("sort") || "relevant");
-  const [minPrice, setMinPrice] = useState(searchParams.get("minPrice") || "");
-  const [maxPrice, setMaxPrice] = useState(searchParams.get("maxPrice") || "");
   const [page, setPage] = useState(1);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
 
-  // Enquiry Modal State
-  const [selectedProperty, setSelectedProperty] = useState<Property | null>(null);
-  const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
+  // Sync state if searchParams change externally (e.g. back/forward navigation)
+  useEffect(() => {
+    const urlCity = searchParams.get("city") || searchParams.get("location") || "all";
+    if (urlCity !== city) {
+      setTimeout(() => {
+        setCity(urlCity);
+        setPage(1);
+      }, 0);
+    }
+    const urlSearch = searchParams.get("search") || "";
+    if (urlSearch !== search) {
+      setTimeout(() => {
+        setSearch(urlSearch);
+        setPage(1);
+      }, 0);
+    }
+  }, [searchParams, city, search]);
 
-  // Distinct Filter Values from Property Data
-  const filterOptions = useMemo(() => {
-    const cities = Array.from(new Set(ALL_PROPERTIES.map((p) => p.city).filter(Boolean))).sort();
-    const builders = Array.from(new Set(ALL_PROPERTIES.map((p) => p.builder?.name).filter(Boolean))).sort();
-    const possessions = Array.from(new Set(ALL_PROPERTIES.map((p) => p.possession).filter(Boolean))).sort();
-    const categories = Array.from(new Set(ALL_PROPERTIES.map((p) => p.category).filter(Boolean))).sort();
-    return { cities, builders, possessions, categories };
-  }, []);
+  // Handle Location changes cleanly, resetting page and updating browser URL
+  const handleCityChange = (newCity: string) => {
+    setCity(newCity);
+    setPage(1);
 
-  // Filter Logic
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      if (newCity && newCity !== "all") {
+        url.searchParams.set("city", newCity);
+      } else {
+        url.searchParams.delete("city");
+      }
+      url.searchParams.delete("location");
+      // Clean up any legacy query params
+      url.searchParams.delete("builder");
+      url.searchParams.delete("bhk");
+      url.searchParams.delete("possession");
+      url.searchParams.delete("category");
+      url.searchParams.delete("minPrice");
+      url.searchParams.delete("maxPrice");
+
+      window.history.replaceState(null, "", url.toString());
+    }
+  };
+
+  // Filter Logic: Search + Location + Sort
   const filteredProperties = useMemo(() => {
     let list = [...ALL_PROPERTIES];
 
@@ -65,50 +147,20 @@ function PropertiesPageContent() {
       );
     }
 
-    // City
-    if (city !== "all") {
-      list = list.filter((p) => p.city.toLowerCase() === city.toLowerCase());
-    }
-
-    // Builder
-    if (builder !== "all") {
-      list = list.filter((p) => p.builder?.name.toLowerCase() === builder.toLowerCase());
-    }
-
-    // BHK
-    if (bhk !== "all") {
-      list = list.filter((p) => p.configs.toLowerCase().includes(bhk.toLowerCase()));
-    }
-
-    // Possession
-    if (possession !== "all") {
-      list = list.filter((p) => p.possession.toLowerCase() === possession.toLowerCase());
-    }
-
-    // Category
-    if (category !== "all") {
-      list = list.filter((p) => p.category.toLowerCase() === category.toLowerCase());
-    }
-
-    // Budget Min/Max
-    if (minPrice) {
-      const min = parseFloat(minPrice) * 100; // if entered in Cr, multiply to Lakhs approx or handle
-      list = list.filter((p) => (p.priceLakh || 0) >= min);
-    }
-    if (maxPrice) {
-      const max = parseFloat(maxPrice) * 100;
-      list = list.filter((p) => (p.priceLakh || 0) <= max);
+    // Location
+    if (city && city !== "all") {
+      list = list.filter((p) => matchesLocation(p.city, city));
     }
 
     // Sorting
     if (sort === "price-asc") {
       list.sort((a, b) => (a.priceLakh || 0) - (b.priceLakh || 0));
     } else if (sort === "price-desc") {
-      list.sort((a, b) => (b.priceLakh || 0) - (a.priceLakh || 0));
+      list.sort((b, b2) => (b2.priceLakh || 0) - (b.priceLakh || 0));
     }
 
     return list;
-  }, [search, city, builder, bhk, possession, category, minPrice, maxPrice, sort]);
+  }, [search, city, sort]);
 
   // Pagination (12 properties per page)
   const itemsPerPage = 12;
@@ -122,26 +174,17 @@ function PropertiesPageContent() {
   const clearAllFilters = () => {
     setSearch("");
     setCity("all");
-    setBuilder("all");
-    setBhk("all");
-    setPossession("all");
-    setCategory("all");
-    setMinPrice("");
-    setMaxPrice("");
     setSort("relevant");
     setPage(1);
+
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      url.search = "";
+      window.history.replaceState(null, "", url.pathname);
+    }
   };
 
-  const hasActiveFilters =
-    search ||
-    city !== "all" ||
-    builder !== "all" ||
-    bhk !== "all" ||
-    possession !== "all" ||
-    category !== "all" ||
-    minPrice ||
-    maxPrice ||
-    sort !== "relevant";
+  const hasActiveFilters = Boolean(search.trim() || (city && city !== "all") || sort !== "relevant");
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
@@ -208,30 +251,49 @@ function PropertiesPageContent() {
             <div className="scroll-chips py-1 mb-3">
               {city !== "all" && (
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-300 text-slate-900 px-3.5 py-1 text-xs font-bold shrink-0 shadow-xs">
-                  <span>Corridor: {city}</span>
-                  <button type="button" onClick={() => setCity("all")} aria-label="Remove corridor filter" className="ml-1 text-slate-500 hover:text-slate-900 font-extrabold cursor-pointer">✕</button>
-                </span>
-              )}
-              {bhk !== "all" && (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-300 text-slate-900 px-3.5 py-1 text-xs font-bold shrink-0 shadow-xs">
-                  <span>Config: {bhk}</span>
-                  <button type="button" onClick={() => setBhk("all")} aria-label="Remove configuration filter" className="ml-1 text-slate-500 hover:text-slate-900 font-extrabold cursor-pointer">✕</button>
-                </span>
-              )}
-              {possession !== "all" && (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-300 text-slate-900 px-3.5 py-1 text-xs font-bold shrink-0 shadow-xs">
-                  <span>Status: {possession}</span>
-                  <button type="button" onClick={() => setPossession("all")} aria-label="Remove possession filter" className="ml-1 text-slate-500 hover:text-slate-900 font-extrabold cursor-pointer">✕</button>
-                </span>
-              )}
-              {category !== "all" && (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-300 text-slate-900 px-3.5 py-1 text-xs font-bold shrink-0 shadow-xs">
-                  <span>Segment: {category}</span>
-                  <button type="button" onClick={() => setCategory("all")} aria-label="Remove segment filter" className="ml-1 text-slate-500 hover:text-slate-900 font-extrabold cursor-pointer">✕</button>
+                  <span>Location: {city}</span>
+                  <button
+                    type="button"
+                    onClick={() => handleCityChange("all")}
+                    aria-label="Remove location filter"
+                    className="ml-1 text-slate-500 hover:text-slate-900 font-extrabold cursor-pointer"
+                  >
+                    ✕
+                  </button>
                 </span>
               )}
             </div>
           )}
+
+          {/* Quick Location Pills Bar (Mobile & Desktop) */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none mb-4 -mx-4 px-4 sm:mx-0 sm:px-0">
+            {LOCATION_OPTIONS.map((loc) => {
+              const isActive =
+                city === loc.value ||
+                (loc.value !== "all" && matchesLocation(loc.value, city));
+              return (
+                <button
+                  key={loc.value}
+                  type="button"
+                  onClick={() => handleCityChange(loc.value)}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all shrink-0 cursor-pointer border ${
+                    isActive
+                      ? "bg-primary text-white border-primary shadow-xs"
+                      : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100 hover:text-slate-900"
+                  }`}
+                >
+                  <span>{loc.shortLabel}</span>
+                  <span
+                    className={`rounded-full px-1.5 py-0.2 text-[10px] font-bold ${
+                      isActive ? "bg-accent text-white" : "bg-slate-100 text-slate-600"
+                    }`}
+                  >
+                    {loc.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
 
           {/* Top Bar: Count, Sort, Mobile Filter Button */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
@@ -306,107 +368,53 @@ function PropertiesPageContent() {
                   )}
                 </div>
 
-                {/* City / Corridor */}
-                <div>
-                  <label htmlFor="filter-city" className="block text-xs font-bold text-slate-900 mb-2">
-                    Corridor / City
+                {/* Location Wise */}
+                <div className="space-y-3">
+                  <label htmlFor="filter-city" className="block text-xs font-bold text-slate-900">
+                    Location Wise
                   </label>
                   <select
                     id="filter-city"
                     value={city}
-                    onChange={(e) => setCity(e.target.value)}
+                    onChange={(e) => handleCityChange(e.target.value)}
                     className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs font-medium text-slate-900 focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none cursor-pointer shadow-xs"
                   >
-                    <option value="all" className="bg-white text-slate-900 py-1">All Corridors ({filterOptions.cities.length})</option>
-                    {filterOptions.cities.map((c) => (
-                      <option key={c} value={c} className="bg-white text-slate-900 py-1">
-                        {c}
+                    {LOCATION_OPTIONS.map((loc) => (
+                      <option key={loc.value} value={loc.value} className="bg-white text-slate-900 py-1">
+                        {loc.label} ({loc.count})
                       </option>
                     ))}
                   </select>
-                </div>
 
-                {/* Builder */}
-                <div>
-                  <label htmlFor="filter-builder" className="block text-xs font-bold text-slate-900 mb-2">
-                    Builder / Developer
-                  </label>
-                  <select
-                    id="filter-builder"
-                    value={builder}
-                    onChange={(e) => setBuilder(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs font-medium text-slate-900 focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none cursor-pointer shadow-xs"
-                  >
-                    <option value="all" className="bg-white text-slate-900 py-1">All Developers ({filterOptions.builders.length})</option>
-                    {filterOptions.builders.map((b) => (
-                      <option key={b} value={b} className="bg-white text-slate-900 py-1">
-                        {b}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                {/* Configuration / BHK */}
-                <div>
-                  <label className="block text-xs font-bold text-slate-900 mb-2">
-                    Configuration
-                  </label>
-                  <div className="grid grid-cols-3 gap-1.5">
-                    {["all", "2 BHK", "3 BHK", "4 BHK", "5 BHK"].map((b) => (
-                      <button
-                        key={b}
-                        type="button"
-                        onClick={() => setBhk(b)}
-                        className={`rounded-lg py-2 text-xs font-bold transition-all cursor-pointer ${
-                          bhk === b
-                            ? "bg-primary !text-white shadow-xs"
-                            : "border border-slate-300 bg-white !text-black hover:border-primary hover:bg-slate-50"
-                        }`}
-                      >
-                        {b === "all" ? "All" : b}
-                      </button>
-                    ))}
+                  {/* Quick Click List in Sidebar */}
+                  <div className="space-y-1.5 pt-2">
+                    {LOCATION_OPTIONS.map((loc) => {
+                      const isActive =
+                        city === loc.value ||
+                        (loc.value !== "all" && matchesLocation(loc.value, city));
+                      return (
+                        <button
+                          key={loc.value}
+                          type="button"
+                          onClick={() => handleCityChange(loc.value)}
+                          className={`w-full flex items-center justify-between rounded-lg px-3 py-2 text-xs font-semibold transition-all cursor-pointer text-left ${
+                            isActive
+                              ? "bg-primary text-white shadow-2xs font-bold"
+                              : "text-slate-700 hover:bg-slate-100 hover:text-slate-900"
+                          }`}
+                        >
+                          <span className="truncate">{loc.label}</span>
+                          <span
+                            className={`rounded-full px-2 py-0.5 text-[10px] font-bold shrink-0 ml-2 ${
+                              isActive ? "bg-accent text-white" : "bg-slate-100 text-slate-600"
+                            }`}
+                          >
+                            {loc.count}
+                          </span>
+                        </button>
+                      );
+                    })}
                   </div>
-                </div>
-
-                {/* Possession Status */}
-                <div>
-                  <label htmlFor="filter-possession" className="block text-xs font-bold text-slate-900 mb-2">
-                    Construction Status
-                  </label>
-                  <select
-                    id="filter-possession"
-                    value={possession}
-                    onChange={(e) => setPossession(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs font-medium text-slate-900 focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none cursor-pointer shadow-xs"
-                  >
-                    <option value="all" className="bg-white text-slate-900 py-1">All Statuses</option>
-                    {filterOptions.possessions.map((p) => (
-                      <option key={p} value={p} className="bg-white text-slate-900 py-1">
-                        {p}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                {/* Category */}
-                <div>
-                  <label htmlFor="filter-category" className="block text-xs font-bold text-slate-900 mb-2">
-                    Property Segment
-                  </label>
-                  <select
-                    id="filter-category"
-                    value={category}
-                    onChange={(e) => setCategory(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs font-medium text-slate-900 focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none cursor-pointer shadow-xs"
-                  >
-                    <option value="all" className="bg-white text-slate-900 py-1">All Categories</option>
-                    {filterOptions.categories.map((cat) => (
-                      <option key={cat} value={cat} className="bg-white text-slate-900 py-1">
-                        {cat}
-                      </option>
-                    ))}
-                  </select>
                 </div>
               </div>
             </aside>
@@ -432,16 +440,12 @@ function PropertiesPageContent() {
                 </div>
               ) : (
                 <>
-                  <div className="card-grid card-grid-reveal !grid !grid-cols-2 lg:!grid-cols-3 !gap-2.5 sm:!gap-4 md:!gap-6 w-full">
+                  <div className="card-grid !grid !grid-cols-2 lg:!grid-cols-3 !gap-2.5 sm:!gap-4 md:!gap-6 w-full">
                     {paginatedProperties.map((property, idx) => (
                       <PropertyCard
                         key={property.id}
                         property={property}
                         priority={idx < 6}
-                        onEnquire={(p) => {
-                          setSelectedProperty(p);
-                          setIsEnquiryOpen(true);
-                        }}
                       />
                     ))}
                   </div>
@@ -553,87 +557,46 @@ function PropertiesPageContent() {
             </div>
 
             <div className="space-y-4">
-              {/* City / Corridor */}
+              {/* Location Wise */}
               <div>
-                <label htmlFor="m-filter-city" className="block text-xs font-bold text-slate-900 mb-1.5">
-                  Corridor / City
+                <label htmlFor="m-filter-city" className="block text-xs font-bold text-slate-900 mb-2">
+                  Location Wise
                 </label>
                 <select
                   id="m-filter-city"
                   value={city}
-                  onChange={(e) => setCity(e.target.value)}
+                  onChange={(e) => handleCityChange(e.target.value)}
                   className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:border-accent focus:outline-none cursor-pointer shadow-xs"
                 >
-                  <option value="all" className="bg-white text-slate-900 py-1">All Corridors ({filterOptions.cities.length})</option>
-                  {filterOptions.cities.map((c) => (
-                    <option key={c} value={c} className="bg-white text-slate-900 py-1">
-                      {c}
+                  {LOCATION_OPTIONS.map((loc) => (
+                    <option key={loc.value} value={loc.value} className="bg-white text-slate-900 py-1">
+                      {loc.label} ({loc.count})
                     </option>
                   ))}
                 </select>
-              </div>
 
-              {/* Configuration / BHK */}
-              <div>
-                <label className="block text-xs font-bold text-slate-900 mb-1.5">
-                  Configuration
-                </label>
-                <div className="grid grid-cols-5 gap-1.5">
-                  {["all", "2 BHK", "3 BHK", "4 BHK", "5 BHK"].map((b) => (
-                    <button
-                      key={b}
-                      type="button"
-                      onClick={() => setBhk(b)}
-                      className={`rounded-lg py-2 text-xs font-bold transition-all cursor-pointer ${
-                        bhk === b
-                          ? "bg-primary !text-white shadow-xs"
-                          : "border border-slate-300 bg-white !text-black hover:border-primary hover:bg-slate-50"
-                      }`}
-                    >
-                      {b === "all" ? "All" : b}
-                    </button>
-                  ))}
+                {/* Quick Tap Pills in Bottom Sheet */}
+                <div className="mt-3.5 flex flex-wrap gap-2">
+                  {LOCATION_OPTIONS.map((loc) => {
+                    const isActive =
+                      city === loc.value ||
+                      (loc.value !== "all" && matchesLocation(loc.value, city));
+                    return (
+                      <button
+                        key={loc.value}
+                        type="button"
+                        onClick={() => handleCityChange(loc.value)}
+                        className={`rounded-full px-3 py-1.5 text-xs font-bold transition-all border cursor-pointer ${
+                          isActive
+                            ? "bg-primary text-white border-primary shadow-xs"
+                            : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100"
+                        }`}
+                      >
+                        {loc.shortLabel} ({loc.count})
+                      </button>
+                    );
+                  })}
                 </div>
-              </div>
-
-              {/* Construction Status */}
-              <div>
-                <label htmlFor="m-filter-possession" className="block text-xs font-bold text-slate-900 mb-1.5">
-                  Construction Status
-                </label>
-                <select
-                  id="m-filter-possession"
-                  value={possession}
-                  onChange={(e) => setPossession(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:border-accent focus:outline-none cursor-pointer shadow-xs"
-                >
-                  <option value="all" className="bg-white text-slate-900 py-1">All Statuses</option>
-                  {filterOptions.possessions.map((p) => (
-                    <option key={p} value={p} className="bg-white text-slate-900 py-1">
-                      {p}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              {/* Property Segment */}
-              <div>
-                <label htmlFor="m-filter-category" className="block text-xs font-bold text-slate-900 mb-1.5">
-                  Property Segment
-                </label>
-                <select
-                  id="m-filter-category"
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 focus:border-accent focus:outline-none cursor-pointer shadow-xs"
-                >
-                  <option value="all" className="bg-white text-slate-900 py-1">All Segments</option>
-                  {filterOptions.categories.map((cat) => (
-                    <option key={cat} value={cat} className="bg-white text-slate-900 py-1">
-                      {cat}
-                    </option>
-                  ))}
-                </select>
               </div>
             </div>
 
@@ -658,16 +621,6 @@ function PropertiesPageContent() {
           </div>
         </div>
       )}
-
-      {/* Property Enquiry Modal */}
-      <PropertyEnquiryModal
-        property={selectedProperty}
-        isOpen={isEnquiryOpen}
-        onClose={() => {
-          setIsEnquiryOpen(false);
-          setSelectedProperty(null);
-        }}
-      />
 
       <Footer />
     </div>

@@ -1,9 +1,11 @@
+import { Suspense } from "react";
 import { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { BRAND_INFO } from "@/data/homepage";
 import { getContactPageSchema, getLocalBusinessSchema } from "@/lib/seo/schema";
+import { RelatedPages } from "@/components/seo/RelatedPages";
 import { ContactFormClient } from "./ContactFormClient";
 import { PageHero } from "@/components/common/PageHero";
 import {
@@ -14,7 +16,7 @@ import {
   IconMapPin,
   IconPhone,
   IconShieldCheck,
-  IconWhatsApp,
+  IconWhatsAppColor,
 } from "@/components/Icons";
 
 export const metadata: Metadata = {
@@ -30,13 +32,13 @@ export const metadata: Metadata = {
     "+91 9891 321 123",
   ],
   alternates: {
-    canonical: "https://aastharealatorshomes.com/contact",
+    canonical: "https://www.aastharealatorshomes.com/contact",
   },
   openGraph: {
     title: "Contact Us | Aastha Realators Homes",
     description:
       "Looking for the right property or need expert guidance? Connect with our RERA-certified property advisors for tailored NCR recommendations.",
-    url: "https://aastharealatorshomes.com/contact",
+    url: "https://www.aastharealatorshomes.com/contact",
     siteName: "Aastha Realators Homes",
     images: [
       {
@@ -109,109 +111,109 @@ export default function ContactPage() {
 
         {/* SECTION 2: Professional Contact Information Cards */}
         <section aria-label="Direct Contact Channels" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-10 sm:mt-12 relative z-20">
-          <div className="card-grid-reveal grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3.5 min-[480px]:gap-4">
+          <div className="card-grid-reveal grid grid-cols-2 gap-2.5 sm:gap-4 md:grid-cols-2 lg:grid-cols-4">
             {/* Phone Card */}
-            <div className="card flex flex-col justify-between rounded-3xl border border-[var(--border)] bg-white p-4 min-[480px]:p-6 shadow-xs">
+            <div className="card flex flex-col justify-between rounded-3xl border border-[var(--border)] bg-white p-3.5 min-[480px]:p-6 shadow-xs">
               <div>
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--bg)] text-[var(--primary)]">
-                  <IconPhone className="h-6 w-6" />
+                <div className="flex h-9 w-9 sm:h-12 sm:w-12 items-center justify-center rounded-xl sm:rounded-2xl bg-[var(--bg)] text-[var(--primary)]">
+                  <IconPhone className="h-4 w-4 sm:h-6 sm:w-6" />
                 </div>
-                <h2 className="mt-4 text-base font-bold text-foreground">Phone Helpline</h2>
-                <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+                <h2 className="mt-3 sm:mt-4 text-xs sm:text-base font-bold text-foreground">Phone Helpline</h2>
+                <p className="mt-1 text-[11px] sm:text-xs text-muted-foreground leading-relaxed line-clamp-2 sm:line-clamp-none">
                   Direct assistance for project inventory, site visits &amp; tailored advisory.
                 </p>
                 <a
                   href={BRAND_INFO.phoneHref}
-                  className="mt-3 block text-base font-extrabold text-primary hover:underline"
+                  className="mt-2.5 sm:mt-3 block text-xs sm:text-base font-extrabold text-primary hover:underline truncate"
                 >
                   {BRAND_INFO.phone}
                 </a>
               </div>
 
-              <div className="mt-5 pt-3 border-t border-[var(--border)]">
+              <div className="mt-3.5 sm:mt-5 pt-2.5 sm:pt-3 border-t border-[var(--border)]">
                 <a
                   href={`https://wa.me/919891321123?text=${encodeURIComponent("Hello Aastha Realators Homes, I am interested in property guidance.")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 hover:text-emerald-700"
+                  className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-emerald-600 hover:text-emerald-700 transition-colors"
                 >
-                  <IconWhatsApp className="h-4 w-4" />
-                  Chat on WhatsApp
+                  <IconWhatsAppColor className="h-4 w-4 shrink-0" />
+                  <span>WhatsApp Chat</span>
                 </a>
               </div>
             </div>
 
             {/* Email Card */}
-            <div className="card flex flex-col justify-between rounded-3xl border border-[var(--border)] bg-white p-6 shadow-xs">
+            <div className="card flex flex-col justify-between rounded-3xl border border-[var(--border)] bg-white p-3.5 min-[480px]:p-6 shadow-xs">
               <div>
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--bg)] text-[var(--primary)]">
-                  <IconMail className="h-6 w-6" />
+                <div className="flex h-9 w-9 sm:h-12 sm:w-12 items-center justify-center rounded-xl sm:rounded-2xl bg-[var(--bg)] text-[var(--primary)]">
+                  <IconMail className="h-4 w-4 sm:h-6 sm:w-6" />
                 </div>
-                <h2 className="mt-4 text-base font-bold text-foreground">Official Email</h2>
-                <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+                <h2 className="mt-3 sm:mt-4 text-xs sm:text-base font-bold text-foreground">Official Email</h2>
+                <p className="mt-1 text-[11px] sm:text-xs text-muted-foreground leading-relaxed line-clamp-2 sm:line-clamp-none">
                   Send your detailed requirements or builder partnership inquiries.
                 </p>
                 <a
                   href={BRAND_INFO.emailHref}
-                  className="mt-3 block text-xs font-bold text-primary truncate hover:underline"
+                  className="mt-2.5 sm:mt-3 block text-[11px] sm:text-xs font-bold text-primary truncate hover:underline"
                 >
                   {BRAND_INFO.email}
                 </a>
               </div>
 
-              <div className="mt-5 pt-3 border-t border-[var(--border)]">
-                <span className="text-[11px] text-muted-foreground">
-                  Typical response: Within 2 hours
+              <div className="mt-3.5 sm:mt-5 pt-2.5 sm:pt-3 border-t border-[var(--border)]">
+                <span className="text-[10px] sm:text-[11px] text-muted-foreground">
+                  Response: &lt; 2 hrs
                 </span>
               </div>
             </div>
 
             {/* Office Hubs Card */}
-            <div className="card flex flex-col justify-between rounded-3xl border border-[var(--border)] bg-white p-6 shadow-xs">
+            <div className="card flex flex-col justify-between rounded-3xl border border-[var(--border)] bg-white p-3.5 min-[480px]:p-6 shadow-xs">
               <div>
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--bg)] text-[var(--primary)]">
-                  <IconMapPin className="h-6 w-6" />
+                <div className="flex h-9 w-9 sm:h-12 sm:w-12 items-center justify-center rounded-xl sm:rounded-2xl bg-[var(--bg)] text-[var(--primary)]">
+                  <IconMapPin className="h-4 w-4 sm:h-6 sm:w-6" />
                 </div>
-                <h2 className="mt-4 text-base font-bold text-foreground">Consultation Hubs</h2>
-                <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+                <h2 className="mt-3 sm:mt-4 text-xs sm:text-base font-bold text-foreground">Consultation Hubs</h2>
+                <p className="mt-1 text-[11px] sm:text-xs text-muted-foreground leading-relaxed line-clamp-2 sm:line-clamp-none">
                   Techzone 4, Greater Noida West &amp; Sector 63, Noida.
                 </p>
-                <div className="mt-3 space-y-1.5 text-xs text-foreground font-medium">
+                <div className="mt-2.5 sm:mt-3 space-y-1 text-[11px] sm:text-xs text-foreground font-medium">
                   <p className="line-clamp-2">📍 {BRAND_INFO.offices[0].address}</p>
                 </div>
               </div>
 
-              <div className="mt-5 pt-3 border-t border-[var(--border)]">
+              <div className="mt-3.5 sm:mt-5 pt-2.5 sm:pt-3 border-t border-[var(--border)]">
                 <a
                   href={directionsGreaterNoida}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline"
+                  className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-bold text-primary hover:underline"
                 >
-                  <IconExternalLink className="h-3.5 w-3.5" />
-                  Get Google Maps Directions
+                  <IconExternalLink className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+                  <span>Google Maps</span>
                 </a>
               </div>
             </div>
 
             {/* Operating Hours Card */}
-            <div className="card flex flex-col justify-between rounded-3xl border border-[var(--border)] bg-white p-6 shadow-xs">
+            <div className="card flex flex-col justify-between rounded-3xl border border-[var(--border)] bg-white p-3.5 min-[480px]:p-6 shadow-xs">
               <div>
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--bg)] text-[var(--primary)]">
-                  <IconClock className="h-6 w-6" />
+                <div className="flex h-9 w-9 sm:h-12 sm:w-12 items-center justify-center rounded-xl sm:rounded-2xl bg-[var(--bg)] text-[var(--primary)]">
+                  <IconClock className="h-4 w-4 sm:h-6 sm:w-6" />
                 </div>
-                <h2 className="mt-4 text-base font-bold text-foreground">Operating Hours</h2>
-                <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+                <h2 className="mt-3 sm:mt-4 text-xs sm:text-base font-bold text-foreground">Operating Hours</h2>
+                <p className="mt-1 text-[11px] sm:text-xs text-muted-foreground leading-relaxed line-clamp-2 sm:line-clamp-none">
                   In-person portfolio advisory &amp; scheduled site tour hours.
                 </p>
-                <p className="mt-3 text-sm font-extrabold text-foreground">
+                <p className="mt-2.5 sm:mt-3 text-xs sm:text-sm font-extrabold text-foreground truncate">
                   {BRAND_INFO.hours}
                 </p>
               </div>
 
-              <div className="mt-5 pt-3 border-t border-[var(--border)]">
-                <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
-                  <IconShieldCheck className="h-3.5 w-3.5 text-accent" />
+              <div className="mt-3.5 sm:mt-5 pt-2.5 sm:pt-3 border-t border-[var(--border)]">
+                <div className="flex items-center gap-1 text-[10px] sm:text-[11px] text-muted-foreground">
+                  <IconShieldCheck className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-accent" />
                   <span>RERA: {BRAND_INFO.reraNumber}</span>
                 </div>
               </div>
@@ -221,7 +223,9 @@ export default function ContactPage() {
 
         {/* SECTION 3: Main Contact Form & Advisory Highlights */}
         <div id="contact-form" className="reveal-up mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-16 sm:mt-24">
-          <ContactFormClient />
+          <Suspense fallback={<div className="p-8 text-center text-sm text-muted-foreground">Loading contact form...</div>}>
+            <ContactFormClient />
+          </Suspense>
         </div>
 
         {/* SECTION 4: Interactive Google Maps & Physical Coordinates */}
@@ -277,6 +281,34 @@ export default function ContactPage() {
               />
             </div>
           </div>
+        </section>
+
+        {/* SECTION 4.5: Connected Exploration (SEO Silo Architecture) */}
+        <section aria-label="Explore Property Portfolios and Guides" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-16 sm:mt-24">
+          <RelatedPages
+            title="Explore Verified Portfolios & NCR Guides"
+            subtitle="Before your consultation, explore our curated property directory, corridor price trends, and side-by-side comparison tool:"
+            items={[
+              {
+                title: "54+ Verified Residential Projects",
+                description: "Browse luxury apartments, golf residences, and villas across Noida, Greater Noida & Yamuna Expressway.",
+                href: "/properties",
+                badge: "Property Inventory",
+              },
+              {
+                title: "NCR Location Guides & Master Plans",
+                description: "Deep dive into metro connectivity, airport access, and price appreciation across prime micro-markets.",
+                href: "/locations",
+                badge: "Corridor Directory",
+              },
+              {
+                title: "Side-by-Side Property Comparator",
+                description: "Evaluate layouts, builder track record, delivery timelines, and price per sq.ft. across 2 or 3 projects.",
+                href: "/compare",
+                badge: "Comparison Tool",
+              },
+            ]}
+          />
         </section>
 
         {/* SECTION 5: Final CTA */}

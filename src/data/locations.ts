@@ -519,7 +519,7 @@ export const NCR_LOCATIONS: LocationItem[] = [
     tagline: "NH-09 / NH-24 & Delhi-Meerut Expressway 14-lane high-speed smart corridor",
     headline: "Ghaziabad NH-09 & Delhi-Meerut Expressway Corridor",
     cityFilter: ["Ghaziabad", "Ghazibad"],
-    heroImage: "/images/properties/au-cosmos-corner_cover_properties-cosmos-cover.jpg",
+    heroImage: "/images/locations/ghaziabad-nh24-hdr.jpg",
     heroImageAlt: "Modern high-rise residential towers on NH-24 Ghaziabad",
     overview:
       "Ghaziabad's residential landscape has been transformed by landmark infrastructure initiatives—most notably the 14-lane Delhi-Meerut Expressway (NH-09/NH-24) and India's first high-speed Regional Rapid Transit System (RRTS Namo Bharat). Homebuyers enjoy quick, signal-free 25-minute drives to Central Delhi, Akshardham, and Connaught Place while benefiting from expansive smart city townships.",

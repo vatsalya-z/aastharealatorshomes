@@ -29,26 +29,26 @@ export function CorridorLinks({
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
         {filtered.map((silo) => (
           <Link
             key={silo.id}
             href={`/locations/${silo.slug}`}
-            className="group flex flex-col justify-between rounded-2xl border border-border bg-surface p-4 shadow-xs hover:border-primary/40 hover:-translate-y-1 transition-all duration-200"
+            className="group flex flex-col justify-between rounded-xl sm:rounded-2xl border border-border bg-surface p-3 sm:p-4 shadow-xs hover:border-primary/40 hover:-translate-y-1 transition-all duration-200"
           >
             <div>
-              <div className="flex items-center gap-1.5 text-xs font-bold text-primary">
-                <IconMapPin className="h-3.5 w-3.5" />
-                <span>{silo.name}</span>
+              <div className="flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs font-bold text-primary">
+                <IconMapPin className="h-3.5 w-3.5 shrink-0" />
+                <span className="line-clamp-1">{silo.name}</span>
               </div>
-              <p className="mt-2 text-xs text-muted-foreground line-clamp-2 leading-relaxed">
+              <p className="mt-1.5 sm:mt-2 text-[10px] sm:text-xs text-muted-foreground line-clamp-2 leading-relaxed">
                 {silo.description}
               </p>
             </div>
 
-            <div className="mt-4 flex items-center justify-between text-[11px] font-semibold text-primary pt-2 border-t border-border">
+            <div className="mt-2.5 sm:mt-4 flex items-center justify-between text-[10px] sm:text-[11px] font-semibold text-primary pt-1.5 sm:pt-2 border-t border-border">
               <span>View Properties</span>
-              <IconArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
+              <IconArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1 shrink-0" />
             </div>
           </Link>
         ))}

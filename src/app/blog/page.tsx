@@ -19,13 +19,13 @@ export const metadata: Metadata = {
     "Best sectors in Noida to invest",
   ],
   alternates: {
-    canonical: "https://aastharealatorshomes.com/blog",
+    canonical: "https://www.aastharealatorshomes.com/blog",
   },
   openGraph: {
     title: "NCR Real Estate Blog & Market Intelligence | Aastha Realators Homes",
     description:
       "Expert property guides, RERA compliance checks, and pricing trends across Delhi NCR residential corridors.",
-    url: "https://aastharealatorshomes.com/blog",
+    url: "https://www.aastharealatorshomes.com/blog",
     siteName: "Aastha Realators Homes",
     images: [
       {
@@ -56,16 +56,16 @@ export default function BlogListingPage() {
     "@graph": [
       {
         "@type": "CollectionPage",
-        "@id": "https://aastharealatorshomes.com/blog/#webpage",
-        url: "https://aastharealatorshomes.com/blog",
+        "@id": "https://www.aastharealatorshomes.com/blog/#webpage",
+        url: "https://www.aastharealatorshomes.com/blog",
         name: "NCR Real Estate Blog & Market Intelligence | Aastha Realators Homes",
         description:
           "Comprehensive guides, micro-market pricing trends, RERA verification check-lists, and investment analysis.",
         isPartOf: {
           "@type": "WebSite",
-          "@id": "https://aastharealatorshomes.com/#website",
+          "@id": "https://www.aastharealatorshomes.com/#website",
           name: "Aastha Realators Homes",
-          url: "https://aastharealatorshomes.com",
+          url: "https://www.aastharealatorshomes.com",
         },
       },
       {
@@ -75,13 +75,13 @@ export default function BlogListingPage() {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://aastharealatorshomes.com",
+            item: "https://www.aastharealatorshomes.com",
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "Real Estate Blog",
-            item: "https://aastharealatorshomes.com/blog",
+            item: "https://www.aastharealatorshomes.com/blog",
           },
         ],
       },
@@ -98,11 +98,11 @@ export default function BlogListingPage() {
       />
 
       <main className="flex-1">
-        {/* Page Hero */}
+        {/* Page Hero (Styled matching Home Page Hero) */}
         <PageHero
-          compact
+          compact={false}
           imageOnMobile
-          variant="white"
+          variant="dark"
           breadcrumbs={[
             { name: "Market Blog", url: "/blog" },
           ]}
@@ -114,6 +114,7 @@ export default function BlogListingPage() {
           imageSrc="/images/hero-ncr-skyline.jpg"
           imageAlt="NCR Real Estate Research and Analysis"
           imagePriority
+          supportingLine="UP-RERA Verified Research • Unbiased Corridor Reports • Zero Brokerage Advisory"
           primaryCta={{
             label: "Explore Properties",
             href: "/properties",
@@ -125,16 +126,18 @@ export default function BlogListingPage() {
         />
 
         {/* Blog Listing Section */}
-        <section className="bg-white py-10 md:py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-          <div className="mb-8">
-            <span className="text-xs font-bold tracking-wider text-accent uppercase">
-              Curated Research
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
-              Latest Property Guides & Micro-Market Reports
+        <section className="bg-white py-12 md:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+          <div className="text-center sm:text-left mb-10 sm:mb-12">
+            <div className="flex justify-center sm:justify-start mb-2">
+              <span className="text-xs font-bold tracking-widest text-accent uppercase px-3 py-1 rounded-full bg-accent/10 border border-accent/20">
+                Curated Research
+              </span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
+              Latest Property Guides &amp; Micro-Market Reports
             </h2>
-            <p className="mt-2 text-sm text-slate-600 max-w-3xl">
-              Filter articles by corridor or search specific residential sectors to find verified pricing, connectivity data, and possession timelines.
+            <p className="mt-2 text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto sm:mx-0">
+              Explore verified research reports, infrastructure timelines, UP-RERA legal analyses, and buyer advisories across prime Delhi NCR residential corridors.
             </p>
           </div>
 
