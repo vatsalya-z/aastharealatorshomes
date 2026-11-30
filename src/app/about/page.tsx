@@ -41,10 +41,10 @@ export const metadata: Metadata = {
     siteName: "Aastha Realators Homes",
     images: [
       {
-        url: "/images/compare-hero-hdr.jpg",
-        width: 1280,
-        height: 720,
-        alt: "Aastha Realators Homes — Twin Tower Symmetrical Architecture",
+        url: "/images/about-advisory-lounge-hdr.jpg",
+        width: 1200,
+        height: 800,
+        alt: "Aastha Realators Homes Executive Real Estate Advisory Lounge and Architectural Consultation",
       },
     ],
     type: "website",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "About Us | Aastha Realators Homes",
     description: "UP-RERA registered residential real estate advisory across Delhi NCR.",
-    images: ["/images/compare-hero-hdr.jpg"],
+    images: ["/images/about-advisory-lounge-hdr.jpg"],
   },
 };
 
@@ -189,15 +189,32 @@ export default function AboutPage() {
         <section className="bg-white py-16 sm:py-20 lg:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-              <div className="reveal-left relative overflow-hidden rounded-3xl border border-border bg-muted shadow-xs">
-                <div className="aspect-[4/3] w-full">
+              <div className="reveal-left relative overflow-hidden rounded-3xl border border-border bg-muted shadow-lg group">
+                <div className="aspect-[4/3] w-full relative">
                   <Image
-                    src="/images/about-boardroom.jpg"
-                    alt="Aastha Realators Homes Executive Advisory Boardroom and Blueprint Consultation"
-                    width={960}
-                    height={720}
-                    className="reveal-image h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                    src="/images/about-advisory-lounge-hdr.jpg"
+                    alt="Aastha Realators Homes Executive Real Estate Advisory Lounge & Architectural Consultation Hub"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="reveal-image h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    priority
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent pointer-events-none" />
+                </div>
+                {/* Floating Architectural Trust Badge */}
+                <div className="absolute bottom-4 left-4 right-4 z-10 flex items-center justify-between gap-2 rounded-2xl bg-white/95 backdrop-blur-md p-3.5 border border-white/40 shadow-md">
+                  <div className="flex items-center gap-3">
+                    <div className="h-10 w-10 rounded-xl bg-primary flex items-center justify-center shrink-0">
+                      <IconShieldCheck className="h-5 w-5 text-accent" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-slate-900 leading-tight">UP-RERA Certified Advisory</p>
+                      <p className="text-[11px] text-slate-500 font-medium">License: {BRAND_INFO.reraNumber}</p>
+                    </div>
+                  </div>
+                  <span className="text-[10px] font-bold text-accent px-2 py-0.5 rounded-full bg-accent/10 border border-accent/20">
+                    Verified
+                  </span>
                 </div>
               </div>
 
@@ -367,17 +384,18 @@ export default function AboutPage() {
           />
         </section>
 
-        {/* Final CTA Strip with Comparison Image Background (No Gradient on Image) */}
+        {/* Final CTA Strip with Premium Luxury Lounge Background */}
         <section className="relative overflow-hidden py-20 sm:py-24 lg:py-28 text-white min-h-[520px] flex items-center justify-center">
-          {/* Pure Background Image without any gradient overlay */}
+          {/* Background Image with Cinematic Depth */}
           <div className="absolute inset-0">
             <Image
-              src="/images/about-cta-comparison.jpg"
-              alt="Aastha Realators Homes Smart Property Comparison Platform and Innovation Hub"
+              src="/images/about-cta-luxury-bg.jpg"
+              alt="Aastha Realators Homes Delhi NCR Luxury Advisory Penthouse Lounge & Smart Property Comparison Hub"
               fill
               sizes="100vw"
               className="ca-hdr-image object-cover object-center"
             />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#0F2A4A]/60 via-[#071628]/40 to-[#0F2A4A]/80" />
           </div>
 
           {/* Centered Heading Content - Transparent Background */}

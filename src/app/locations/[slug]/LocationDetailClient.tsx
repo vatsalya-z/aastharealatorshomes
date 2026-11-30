@@ -7,7 +7,6 @@ import { LocationItem } from "@/data/locations";
 import { Property } from "@/types/property";
 import { PageHero } from "@/components/common/PageHero";
 import { LocationPropertiesClient } from "./LocationPropertiesClient";
-import { PropertyEnquiryModal } from "@/components/PropertyEnquiryModal";
 import { RelatedPages, RelatedPageItem } from "@/components/seo/RelatedPages";
 import { IconPlus, IconMinus } from "@/components/Icons";
 import {
@@ -40,7 +39,6 @@ export function LocationDetailClient({
   featuredProperties,
   nearbyLocations,
 }: LocationDetailClientProps) {
-  const [isSiteVisitModalOpen, setIsSiteVisitModalOpen] = useState(false);
   const [openFaqIndices, setOpenFaqIndices] = useState<number[]>([0]);
 
   const toggleFaq = (index: number) => {
@@ -111,7 +109,7 @@ export function LocationDetailClient({
         }}
         secondaryCta={{
           label: "Book Site Visit",
-          onClick: () => setIsSiteVisitModalOpen(true),
+          href: "/contact",
           icon: <FiCheckCircle className="h-4 w-4 text-accent" />,
         }}
       />
@@ -361,14 +359,13 @@ export function LocationDetailClient({
 
         {/* Centered Button Under Section */}
         <div className="mt-10 flex justify-center">
-          <button
-            type="button"
-            onClick={() => setIsSiteVisitModalOpen(true)}
+          <Link
+            href="/contact"
             className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 hover:bg-primary text-white px-7 py-3 text-xs sm:text-sm font-bold transition-all active:scale-95 shadow-xs cursor-pointer"
           >
             <span>Book Site Visit &amp; Get {loc.shortName} Advisory</span>
             <FiArrowRight className="w-4 h-4" />
-          </button>
+          </Link>
         </div>
       </section>
 
@@ -408,14 +405,13 @@ export function LocationDetailClient({
 
           {/* Centered Button Under Section */}
           <div className="mt-10 flex justify-center">
-            <button
-              type="button"
-              onClick={() => setIsSiteVisitModalOpen(true)}
+            <Link
+              href="/contact"
               className="btn-outline-hover-navy inline-flex items-center justify-center gap-2 rounded-full border border-primary bg-white hover:bg-primary text-primary hover:text-white px-7 py-3 text-xs sm:text-sm font-bold transition-all active:scale-95 cursor-pointer"
             >
               <span>Book Site Visit &amp; Plan Route</span>
               <FiArrowRight className="w-4 h-4" />
-            </button>
+            </Link>
           </div>
         </div>
       </section>
@@ -598,14 +594,13 @@ export function LocationDetailClient({
 
           {/* Centered Button Under FAQ Section */}
           <div className="mt-10 flex justify-center">
-            <button
-              type="button"
-              onClick={() => setIsSiteVisitModalOpen(true)}
+            <Link
+              href="/contact"
               className="btn-outline-hover-navy inline-flex items-center justify-center gap-2 rounded-full border border-primary bg-white hover:bg-primary text-primary hover:text-white px-7 py-3 text-xs sm:text-sm font-bold transition-all active:scale-95 cursor-pointer"
             >
               <FiPhone className="w-4 h-4 text-accent" />
               <span>Have More Questions? Speak to a {loc.shortName} Specialist</span>
-            </button>
+            </Link>
           </div>
         </section>
       )}
@@ -635,7 +630,6 @@ export function LocationDetailClient({
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto text-center flex flex-col items-center">
-            {/* Trust Badge with Live Indicator */}
             <div className="flex justify-center">
               <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 border border-white/20 text-white backdrop-blur-xs">
                 <span className="relative flex h-2 w-2" aria-hidden="true">
@@ -646,7 +640,7 @@ export function LocationDetailClient({
               </span>
             </div>
 
-            {/* Headline - Centered */}
+
             <h2 className="mt-5 text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.15] text-white text-center">
               Planning to Buy or Invest in{" "}
               <span className="text-accent">{loc.name}</span>?
@@ -661,14 +655,13 @@ export function LocationDetailClient({
 
             {/* Actions Row - Centered */}
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto">
-              <button
-                type="button"
-                onClick={() => setIsSiteVisitModalOpen(true)}
+              <Link
+                href="/contact"
                 className="btn-accent-gold btn-shine inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-full px-8 py-3.5 text-sm font-bold text-white shadow-lg transition-all active:scale-95 cursor-pointer"
               >
                 <span>Book Site Visit &amp; Get Consultation</span>
                 <FiArrowRight className="h-4 w-4" />
-              </button>
+              </Link>
 
               <a
                 href={BRAND_INFO.phoneHref}
@@ -693,16 +686,6 @@ export function LocationDetailClient({
           </div>
         </div>
       </section>
-
-      {/* Pop-up Enquiry Modal for "Book Site Visit" */}
-      <PropertyEnquiryModal
-        property={null}
-        isOpen={isSiteVisitModalOpen}
-        onClose={() => setIsSiteVisitModalOpen(false)}
-        customTitle={`Book Site Visit in ${loc.name}`}
-        customSubtitle={`Complimentary doorstep cab assistance, verified UP-RERA clearances & zero buyer brokerage.`}
-        initialMessage={`Hello Aastha Realators, I want to book a physical site visit for verified residential properties in ${loc.name}. Please arrange consultation and cab pickup.`}
-      />
     </>
   );
 }

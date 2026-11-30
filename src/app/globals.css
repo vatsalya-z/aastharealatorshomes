@@ -451,16 +451,35 @@ textarea {
   }
 }
 
-/* Image frame ratio for inner pages (home uses a taller 4/5) */
+/* Image frame ratio for inner pages - expanded to match Home Hero dimensions */
 .hero-page .hero-media {
-  aspect-ratio: 16 / 10;
-  max-height: 380px;
+  aspect-ratio: 16 / 11;
+  min-height: 320px;
+  max-height: clamp(440px, 58vh, 560px);
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .hero-page .hero-media {
+    aspect-ratio: 16 / 11;
+    min-height: 380px;
+    max-height: clamp(480px, 60vh, 580px);
+  }
 }
 
 @media (min-width: 1024px) {
   .hero-page .hero-media {
-    aspect-ratio: 16 / 10;
-    max-height: 420px;
+    aspect-ratio: 16 / 11;
+    min-height: 450px;
+    max-height: clamp(520px, 64vh, 620px);
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-page .hero-media {
+    aspect-ratio: 16 / 11;
+    min-height: 500px;
+    max-height: clamp(560px, 68vh, 680px);
   }
 }
 

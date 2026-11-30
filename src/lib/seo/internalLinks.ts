@@ -101,3 +101,73 @@ export function getCorridorInternalLinks(currentCorridor?: string) {
     description: c.description,
   }));
 }
+
+export interface InternalLinkItem {
+  title: string;
+  href: string;
+  description?: string;
+  category: "Corridor" | "Property" | "Guide" | "Tool";
+}
+
+/**
+ * Master Page-to-Page Internal Link Architecture
+ * Eliminates orphan pages and channels internal PageRank to commercial hubs.
+ */
+export const INTERNAL_LINK_MAP: Record<string, InternalLinkItem[]> = {
+  "/": [
+    { title: "Browse 54+ Verified NCR Developments", href: "/properties", category: "Property", description: "Comprehensive catalog of UP-RERA registered luxury projects." },
+    { title: "Compare Properties Side-by-Side", href: "/compare", category: "Tool", description: "Audit pricing, carpet area efficiency, and RERA status." },
+    { title: "NCR Prime Residential Corridors", href: "/locations", category: "Corridor", description: "Explore micro-market pricing trends and infrastructure." },
+    { title: "Real Estate Research & Investment Guides", href: "/blog", category: "Guide", description: "Legal due diligence, RERA audit checklists, and price trends." },
+  ],
+  "/properties": [
+    { title: "Compare Selected NCR Properties", href: "/compare", category: "Tool", description: "Evaluate carpet area efficiency and specifications." },
+    { title: "Micro-Market Location Directory", href: "/locations", category: "Corridor", description: "Find apartments filtered by specific expressway corridor." },
+    { title: "UP-RERA Project Verification Guide", href: "/blog/what-is-up-rera-project-verification-guide", category: "Guide", description: "Learn how to verify approvals and escrow records." },
+    { title: "Home Loan & Budget Planning Guide", href: "/blog/home-loan-and-budget-planning-guide-delhi-ncr", category: "Guide", description: "Calculate registry, stamp duty, and total acquisition cost." },
+  ],
+  "/compare": [
+    { title: "Explore All Properties", href: "/properties", category: "Property", description: "Add up to 4 developments to your comparison tray." },
+    { title: "Under-Construction vs Ready-to-Move Analysis", href: "/blog/under-construction-vs-ready-to-move-vs-pre-launch", category: "Guide", description: "Financial and risk evaluation of property stages." },
+    { title: "Smart Way to Compare NCR Properties", href: "/blog/smart-way-to-compare-ncr-properties", category: "Guide", description: "Framework for evaluating density and layout efficiency." },
+  ],
+  "/locations": [
+    { title: "Noida Expressway Luxury Corridor", href: "/locations/noida-expressway", category: "Corridor", description: "Sectors 105, 128, 150 & 151 low-density luxury towers." },
+    { title: "Greater Noida West (Noida Extension)", href: "/locations/greater-noida-west", category: "Corridor", description: "Integrated family townships in Techzone 4 & Gaur City." },
+    { title: "Greater Noida East & Pari Chowk", href: "/locations/greater-noida-east", category: "Corridor", description: "Signature golf residences around Jaypee Greens." },
+    { title: "Yamuna Expressway Jewar Airport Corridor", href: "/locations/yamuna-expressway", category: "Corridor", description: "High-growth sectors adjoining Noida International Airport." },
+    { title: "Ghaziabad NH-09 Smart City Corridor", href: "/locations/ghaziabad", category: "Corridor", description: "Wave City & Aditya World City express highway homes." },
+  ],
+  "/blog": [
+    { title: "UP-RERA Project Verification Checklist", href: "/blog/what-is-up-rera-project-verification-guide", category: "Guide", description: "Legal due diligence tutorial for NCR homebuyers." },
+    { title: "Noida Expressway Buying Guide 2026", href: "/blog/noida-expressway-flat-buying-guide", category: "Guide", description: "Sector-by-sector analysis of top luxury towers." },
+    { title: "Browse Verified NCR Properties", href: "/properties", category: "Property", description: "Direct developer listings with zero buyer brokerage." },
+    { title: "Book a Physical Site Visit with Cab Assistance", href: "/contact", category: "Tool", description: "Doorstep consultation and curated property visits." },
+  ],
+};
+
+/**
+ * Generate Hierarchical Breadcrumb Navigation List
+ */
+export function getBreadcrumbTrail(pathname: string): { name: string; url: string }[] {
+  const parts = pathname.split("/").filter(Boolean);
+  const breadcrumbs: { name: string; url: string }[] = [{ name: "Home", url: "/" }];
+
+  let currentPath = "";
+  for (const part of parts) {
+    currentPath += `/${part}`;
+    let name = part.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+
+    if (part === "properties") name = "Properties";
+    if (part === "locations") name = "Locations";
+    if (part === "compare") name = "Compare";
+    if (part === "blog") name = "Blog";
+    if (part === "about") name = "About Us";
+    if (part === "contact") name = "Contact";
+
+    breadcrumbs.push({ name, url: currentPath });
+  }
+
+  return breadcrumbs;
+}
+

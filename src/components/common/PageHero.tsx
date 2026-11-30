@@ -238,7 +238,7 @@ export function PageHero({
             )}
           </div>
 
-          {/* Right Column: framed image */}
+          {/* Right Column: framed image (matching home hero large expanded dimensions) */}
           <div
             className={`${
               imageOnMobile ? "block" : "hidden"
@@ -246,15 +246,12 @@ export function PageHero({
               imageOnMobile ? "mt-6 lg:mt-0" : ""
             }`}
           >
-            <div
-              className={`hero-media-wrapper ${
-                isRevealed ? "is-revealed" : ""
-              } ${
-                imageOnMobile
-                  ? "max-w-md sm:max-w-lg lg:max-w-none mx-auto"
-                  : ""
-              }`}
-            >
+            <div className="w-full max-w-2xl sm:max-w-[620px] lg:max-w-[660px] xl:max-w-[720px] 2xl:max-w-[760px] mx-auto relative">
+              <div
+                className={`hero-media-wrapper ${
+                  isRevealed ? "is-revealed" : ""
+                }`}
+              >
               {/* Gold offset outline behind the image */}
               <div className="hero-offset-outline" aria-hidden="true" />
 
@@ -305,6 +302,7 @@ export function PageHero({
               )}
             </div>
           </div>
+        </div>
         </div>
       </div>
 
