@@ -332,30 +332,7 @@ export function Navbar() {
                   );
                 })}
               </ul>
-            </nav>
-
-            {/* ── CTA Section ── */}
-            <div className="border-t border-white/10 bg-black/20 px-4 pt-4 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] flex flex-col gap-3">
-
-              {/* Trust badges row */}
-              <div className="flex items-center justify-center gap-3 pb-1">
-                <span className="flex items-center gap-1 text-[9px] font-semibold uppercase tracking-widest text-accent/80">
-                  <svg viewBox="0 0 16 16" fill="currentColor" className="h-3 w-3 text-accent"><path fillRule="evenodd" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm11.78-1.22a.75.75 0 0 0-1.06-1.06L7 9.44 5.28 7.72a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.06 0l4.25-4.25z" clipRule="evenodd" /></svg>
-                  UP-RERA Certified
-                </span>
-                <span className="h-3 w-px bg-white/15" />
-                <span className="text-[9px] font-semibold uppercase tracking-widest text-accent/80">Zero Brokerage</span>
-              </div>
-
-              {/* Call button */}
-              <a
-                href={BRAND_INFO.phoneHref}
-                onClick={closeDrawer}
-                className="flex min-h-[46px] items-center justify-center gap-2.5 rounded-xl bg-accent text-white px-4 py-2.5 text-sm font-bold shadow-lg shadow-accent/30 transition-all hover:brightness-110 active:scale-98"
-              >
-                <IconPhone className="h-4 w-4" aria-hidden="true" />
-                <span>Call Us Now</span>
-              </a>
+              <div className="border-t border-white/10 bg-black/20 px-4 pt-4 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] flex flex-col gap-5">
 
               {/* WhatsApp button */}
               <a
@@ -370,7 +347,29 @@ export function Navbar() {
                 <IconWhatsApp className="h-5 w-5" aria-hidden="true" />
                 <span>WhatsApp Advisory</span>
               </a>
+
+              {/* Call button */}
+              <a
+                href={BRAND_INFO.phoneHref}
+                onClick={closeDrawer}
+                className="flex min-h-[46px] items-center justify-center gap-2.5 rounded-xl bg-accent text-white px-4 py-2.5 text-sm font-bold shadow-lg shadow-accent/30 transition-all hover:brightness-110 active:scale-98"
+              >
+                <IconPhone className="h-4 w-4" aria-hidden="true" />
+                <span>Call Us Now</span>
+              </a>
+                {/* Trust badges row */}
+              <div className="flex items-center justify-center gap-3 pb-1">
+                <span className="flex items-center gap-1 text-[9px] font-semibold uppercase tracking-widest text-accent/80">
+                  <svg viewBox="0 0 16 16" fill="currentColor" className="h-3 w-3 text-accent"><path fillRule="evenodd" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm11.78-1.22a.75.75 0 0 0-1.06-1.06L7 9.44 5.28 7.72a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.06 0l4.25-4.25z" clipRule="evenodd" /></svg>
+                  UP-RERA Certified
+                </span>
+                <span className="text-[9px] font-semibold uppercase tracking-widest text-accent/80">Zero Brokerage</span>
+              </div>
             </div>
+            </nav>
+
+            {/* ── CTA Section ── */}
+            
           </div>
         </div>
       )}

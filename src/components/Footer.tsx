@@ -27,9 +27,9 @@ export function Footer() {
       className="border-t border-border bg-primary text-white"
     >
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4 md:gap-10">
+        <div className="grid grid-cols-2 gap-8 lg:grid-cols-4 md:gap-10">
           {/* Brand Column (About Us) */}
-          <div className="reveal-up space-y-4 flex flex-col items-center text-center md:items-start md:text-left" data-delay="0">
+          <div className="reveal-up col-span-2 md:col-span-1 lg:col-span-1 space-y-4 flex flex-col items-center text-center md:items-start md:text-left" data-delay="0">
             <div className="inline-flex rounded-xl bg-white/95 px-3 py-1.5 shadow-sm">
               <Image
                 src="/brand/logo-dark.svg"
@@ -62,16 +62,16 @@ export function Footer() {
           </div>
 
           {/* Quick Links */}
-          <div className="reveal-up" data-delay="120">
+          <div className="reveal-up col-span-1" data-delay="120">
             <h3 className="text-sm font-bold tracking-wider text-white uppercase">
               Quick Links
             </h3>
-            <ul className="mt-4 grid grid-cols-2 gap-2.5 text-sm md:flex md:flex-col md:space-y-2.5">
+            <ul className="mt-4 space-y-2.5 text-xs sm:text-sm">
               {QUICK_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-white/80 transition-colors hover:text-accent link-underline-grow"
+                    className="text-white/80 transition-colors hover:text-accent link-underline-grow inline-block"
                   >
                     {link.label}
                   </Link>
@@ -81,19 +81,18 @@ export function Footer() {
           </div>
 
           {/* Popular Locations */}
-          <div className="reveal-up" data-delay="240">
+          <div className="reveal-up col-span-1" data-delay="240">
             <h3 className="text-sm font-bold tracking-wider text-white uppercase">
               Popular Locations
             </h3>
-            <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm md:flex md:flex-col md:space-y-2.5">
+            <ul className="mt-4 space-y-2.5 text-xs sm:text-sm">
               {POPULAR_LOCATIONS.map((loc) => (
                 <li key={loc.id}>
                   <Link
                     href={`/locations/${loc.id}`}
-                    className="flex items-center justify-between text-white/80 transition-colors hover:text-accent "
+                    className="text-white/80 transition-colors hover:text-accent link-underline-grow inline-block"
                   >
-                    <span>{loc.name} </span>
-                    
+                    <span>{loc.name}</span>
                   </Link>
                 </li>
               ))}
@@ -101,7 +100,7 @@ export function Footer() {
           </div>
 
           {/* Contact Info */}
-          <div className="reveal-up" data-delay="360">
+          <div className="reveal-up col-span-2 md:col-span-1 lg:col-span-1" data-delay="360">
             <h3 className="text-sm font-bold tracking-wider text-white uppercase">
               Get in Touch
             </h3>
