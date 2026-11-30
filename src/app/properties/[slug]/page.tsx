@@ -141,10 +141,12 @@ export default async function PropertyDetailPage({ params }: Props) {
             <div className="mt-10 text-center">
               <Link
                 href={`/properties?city=${encodeURIComponent(property.city)}`}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-primary bg-surface px-8 py-3.5 text-sm font-semibold text-primary shadow-xs transition-all duration-200 hover:bg-primary hover:text-white hover:-translate-y-0.5"
+                className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-primary bg-surface px-8 py-3.5 text-sm font-semibold !text-slate-800 text-slate-800 shadow-xs transition-all duration-200 hover:!bg-primary hover:!text-white hover:-translate-y-0.5"
               >
-                View All Properties in {property.city}
-                <IconArrowRight className="h-4 w-4" />
+                <span className="!text-slate-800 text-slate-800 group-hover:!text-white">
+                  View All Properties in {property.city}
+                </span>
+                <IconArrowRight className="h-4 w-4 !text-slate-800 text-slate-800 group-hover:!text-white" />
               </Link>
             </div>
           </section>

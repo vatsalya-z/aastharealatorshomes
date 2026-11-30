@@ -3,10 +3,12 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { Property } from "@/types/property";
 import rawProperties from "@/data/all_properties.json";
+import { recordEvent } from "@/lib/tracking";
 
 const ALL_PROPERTIES = rawProperties as unknown as Property[];
 const STORAGE_KEY = "aastha_compare_properties";
 const MAX_COMPARE_COUNT = 4;
+const DEFAULT_COMPARE_SLUGS = ["county-clove", "experion-saatori"];
 
 interface CompareContextType {
   selectedSlugs: string[];
@@ -26,9 +28,6 @@ interface CompareContextType {
 const CompareContext = createContext<CompareContextType | undefined>(undefined);
 
 export function CompareProvider({ children }: { children: React.ReactNode }) {
-  // Default comparison benchmark projects if localStorage is empty
-  const DEFAULT_COMPARE_SLUGS = ["county-clove", "experion-saatori"];
-
   // Stable initial state for both SSR and initial client hydration
   const [selectedSlugs, setSelectedSlugs] = useState<string[]>(DEFAULT_COMPARE_SLUGS);
 
@@ -38,15 +37,22 @@ export function CompareProvider({ children }: { children: React.ReactNode }) {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored !== null) {
         const parsed = JSON.parse(stored);
-        if (Array.isArray(parsed)) {
+        if (Array.isArray(parsed) && parsed.length >= 2) {
           const valid = parsed
             .filter((slug: string) => ALL_PROPERTIES.some((p) => p.slug === slug))
             .slice(0, MAX_COMPARE_COUNT);
-          setTimeout(() => {
-            setSelectedSlugs(valid);
-          }, 0);
+          if (valid.length >= 2) {
+            setTimeout(() => {
+              setSelectedSlugs(valid);
+            }, 0);
+            return;
+          }
         }
       }
+      // If nothing stored or fewer than 2 properties, ensure benchmark pair is active
+      setTimeout(() => {
+        setSelectedSlugs(DEFAULT_COMPARE_SLUGS);
+      }, 0);
     } catch (e) {
       console.warn("Failed to read comparison state from localStorage", e);
     }
@@ -103,6 +109,7 @@ export function CompareProvider({ children }: { children: React.ReactNode }) {
       const updated = [...selectedSlugs, slug];
       setSelectedSlugs(updated);
       saveToStorage(updated);
+      recordEvent("compare_selected", { propertyId: slug });
       showToast("Added to comparison list.");
       return true;
     },

@@ -57,9 +57,14 @@ export const metadata: Metadata = {
     canonical: "https://www.aastharealatorshomes.com",
   },
   icons: {
-    icon: "/brand/logo-icon.svg",
-    shortcut: "/brand/logo-icon.svg",
-    apple: "/brand/logo-icon.svg",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/brand/logo-icon.png", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   },
   openGraph: {
     title: "Aastha Realators Homes | Find Your Dream Property",

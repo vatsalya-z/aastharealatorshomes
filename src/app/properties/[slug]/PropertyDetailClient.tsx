@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Property, FloorPlan } from "@/types/property";
@@ -20,10 +20,13 @@ import {
   IconMaximize,
   IconPhone,
   IconPlane,
+  IconPrinter,
+  IconShare2,
   IconTrain,
 } from "@/components/Icons";
 import { BRAND_INFO } from "@/data/homepage";
 import { FaWhatsapp } from "react-icons/fa6";
+import { recordEvent } from "@/lib/tracking";
 
 interface PropertyDetailClientProps {
   property: Property;
@@ -58,8 +61,59 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
     property.floorPlans && property.floorPlans.length > 0 ? property.floorPlans[0] : null
   );
 
-  // Enquiry Modal State
+  // Enquiry Modal State & 10-Second Delayed Popup
   const [enquiryModalOpen, setEnquiryModalOpen] = useState(false);
+  const [isDismissed, setIsDismissed] = useState(false);
+  const [copiedShare, setCopiedShare] = useState(false);
+
+  const handleShare = () => {
+    if (typeof window !== "undefined") {
+      if (navigator.share) {
+        navigator
+          .share({
+            title: `${property.name} - Aastha Realators Homes`,
+            text: `Explore ${property.name} by ${property.builder?.name || "Developer"} in ${property.city}`,
+            url: window.location.href,
+          })
+          .catch(() => {});
+      } else {
+        navigator.clipboard.writeText(window.location.href);
+        setCopiedShare(true);
+        setTimeout(() => setCopiedShare(false), 2500);
+      }
+    }
+  };
+
+  const handlePrint = () => {
+    if (typeof window !== "undefined") {
+      window.print();
+    }
+  };
+
+  // Record property view in CRM analytics
+  useEffect(() => {
+    recordEvent("property_view", {
+      propertyId: property.slug,
+      propertyName: property.name,
+      pageUrl: `/properties/${property.slug}`,
+    });
+  }, [property.slug, property.name]);
+
+  useEffect(() => {
+    if (isDismissed) return;
+    const timer = setTimeout(() => {
+      if (!isDismissed) {
+        setEnquiryModalOpen(true);
+      }
+    }, 10000);
+
+    return () => clearTimeout(timer);
+  }, [property.slug, isDismissed]);
+
+  const handleCloseEnquiryModal = () => {
+    setEnquiryModalOpen(false);
+    setIsDismissed(true);
+  };
 
   // Inline Enquiry Form State
   const [name, setName] = useState("");
@@ -173,6 +227,37 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
   return (
     <>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Top Action Bar for Quick Mobile Access */}
+        <div className="flex sm:hidden items-center justify-end gap-2 mb-2.5">
+          <button
+            type="button"
+            onClick={handleShare}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-slate-800 hover:bg-slate-50 transition-all shadow-2xs cursor-pointer active:scale-95"
+            title="Share this property"
+          >
+            {copiedShare ? (
+              <>
+                <IconCheck className="h-3 w-3 text-emerald-600" />
+                <span className="text-emerald-700">Copied!</span>
+              </>
+            ) : (
+              <>
+                <IconShare2 className="h-3 w-3 text-slate-700" />
+                <span>Share</span>
+              </>
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={handlePrint}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-slate-800 hover:bg-slate-50 transition-all shadow-2xs cursor-pointer active:scale-95"
+            title="Download / Print PDF"
+          >
+            <IconPrinter className="h-3 w-3 text-slate-700" />
+            <span>Print</span>
+          </button>
+        </div>
+
         {/* SECTION A: Property Hero */}
         <section className="relative overflow-hidden rounded-3xl border border-[var(--border)] bg-white shadow-xs">
           <div className="grid grid-cols-1 lg:grid-cols-12">
@@ -274,6 +359,37 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
                     {property.builder?.name || "Premier Builder"}
                   </span>
 
+                  {/* Share & Print / Download Action Buttons */}
+                  <div className="flex items-center gap-1.5 sm:gap-2">
+                    <button
+                      type="button"
+                      onClick={handleShare}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-2.5 sm:px-3 py-1 sm:py-1.5 text-xs font-bold text-slate-800 hover:text-primary transition-all shadow-2xs cursor-pointer active:scale-95"
+                      title="Share this property"
+                    >
+                      {copiedShare ? (
+                        <>
+                          <IconCheck className="h-3.5 w-3.5 text-emerald-600" />
+                          <span className="text-emerald-700">Copied!</span>
+                        </>
+                      ) : (
+                        <>
+                          <IconShare2 className="h-3.5 w-3.5 text-slate-700" />
+                          <span>Share</span>
+                        </>
+                      )}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handlePrint}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-2.5 sm:px-3 py-1 sm:py-1.5 text-xs font-bold text-slate-800 hover:text-primary transition-all shadow-2xs cursor-pointer active:scale-95"
+                      title="Download / Print PDF Brochure"
+                    >
+                      <IconPrinter className="h-3.5 w-3.5 text-slate-700" />
+                      <span>Print</span>
+                    </button>
+                  </div>
                 </div>
 
                 <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
@@ -286,7 +402,7 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
                     {property.locality ? `${property.locality}, ` : ""}
                     <Link
                       href={`/locations/${toLocationSlug(property.city)}`}
-                      className="text-primary hover:text-accent font-semibold hover:underline transition-colors"
+                      className="text-slate-800 hover:text-accent font-semibold hover:underline transition-colors"
                       title={`View all verified properties in ${property.city}`}
                     >
                       {property.city}
@@ -508,18 +624,20 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
             {/* SECTION F: Floor Plans */}
             {property.floorPlans && property.floorPlans.length > 0 && (
               <section className="reveal-up rounded-3xl border border-[var(--border)] bg-white p-6 sm:p-8 shadow-sm">
-                <span className="text-xs font-semibold tracking-widest text-accent uppercase">
-                  Architectural Layouts
-                </span>
-                <h2 className="mt-2 text-2xl font-extrabold text-foreground sm:text-3xl">
-                  Floor Plans &amp; Unit Configurations
-                </h2>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  Click on any layout configuration below to inspect super area, carpet dimensions, and layout plans.
-                </p>
+                <div className="text-center sm:text-left">
+                  <span className="text-xs font-semibold tracking-widest text-accent uppercase">
+                    Architectural Layouts
+                  </span>
+                  <h2 className="mt-2 text-2xl font-extrabold text-foreground sm:text-3xl">
+                    Floor Plans &amp; Unit Configurations
+                  </h2>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Click on any layout configuration below to inspect super area, carpet dimensions, and layout plans.
+                  </p>
+                </div>
 
                 {/* Tab selector */}
-                <div className="mt-6 flex flex-wrap gap-2 border-b border-[var(--border)] pb-4">
+                <div className="mt-6 flex flex-wrap justify-center sm:justify-start gap-2 border-b border-[var(--border)] pb-4">
                   {property.floorPlans.map((fp, idx) => {
                     const isSelected = selectedFloorPlan?.config === fp.config;
                     return (
@@ -663,15 +781,17 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
 
             {/* SECTION G: Location and Connectivity */}
             <section className="reveal-up rounded-3xl border border-[var(--border)] bg-white p-6 sm:p-8 shadow-sm">
-              <span className="text-xs font-semibold tracking-widest text-accent uppercase">
-                Strategic Position &amp; Transit
-              </span>
-              <h2 className="mt-2 text-2xl font-extrabold text-foreground sm:text-3xl">
-                Location &amp; Connectivity
-              </h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Key distances and arterial highway connections from {property.name}.
-              </p>
+              <div className="text-center sm:text-left">
+                <span className="text-xs font-semibold tracking-widest text-accent uppercase">
+                  Strategic Position &amp; Transit
+                </span>
+                <h2 className="mt-2 text-2xl font-extrabold text-foreground sm:text-3xl">
+                  Location &amp; Connectivity
+                </h2>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Key distances and arterial highway connections from {property.name}.
+                </p>
+              </div>
 
               <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-4">
                 <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4 text-center">
@@ -895,7 +1015,8 @@ export function PropertyDetailClient({ property }: PropertyDetailClientProps) {
       <PropertyEnquiryModal
         property={property}
         isOpen={enquiryModalOpen}
-        onClose={() => setEnquiryModalOpen(false)}
+        onClose={handleCloseEnquiryModal}
+        source={`Property Detail Page: ${property.name}`}
       />
 
       {/* Mobile Sticky Bottom Action Bar (52px height + safe-area aware) */}

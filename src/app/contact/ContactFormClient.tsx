@@ -181,7 +181,7 @@ export function ContactFormClient() {
   return (
     <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
       {/* LEFT COLUMN: Why Reach Out & Direct Advisory Guarantees (5 cols) */}
-      <div className="flex flex-col justify-between rounded-3xl border border-border bg-primary p-8 text-white shadow-xs lg:col-span-5">
+      <div className="flex flex-col justify-between rounded-3xl border border-border bg-primary p-8 text-white shadow-xs lg:col-span-5 text-center lg:text-left">
         <div>
           <span className="text-[11px] font-bold tracking-[0.22em] text-[var(--accent)] uppercase">
             Personalized Property Advisory
@@ -193,7 +193,7 @@ export function ContactFormClient() {
             Whether you are evaluating capital appreciation along the Yamuna Expressway, purchasing a luxury family residence in Noida, or seeking verified resale inventory, our RERA-registered consultants provide end-to-end guidance.
           </p>
 
-          <div className="mt-8 space-y-4">
+          <div className="mt-8 space-y-4 text-left">
             <div className="flex items-start gap-3.5 rounded-2xl border border-white/10 bg-white/5 p-4">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-white">
                 <IconShieldCheck className="h-5 w-5" />
@@ -248,7 +248,7 @@ export function ContactFormClient() {
 
       {/* RIGHT COLUMN: Comprehensive Contact & Enquiry Form (7 cols) */}
       <div className="rounded-3xl border border-[var(--border)] bg-white p-6 sm:p-10 shadow-xs lg:col-span-7">
-        <div className="border-b border-[var(--border)] pb-5 mb-6">
+        <div className="border-b border-[var(--border)] pb-5 mb-6 text-center sm:text-left">
           <span className="text-xs font-bold tracking-widest text-primary uppercase">
             Direct Enquiry Desk
           </span>

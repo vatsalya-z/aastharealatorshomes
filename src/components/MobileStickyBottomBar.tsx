@@ -27,6 +27,7 @@ function IconHome(props: React.SVGProps<SVGSVGElement>) {
 
 export function MobileStickyBottomBar() {
   const pathname = usePathname();
+  if (pathname?.startsWith("/admin")) return null;
 
   const tabs = [
     {

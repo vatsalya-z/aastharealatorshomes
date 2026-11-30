@@ -150,11 +150,11 @@ export function Navbar() {
             className="inline-flex items-center transition-all duration-200"
           >
             <Image
-              src="/brand/logo-light.svg"
+              src="/images/logo-light.png"
               alt="Aastha Realators Homes"
-              width={190}
-              height={42}
-              className="h-7 w-auto object-contain sm:h-9"
+              width={200}
+              height={46}
+              className="h-8 w-auto object-contain sm:h-10"
               priority
             />
           </Link>
@@ -254,11 +254,11 @@ export function Navbar() {
               {/* Logo */}
               <Link href="/" onClick={closeDrawer} aria-label="Aastha Realators Homes">
                 <Image
-                  src="/brand/logo-light.svg"
+                  src="/images/logo-light.png"
                   alt="Aastha Realators Homes"
-                  width={150}
-                  height={34}
-                  className="h-7 w-auto object-contain"
+                  width={160}
+                  height={37}
+                  className="h-8 w-auto object-contain"
                 />
               </Link>
 

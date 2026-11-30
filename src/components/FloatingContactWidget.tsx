@@ -1,9 +1,13 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 import { BRAND_INFO } from "@/data/homepage";
+import { recordEvent } from "@/lib/tracking";
 
 export function FloatingContactWidget() {
+  const pathname = usePathname();
+  if (pathname?.startsWith("/admin")) return null;
   const whatsappUrl = `https://wa.me/919891321123?text=${encodeURIComponent(
     "Hello Aastha Realators Homes, I would like to inquire about residential properties in NCR."
   )}`;
@@ -16,6 +20,7 @@ export function FloatingContactWidget() {
       {/* Call Button (Desktop only) */}
       <a
         href={BRAND_INFO.phoneHref}
+        onClick={() => recordEvent("contact_click", { pageUrl: pathname, propertyName: "Phone Helpline" })}
         aria-label={`Call Aastha Realators Homes at ${BRAND_INFO.phone}`}
         className="group relative hidden md:flex h-13 w-13 items-center justify-center rounded-full border border-border bg-primary text-accent shadow-xs transition-all duration-300 hover:scale-108 hover:border-accent hover:bg-primary-hover active:scale-95"
       >
@@ -26,6 +31,7 @@ export function FloatingContactWidget() {
       {/* Floating WhatsApp Button (56px circle, bottom right, official WhatsApp green with white icon) */}
       <a
         href={whatsappUrl}
+        onClick={() => recordEvent("contact_click", { pageUrl: pathname, propertyName: "WhatsApp Support" })}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with Aastha Realators Homes on WhatsApp"

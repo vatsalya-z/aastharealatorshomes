@@ -1,45 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import fs from "fs";
-import path from "path";
-
-const ENQUIRIES_FILE = path.join(process.cwd(), "src", "data", "enquiries.json");
-
-export interface EnquiryRecord {
-  id: string;
-  name: string;
-  phone: string;
-  email: string | null;
-  enquiryType: string;
-  interestedProject?: string | null;
-  preferredLocation?: string | null;
-  budgetRange?: string | null;
-  message: string;
-  propertySlug?: string | null;
-  propertyName?: string | null;
-  source: string;
-  status: "NEW" | "IN_PROGRESS" | "CONTACTED" | "CLOSED";
-  createdAt: string;
-  updatedAt?: string;
-}
-
-function getStoredEnquiries(): EnquiryRecord[] {
-  try {
-    if (fs.existsSync(ENQUIRIES_FILE)) {
-      return JSON.parse(fs.readFileSync(ENQUIRIES_FILE, "utf8"));
-    }
-  } catch {
-    // fallback
-  }
-  return [];
-}
-
-function saveEnquiries(data: EnquiryRecord[]) {
-  try {
-    fs.writeFileSync(ENQUIRIES_FILE, JSON.stringify(data, null, 2), "utf8");
-  } catch (error) {
-    console.error("Failed to write to enquiries.json:", error);
-  }
-}
+import { addEnquiry, getAllEnquiries } from "@/lib/admin/db";
 
 export async function POST(request: NextRequest) {
   try {
@@ -53,9 +13,14 @@ export async function POST(request: NextRequest) {
       interestedProject,
       preferredLocation,
       budgetRange,
+      propertyId,
       propertySlug,
       propertyName,
+      propertyLocation,
+      propertyPrice,
+      propertyUrl,
       source,
+      comparisonPropertyIds,
     } = body;
 
     // 1. Validation
@@ -94,41 +59,33 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    if (!message || typeof message !== "string" || !message.trim()) {
-      return NextResponse.json(
-        { error: "Please provide your message or requirement details." },
-        { status: 400 }
-      );
-    }
+    const effectiveMessage = (message && typeof message === "string" && message.trim())
+      ? message.trim()
+      : `Inquiry regarding ${propertyName || interestedProject || "residential properties in NCR"}.`;
 
-    const now = new Date().toISOString();
-    const enquiryRecord: EnquiryRecord = {
-      id: `enq-${Date.now()}`,
+    const record = addEnquiry({
       name: name.trim(),
       phone: phone.trim(),
-      email: email && typeof email === "string" ? email.trim() : null,
-      enquiryType: enquiryType || "General Enquiry",
-      interestedProject: interestedProject || propertyName || null,
-      preferredLocation: preferredLocation || null,
-      budgetRange: budgetRange || null,
-      message: message.trim(),
-      propertySlug: propertySlug || null,
-      propertyName: propertyName || null,
+      email: email && typeof email === "string" && email.trim() ? email.trim() : null,
+      message: effectiveMessage,
+      propertyId: propertyId || propertySlug || null,
+      propertySlug: propertySlug || propertyId || null,
+      propertyName: propertyName || interestedProject || null,
+      propertyLocation: propertyLocation || preferredLocation || null,
+      propertyPrice: propertyPrice || budgetRange || null,
+      propertyUrl: propertyUrl || null,
       source: source || "Aastha Realators Homes Contact Desk",
-      status: "NEW",
-      createdAt: now,
-      updatedAt: now,
-    };
-
-    const existing = getStoredEnquiries();
-    existing.unshift(enquiryRecord);
-    saveEnquiries(existing);
+      enquiryType: enquiryType || "General Enquiry",
+      comparisonPropertyIds: Array.isArray(comparisonPropertyIds) ? comparisonPropertyIds : undefined,
+      status: "New",
+      assignedAdmin: null,
+    });
 
     return NextResponse.json(
       {
         success: true,
         message: "Thank you for reaching out! Your enquiry has been received. Our senior property advisor will get in touch with you shortly.",
-        enquiryId: enquiryRecord.id,
+        enquiryId: record.id,
       },
       { status: 201 }
     );
@@ -143,39 +100,10 @@ export async function POST(request: NextRequest) {
 
 export async function GET() {
   try {
-    const data = getStoredEnquiries();
+    const data = getAllEnquiries();
     return NextResponse.json({ enquiries: data, total: data.length });
   } catch (error) {
     console.error("GET /api/enquiry error:", error);
     return NextResponse.json({ error: "Failed to load enquiries" }, { status: 500 });
-  }
-}
-
-export async function PATCH(request: NextRequest) {
-  try {
-    const body = await request.json();
-    const { id, status } = body;
-
-    if (!id || !status) {
-      return NextResponse.json(
-        { error: "Enquiry ID and new status are required." },
-        { status: 400 }
-      );
-    }
-
-    const existing = getStoredEnquiries();
-    const index = existing.findIndex((e) => e.id === id);
-    if (index === -1) {
-      return NextResponse.json({ error: "Enquiry not found" }, { status: 404 });
-    }
-
-    existing[index].status = status;
-    existing[index].updatedAt = new Date().toISOString();
-    saveEnquiries(existing);
-
-    return NextResponse.json({ success: true, updated: existing[index] });
-  } catch (error) {
-    console.error("PATCH /api/enquiry error:", error);
-    return NextResponse.json({ error: "Failed to update enquiry status" }, { status: 500 });
   }
 }

@@ -49,8 +49,8 @@ export function AboutSection() {
             </div>
           </div>
 
-          <div className="reveal-right space-y-6">
-            <div className="reveal-up inline-flex items-center gap-2 rounded-full border border-border bg-muted px-3.5 py-1.5 text-xs font-semibold text-primary" data-delay="60">
+          <div className="reveal-right space-y-6 text-center lg:text-left">
+            <div className="reveal-up inline-flex items-center justify-center gap-2 rounded-full border border-border bg-muted px-3.5 py-1.5 text-xs font-semibold text-primary" data-delay="60">
               <IconShieldCheck className="h-4 w-4 text-accent" aria-hidden="true" />
               UP-RERA Registered: {BRAND_INFO.reraNumber}
             </div>
@@ -66,7 +66,7 @@ export function AboutSection() {
               verified NCR projects.
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-1 text-left">
               {ABOUT_HIGHLIGHTS.map((item, idx) => (
                 <div
                   key={item}

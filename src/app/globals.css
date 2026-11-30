@@ -1016,6 +1016,15 @@ dialog.ca-drawer::backdrop {
   transform: none !important;
 }
 
+/* Ensure Featured Properties and Compare cards stay permanently visible through React state updates */
+#properties .card,
+#compare .card,
+.card.is-visible,
+.card.is-revealed {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
 /* Small check icon at the top-right in a gold circle */
 .card-check-badge {
   position: absolute;
@@ -1442,7 +1451,7 @@ dialog.ca-drawer::backdrop {
    ========================================================================== */
 
 /* Universal text color white for buttons & button-like links (excluding buttons with explicit dark or colored text) */
-button:not([role="tab"]):not([aria-expanded]):not(.text-foreground):not(.btn-unstyled):not(.text-black):not([class*="text-black"]):not([class*="text-slate-"]):not([class*="!text-black"]):not([class*="!text-slate-"]):not(.bhk-btn-inactive):not([class*="bhk-btn-inactive"]):not([class*="text-primary"]):not([class*="text-rose-"]):not([class*="text-emerald-"]):not([class*="text-muted"]):not([class*="text-accent"]):not(.card):not([class*="bg-white"]):not([class*="bg-rose-"]):not([class*="bg-slate-100"]):not([class*="bg-slate-50"]):not(.btn-outline-navy):not(.btn-badge-rose):not(.compare-pill-inactive):not([class*="compare-pill-inactive"]):not([class*="btn-outline-navy"]):not([class*="btn-badge-rose"]),
+button:not([role="tab"]):not([aria-expanded]):not(.text-foreground):not(.btn-unstyled):not(.text-black):not([class*="text-black"]):not([class*="text-slate-"]):not([class*="!text-black"]):not([class*="!text-slate-"]):not(.bhk-btn-inactive):not([class*="bhk-btn-inactive"]):not([class*="text-primary"]):not([class*="text-rose-"]):not([class*="text-emerald-"]):not([class*="text-muted"]):not([class*="text-accent"]):not([class*="text-[#"]):not([class*="!text-"]):not(.card):not([class*="bg-white"]):not([class*="bg-rose-"]):not([class*="bg-slate-100"]):not([class*="bg-slate-50"]):not(.btn-outline-navy):not(.btn-badge-rose):not(.compare-pill-inactive):not([class*="compare-pill-inactive"]):not([class*="btn-outline-navy"]):not([class*="btn-badge-rose"]),
 .card-btn,
 .card-btn-secondary,
 .btn-primary-navy,
@@ -1466,6 +1475,14 @@ button[class*="text-slate-900"],
 button[class*="text-slate-800"],
 button[class*="text-slate-700"] {
   color: #0f172a !important;
+}
+
+button[class*="text-[#0F2A4A]"]:not(:hover) {
+  color: #0F2A4A !important;
+}
+
+button[class*="text-[#D4A017]"]:not(:hover) {
+  color: #D4A017 !important;
 }
 
 button.text-primary:not(:hover):not([class*="bg-primary"]):not(.bg-primary),
@@ -1845,3 +1862,124 @@ input[type="submit"]:disabled {
     font-size: 0.8125rem;
   }
 }
+
+/* ==========================================================================
+   PRINT / PDF BROCHURE STYLING
+   Optimizes property detail and compare pages for clean print / PDF saving
+   ========================================================================== */
+@media print {
+  header,
+  footer,
+  .skip-link,
+  #floating-contact-widget,
+  .no-print,
+  button:not(.print-show),
+  nav {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 11pt !important;
+  }
+
+  main {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .shadow-xs,
+  .shadow-sm,
+  .shadow-md,
+  .shadow-lg,
+  .shadow-2xl {
+    box-shadow: none !important;
+  }
+
+  .border {
+    border-color: #cbd5e1 !important;
+  }
+}
+
+/* ==========================================================================
+   ADMIN PANEL GOOGLE MATERIAL DESIGN TYPOGRAPHY HIERARCHY
+   Scaled according to Google Material 3 / Google Workspace Admin standards:
+   - Base body: 14px / 0.875rem (line-height 1.5)
+   - Labels/Captions: 12px / 0.75rem
+   - Headings: 18px - 24px
+   ========================================================================== */
+.admin-theme {
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+.admin-theme h1 {
+  font-size: 1.375rem; /* 22px Google Page Title */
+  line-height: 1.75rem;
+  font-weight: 700;
+}
+
+.admin-theme h2 {
+  font-size: 1.125rem; /* 18px Google Section Title */
+  line-height: 1.5rem;
+  font-weight: 700;
+}
+
+.admin-theme h3 {
+  font-size: 1rem; /* 16px */
+  line-height: 1.375rem;
+  font-weight: 600;
+}
+
+.admin-theme input,
+.admin-theme select,
+.admin-theme textarea {
+  font-size: 0.875rem !important; /* 14px standard input */
+}
+
+.admin-theme table th {
+  font-size: 0.75rem !important; /* 12px Google table header */
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.admin-theme table td {
+  font-size: 0.875rem; /* 14px Google table row */
+}
+
+/* Custom Scrollbars for Admin Visualizations */
+.admin-chart-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f1f5f9;
+}
+.admin-chart-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.admin-chart-scroll::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 9999px;
+}
+.admin-chart-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.admin-chart-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Mobile Native Admin App Utilities */
+.safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+}
+
+@media (max-width: 1024px) {
+  .admin-theme {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+

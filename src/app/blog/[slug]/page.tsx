@@ -151,7 +151,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           url: "https://www.aastharealatorshomes.com",
           logo: {
             "@type": "ImageObject",
-            url: "https://www.aastharealatorshomes.com/brand/logo-dark.svg",
+            url: "https://www.aastharealatorshomes.com/images/logo.png",
           },
         },
         mainEntityOfPage: {
@@ -436,8 +436,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               {/* Interactive Comparison Callout Banner */}
               <div className="my-12 p-7 sm:p-8 rounded-3xl bg-linear-to-r from-[#0F2A4A] to-[#163A63] text-white shadow-lg border border-accent/30 relative overflow-hidden">
                 <div className="hero-circle-1 !w-40 !h-40 -top-12 -right-12 opacity-25 pointer-events-none" />
-                <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-                  <div className="space-y-2 max-w-xl">
+                <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 text-center sm:text-left">
+                  <div className="space-y-2 max-w-xl flex flex-col items-center sm:items-start">
                     <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-accent/25 text-accent text-xs font-bold tracking-wide uppercase">
                       <FiLayers className="w-3.5 h-3.5" /> Unbiased Project Comparison
                     </span>
@@ -448,7 +448,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                       Compare carpet area efficiency, builder track records, delivery timelines, and density per acre with our side-by-side NCR project comparator.
                     </p>
                   </div>
-                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-3 shrink-0 w-full sm:w-auto">
                     <Link
                       href="/compare"
                       className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-xs bg-accent text-slate-950 hover:bg-accent-hover active:scale-95 transition-all shadow-md cursor-pointer"
@@ -571,8 +571,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           {/* Related Articles Grid */}
           {relatedPosts.length > 0 && (
             <div className="mt-20 pt-14 border-t border-slate-200">
-              <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                <div>
+              <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3 text-center sm:text-left">
+                <div className="flex flex-col items-center sm:items-start">
                   <span className="text-xs font-bold uppercase tracking-wider text-accent flex items-center gap-1.5">
                     <FiTrendingUp className="w-3.5 h-3.5" />
                     Continue Reading
@@ -581,13 +581,15 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                     Related NCR Property Guides
                   </h3>
                 </div>
-                <Link
-                  href="/blog"
-                  className="text-xs sm:text-sm font-bold text-primary hover:text-accent flex items-center gap-1 transition-colors"
-                >
-                  <span>Explore All Guides</span>
-                  <FiArrowRight className="w-3.5 h-3.5" />
-                </Link>
+                <div className="flex justify-center sm:justify-start">
+                  <Link
+                    href="/blog"
+                    className="text-xs sm:text-sm font-bold text-primary hover:text-accent flex items-center gap-1 transition-colors"
+                  >
+                    <span>Explore All Guides</span>
+                    <FiArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">

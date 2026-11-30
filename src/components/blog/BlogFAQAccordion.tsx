@@ -26,16 +26,16 @@ export function BlogFAQAccordion({
 
   return (
     <section className="my-12 pt-8 border-t border-border/80" aria-label="Frequently Asked Questions">
-      <div className="mb-8">
+      <div className="mb-8 text-center sm:text-left">
         <p className="text-xs font-semibold tracking-[0.2em] text-accent uppercase">
           Buyer Advisory FAQ
         </p>
-        <div className="gold-accent-line reveal" aria-hidden="true" />
+        <div className="gold-accent-line reveal mx-auto sm:mx-0" aria-hidden="true" />
         <h2 className="mt-3 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground">
           {title}
         </h2>
         {description && (
-          <p className="mt-3 text-base text-muted-foreground sm:text-lg max-w-2xl leading-relaxed">
+          <p className="mt-3 text-base text-muted-foreground sm:text-lg max-w-2xl mx-auto sm:mx-0 leading-relaxed">
             {description}
           </p>
         )}

@@ -218,7 +218,7 @@ export default function AboutPage() {
                 </div>
               </div>
 
-              <div className="reveal-right space-y-6">
+              <div className="reveal-right space-y-6 text-center lg:text-left">
                 <div>
                   <p className="reveal-up text-xs font-semibold tracking-[0.2em] text-accent uppercase">
                     Who We Are
@@ -236,7 +236,7 @@ export default function AboutPage() {
                   Buying a home is one of the most critical personal and financial decisions in a person’s life. We believe buyers deserve absolute clarity—accurate price benchmarks, actual construction progress, realistic metro transit times, and unvarnished builder evaluations.
                 </p>
 
-                <div className="reveal-up rounded-2xl border border-border bg-bg p-6 space-y-3" data-delay="250">
+                <div className="reveal-up rounded-2xl border border-border bg-bg p-6 space-y-3 text-left" data-delay="250">
                   <h3 className="font-semibold text-foreground text-sm flex items-center gap-2">
                     <IconSparkles className="h-4 w-4 text-accent" />
                     Our Service Guarantee

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -8,52 +8,42 @@ import {
   IconCheck,
   IconCompare,
   IconTrain,
-  IconX,
 } from "@/components/Icons";
 import {
   FEATURED_PROPERTIES,
   type PropertyItem,
 } from "@/data/homepage";
+import { useCompare } from "@/context/CompareContext";
 import { RegionalConnectivitySection } from "@/components/RegionalConnectivitySection";
 
 export function PropertiesAndCompare() {
+  const { isInCompare, toggleCompare: globalToggleCompare } = useCompare();
   const [selectedIds, setSelectedIds] = useState<string[]>([
     "gaurs-alaris",
     "lnt-green-reserve",
     "sobha-aurum",
   ]);
-  const [activeProperty, setActiveProperty] = useState<PropertyItem | null>(
-    null
-  );
-  const modalRef = useRef<HTMLDialogElement>(null);
 
-  const toggleCompare = (id: string) => {
+  const handleToggleCompare = (property: PropertyItem) => {
+    try {
+      globalToggleCompare(property.slug);
+    } catch {
+    }
+
     setSelectedIds((prev) => {
-      if (prev.includes(id)) {
+      if (prev.includes(property.id)) {
         if (prev.length <= 2) return prev;
-        return prev.filter((item) => item !== id);
+        return prev.filter((item) => item !== property.id);
       }
       if (prev.length >= 3) {
-        return [...prev.slice(1), id];
+        return [...prev.slice(1), property.id];
       }
-      return [...prev, id];
+      return [...prev, property.id];
     });
-  };
-
-  const openDetails = (property: PropertyItem) => {
-    setActiveProperty(property);
-    requestAnimationFrame(() => {
-      modalRef.current?.showModal();
-    });
-  };
-
-  const closeDetails = () => {
-    modalRef.current?.close();
-    setActiveProperty(null);
   };
 
   const comparedProperties = selectedIds
-    .map((id) => FEATURED_PROPERTIES.find((p) => p.id === id))
+    .map((id) => FEATURED_PROPERTIES.find((p) => p.id === id || p.slug === id))
     .filter((p): p is PropertyItem => Boolean(p));
 
   return (
@@ -80,14 +70,18 @@ export function PropertiesAndCompare() {
 
           <div className="card-grid card-grid-reveal mt-12">
             {FEATURED_PROPERTIES.map((property) => {
-              const isSelected = selectedIds.includes(property.id);
+              const isSelected =
+                selectedIds.includes(property.id) || isInCompare(property.slug);
 
               return (
                 <article
                   key={property.id}
-                  className={`card group ${isSelected ? "card-selected" : ""}`}
+                  className={`card group is-visible is-revealed ${isSelected ? "card-selected" : ""}`}
                 >
-                  <div className="card-image-wrapper">
+                  <Link
+                    href={`/properties/${property.slug}`}
+                    className="card-image-wrapper block"
+                  >
                     <Image
                       src={property.image}
                       alt={`${property.name} by ${property.builder} in ${property.sector}, ${property.corridor}`}
@@ -105,11 +99,16 @@ export function PropertiesAndCompare() {
                         <IconCheck className="h-4 w-4" />
                       </div>
                     )}
-                  </div>
+                  </Link>
 
                   <div className="card-body">
                     <h3 className="card-title line-clamp-1">
-                      {property.name}
+                      <Link
+                        href={`/properties/${property.slug}`}
+                        className="hover:text-accent transition-colors"
+                      >
+                        {property.name}
+                      </Link>
                     </h3>
 
                     <p className="card-meta line-clamp-1">
@@ -126,18 +125,17 @@ export function PropertiesAndCompare() {
                     </div>
 
                     <div className="mt-auto pt-4 flex flex-col items-center gap-2.5 w-full">
-                      <button
-                        type="button"
-                        onClick={() => openDetails(property)}
+                      <Link
+                        href={`/properties/${property.slug}`}
                         className="card-btn btn-shine w-full max-w-[200px]"
                       >
                         <span>View Details</span>
                         <IconArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </button>
+                      </Link>
 
                       <button
                         type="button"
-                        onClick={() => toggleCompare(property.id)}
+                        onClick={() => handleToggleCompare(property)}
                         aria-pressed={isSelected}
                         className="text-xs font-semibold text-muted hover:text-primary transition-colors py-1 cursor-pointer flex items-center gap-1.5"
                       >
@@ -201,7 +199,7 @@ export function PropertiesAndCompare() {
             {comparedProperties.map((property) => (
               <article
                 key={property.id}
-                className="card group"
+                className="card group is-visible is-revealed"
               >
                 <div className="card-body">
                   <div className="flex items-center justify-between pb-3 mb-1 border-b border-border">
@@ -214,7 +212,12 @@ export function PropertiesAndCompare() {
                   </div>
 
                   <h3 className="card-title mt-2">
-                    {property.name}
+                    <Link
+                      href={`/properties/${property.slug}`}
+                      className="hover:text-accent transition-colors"
+                    >
+                      {property.name}
+                    </Link>
                   </h3>
 
                   <p className="card-meta">
@@ -263,14 +266,14 @@ export function PropertiesAndCompare() {
                     </div>
                   </dl>
 
-                  <div className="mt-auto pt-3 flex justify-center w-full">
-                    <a
-                      href="#contact"
+                  <div className="mt-auto pt-3 flex flex-col items-center gap-2 w-full">
+                    <Link
+                      href={`/properties/${property.slug}`}
                       className="card-btn w-full max-w-[200px]"
                     >
-                      <span>Enquire Project</span>
+                      <span>View Details</span>
                       <IconArrowRight className="h-4 w-4" />
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </article>
@@ -278,135 +281,16 @@ export function PropertiesAndCompare() {
           </div>
 
           <div className="mt-12 text-center">
-            <a
-              href="#contact"
+            <Link
+              href="/compare"
               className="btn-accent-gold btn-shine inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-8 py-3.5 text-sm font-semibold text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5"
             >
-              Start Comparing
+              Start Full Comparison
               <IconArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+            </Link>
           </div>
         </div>
       </section>
-
-      {/* Accessible Property Quick-View Modal */}
-      <dialog
-        ref={modalRef}
-        aria-labelledby="property-modal-title"
-        className="ca-dialog w-full"
-        onClose={() => setActiveProperty(null)}
-        onClick={(e) => {
-          if (e.target === modalRef.current) {
-            closeDetails();
-          }
-        }}
-      >
-        {activeProperty && (
-          <div className="overflow-y-auto max-h-[90dvh]">
-            <div className="relative aspect-[16/9] w-full bg-muted">
-              <Image
-                src={activeProperty.image}
-                alt={activeProperty.name}
-                fill
-                sizes="(max-width: 768px) 92vw, 672px"
-                className="object-cover"
-              />
-              <button
-                type="button"
-                onClick={closeDetails}
-                aria-label="Close property details"
-                autoFocus
-                className="absolute top-3 right-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white shadow-md hover:bg-primary-hover"
-              >
-                <IconX className="h-5 w-5 text-white" aria-hidden="true" />
-              </button>
-            </div>
-
-            <div className="p-6 space-y-4">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <span className="inline-block rounded-full bg-muted px-3 py-1 text-xs font-semibold text-primary">
-                    {activeProperty.status}
-                  </span>
-                  <h3
-                    id="property-modal-title"
-                    className="mt-2 text-2xl font-bold text-foreground"
-                  >
-                    {activeProperty.name}
-                  </h3>
-                  <p className="text-sm text-muted-foreground">
-                    By {activeProperty.builder} · {activeProperty.sector},{" "}
-                    {activeProperty.corridor}
-                  </p>
-                </div>
-                <div className="text-right">
-                  <span className="block text-xs text-muted-foreground">
-                    Starting Price
-                  </span>
-                  <span className="font-display text-2xl font-bold text-primary">
-                    {activeProperty.startingPrice}
-                  </span>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3 rounded-xl border border-border bg-muted/40 p-4 text-sm">
-                <div>
-                  <span className="block text-xs text-muted-foreground">
-                    Configuration
-                  </span>
-                  <span className="font-semibold">{activeProperty.bhkConfig}</span>
-                </div>
-                <div>
-                  <span className="block text-xs text-muted-foreground">
-                    Area Range
-                  </span>
-                  <span className="font-semibold">{activeProperty.areaRange}</span>
-                </div>
-                <div>
-                  <span className="block text-xs text-muted-foreground">
-                    Scale
-                  </span>
-                  <span className="font-semibold">
-                    {activeProperty.towers} · {activeProperty.units}
-                  </span>
-                </div>
-                <div>
-                  <span className="block text-xs text-muted-foreground">
-                    Connectivity
-                  </span>
-                  <span className="font-semibold">
-                    {activeProperty.metroDistance
-                      ? `${activeProperty.metroDistance} to Metro`
-                      : activeProperty.corridor}
-                  </span>
-                </div>
-              </div>
-
-              <p className="text-sm text-muted-foreground">
-                {activeProperty.amenitiesSummary}. {activeProperty.investmentNote}.
-              </p>
-
-              <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={closeDetails}
-                  className="inline-flex min-h-11 items-center justify-center rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-foreground hover:bg-muted"
-                >
-                  Close
-                </button>
-                <a
-                  href="#contact"
-                  onClick={closeDetails}
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-on-accent hover:bg-accent-hover shadow-xs"
-                >
-                  Inquire About Project
-                  <IconArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-          </div>
-        )}
-      </dialog>
     </>
   );
 }

@@ -9,6 +9,7 @@ import {
   IconCheck,
   IconCompare,
 } from "@/components/Icons";
+import { recordEvent } from "@/lib/tracking";
 
 interface PropertyCardProps {
   property: Property;
@@ -16,7 +17,7 @@ interface PropertyCardProps {
   priority?: boolean;
 }
 
-export function PropertyCard({ property, onEnquire, priority = false }: PropertyCardProps) {
+export function PropertyCard({ property, priority = false }: PropertyCardProps) {
   const { isInCompare, toggleCompare } = useCompare();
   const inCompare = isInCompare(property.slug);
 
@@ -98,28 +99,30 @@ export function PropertyCard({ property, onEnquire, priority = false }: Property
         <div className="mt-auto pt-2.5 sm:pt-4 flex flex-col items-center gap-1.5 sm:gap-2.5 w-full">
           <Link
             href={`/properties/${property.slug}`}
+            onClick={() =>
+              recordEvent("view_details_click", {
+                propertyId: property.slug,
+                propertyName: property.name,
+              })
+            }
             className="card-btn btn-shine w-full sm:max-w-[200px] text-white"
           >
             <span>View Details</span>
             <IconArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </Link>
 
-          {onEnquire ? (
-            <button
-              type="button"
-              onClick={() => onEnquire(property)}
-              className="card-btn-secondary w-full sm:max-w-[200px] py-1 sm:py-1.5 text-[11px] sm:text-xs text-white text-center inline-flex items-center justify-center"
-            >
-              Book Site Visit
-            </button>
-          ) : (
-            <Link
-              href={`/contact?project=${encodeURIComponent(property.name)}`}
-              className="card-btn-secondary w-full sm:max-w-[200px] py-1 sm:py-1.5 text-[11px] sm:text-xs text-white text-center inline-flex items-center justify-center"
-            >
-              Book Site Visit
-            </Link>
-          )}
+          <Link
+            href={`/properties/${property.slug}#enquire`}
+            onClick={() =>
+              recordEvent("enquiry_button_click", {
+                propertyId: property.slug,
+                propertyName: property.name,
+              })
+            }
+            className="card-btn-secondary w-full sm:max-w-[200px] py-1 sm:py-1.5 text-[11px] sm:text-xs text-white text-center inline-flex items-center justify-center"
+          >
+            Enquire Now
+          </Link>
         </div>
       </div>
     </article>

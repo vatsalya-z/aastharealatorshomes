@@ -32,12 +32,12 @@ export function Footer() {
           <div className="reveal-up col-span-2 md:col-span-1 lg:col-span-1 space-y-4 flex flex-col items-center text-center md:items-start md:text-left" data-delay="0">
             <div className="inline-flex rounded-xl bg-white/95 px-3 py-1.5 shadow-sm">
               <Image
-                src="/brand/logo-dark.svg"
+                src="/images/logo.png"
                 alt="Aastha Realators Homes"
-                width={180}
-                height={40}
+                width={200}
+                height={46}
                 loading="lazy"
-                className="h-8 w-auto object-contain"
+                className="h-9 w-auto object-contain"
               />
             </div>
 

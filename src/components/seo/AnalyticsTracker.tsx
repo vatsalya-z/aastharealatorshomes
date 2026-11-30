@@ -1,9 +1,23 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import Script from "next/script";
+import { recordEvent } from "@/lib/tracking";
 
 export function AnalyticsTracker() {
+  const pathname = usePathname();
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
+  const lastPathRef = useRef<string | null>(null);
+
+  // Track page views in custom CRM database
+  useEffect(() => {
+    if (!pathname || pathname.startsWith("/admin")) return;
+    if (lastPathRef.current === pathname) return;
+    lastPathRef.current = pathname;
+
+    recordEvent("page_view", { pageUrl: pathname });
+  }, [pathname]);
 
   if (!gaId) return null;
 

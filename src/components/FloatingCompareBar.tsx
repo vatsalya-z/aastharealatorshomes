@@ -10,6 +10,9 @@ export function FloatingCompareBar() {
   const pathname = usePathname();
   const { selectedProperties, removeFromCompare, clearCompare, toastMessage, clearToast } = useCompare();
 
+  // Hide completely inside Admin Panel
+  if (pathname?.startsWith("/admin")) return null;
+
   // If on the /compare page itself, we can collapse or show a minimal state,
   // but if count === 0, keep completely hidden.
   const count = selectedProperties.length;
