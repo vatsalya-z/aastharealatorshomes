@@ -15,12 +15,15 @@ export default function AdminLoginPage() {
   const [errorMessage, setErrorMessage] = useState("");
   const [devFillSuccess, setDevFillSuccess] = useState(false);
 
-  // Check if development mode
+  // Show quick-fill button locally or when explicitly enabled for UAT via env flag
   const isDevMode = process.env.NODE_ENV !== "production";
+  const isUatQuickLoginEnabled = process.env.NEXT_PUBLIC_ENABLE_UAT_LOGIN === "true";
+  const showQuickFill = isDevMode || isUatQuickLoginEnabled;
 
   const handleFillDev = () => {
-    setEmail("admin@aastharealatorshomes.com");
-    setPassword("Admin@Aastha2026!");
+    if (!showQuickFill) return;
+    setEmail(process.env.NEXT_PUBLIC_UAT_EMAIL || "admin@aastharealatorshomes.com");
+    setPassword(process.env.NEXT_PUBLIC_UAT_PASSWORD || "Admin@Aastha2026!");
     setDevFillSuccess(true);
     setErrorMessage("");
     setTimeout(() => setDevFillSuccess(false), 3000);
@@ -190,18 +193,20 @@ export default function AdminLoginPage() {
               )}
             </button>
 
-            {/* Development Autofill Button (Only in Dev Mode) */}
-            {isDevMode && (
+            {/* Quick Autofill Button (Local Dev or UAT env flag) */}
+            {showQuickFill && (
               <div className="pt-3 border-t border-slate-100">
                 <button
                   type="button"
                   onClick={handleFillDev}
                   className="w-full min-h-[44px] rounded-xl border-2 border-dashed border-amber-400/80 bg-amber-50 hover:bg-amber-100/70 text-slate-900 py-2.5 text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                 >
-                  <span>⚡ Fill with Dev</span>
+                  <span>{isDevMode ? "⚡ Fill with Dev" : "⚡ Fill UAT Credentials"}</span>
                 </button>
                 <p className="mt-1.5 text-xs text-center text-slate-400">
-                  Development mode only • Auto-populates test credentials
+                  {isDevMode
+                    ? "Development mode only • Auto-populates test credentials"
+                    : "UAT mode enabled • Remove NEXT_PUBLIC_ENABLE_UAT_LOGIN before go-live"}
                 </p>
               </div>
             )}
