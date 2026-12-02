@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import Script from "next/script";
 import { FloatingContactWidget } from "@/components/FloatingContactWidget";
 import { FloatingCompareBar } from "@/components/FloatingCompareBar";
 import { MobileStickyBottomBar } from "@/components/MobileStickyBottomBar";
@@ -91,7 +92,9 @@ export const metadata: Metadata = {
     images: ["/images/hero-main.jpg"],
   },
   verification: {
-    google: process.env.NEXT_PUBLIC_GSC_VERIFICATION,
+    google:
+      process.env.NEXT_PUBLIC_GSC_VERIFICATION ||
+      "RxyczX8INwZT0FbyZHVoGInK4wZoX9Df-sO4Cku03gs",
     other: {
       ...(process.env.NEXT_PUBLIC_BING_VERIFICATION
         ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION }
@@ -137,6 +140,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground pb-[calc(68px+env(safe-area-inset-bottom,0px))] md:pb-0">
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-N9RD5ZV4"
+          strategy="afterInteractive"
+        />
+        <Script id="gtm-gtag-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
         <AnalyticsTracker />
         <CompareProvider>
           {children}
