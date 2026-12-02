@@ -1937,7 +1937,20 @@ input[type="submit"]:disabled {
 .admin-theme input,
 .admin-theme select,
 .admin-theme textarea {
-  font-size: 0.875rem !important; /* 14px standard input */
+  font-size: 0.875rem !important; /* 14px standard input on desktop */
+}
+
+@media (max-width: 768px) {
+  .admin-theme {
+    font-size: 0.9375rem; /* 15px readable base on mobile */
+  }
+
+  .admin-theme input,
+  .admin-theme select,
+  .admin-theme textarea {
+    font-size: 1rem !important; /* 16px prevents iOS zoom & improves legibility */
+    min-height: 44px;
+  }
 }
 
 .admin-theme table th {
@@ -1973,6 +1986,10 @@ input[type="submit"]:disabled {
 }
 
 /* Mobile Native Admin App Utilities */
+.safe-top {
+  padding-top: max(0.75rem, env(safe-area-inset-top, 0px));
+}
+
 .safe-bottom {
   padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
 }
@@ -1980,6 +1997,15 @@ input[type="submit"]:disabled {
 @media (max-width: 1024px) {
   .admin-theme {
     -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-theme *,
+  .admin-theme *::before,
+  .admin-theme *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
 

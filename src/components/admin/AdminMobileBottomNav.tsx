@@ -1,18 +1,22 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { IconBuilding } from "@/components/Icons";
+import { usePathname, useSearchParams } from "next/navigation";
+import { IconClock, IconDownload, IconMail, IconMenu } from "@/components/Icons";
 
 interface AdminMobileBottomNavProps {
   onOpenMenu: () => void;
   isMenuOpen: boolean;
 }
 
-export function AdminMobileBottomNav({ onOpenMenu, isMenuOpen }: AdminMobileBottomNavProps) {
+function BottomNavInner({ onOpenMenu, isMenuOpen }: AdminMobileBottomNavProps) {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const statusParam = searchParams.get("status");
+
   const [unreadCount, setUnreadCount] = useState<number>(0);
+  const [followUpCount, setFollowUpCount] = useState<number>(0);
 
   useEffect(() => {
     let isMounted = true;
@@ -22,10 +26,14 @@ export function AdminMobileBottomNav({ onOpenMenu, isMenuOpen }: AdminMobileBott
         if (res.ok) {
           const data = await res.json();
           if (isMounted && Array.isArray(data.enquiries)) {
-            const count = data.enquiries.filter(
+            const newLeads = data.enquiries.filter(
               (e: { status?: string }) => e.status === "New"
             ).length;
-            setUnreadCount(count);
+            const followUps = data.enquiries.filter(
+              (e: { status?: string }) => e.status === "Follow-up Required"
+            ).length;
+            setUnreadCount(newLeads);
+            setFollowUpCount(followUps);
           }
         }
       } catch {
@@ -36,14 +44,19 @@ export function AdminMobileBottomNav({ onOpenMenu, isMenuOpen }: AdminMobileBott
     return () => {
       isMounted = false;
     };
-  }, [pathname]);
+  }, [pathname, statusParam]);
+
+  const isFollowUpTab =
+    pathname.startsWith("/admin/enquiries") && statusParam === "Follow-up Required";
 
   const navItems = [
     {
       label: "Dashboard",
       href: "/admin/dashboard",
+      active: pathname === "/admin/dashboard",
+      badge: null,
       icon: (
-        <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+        <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
           <rect x="3" y="3" width="7" height="7" rx="1.5" />
           <rect x="14" y="3" width="7" height="7" rx="1.5" />
           <rect x="14" y="14" width="7" height="7" rx="1.5" />
@@ -52,111 +65,90 @@ export function AdminMobileBottomNav({ onOpenMenu, isMenuOpen }: AdminMobileBott
       ),
     },
     {
-      label: "Enquiries",
+      label: "Leads",
       href: "/admin/enquiries",
-      badge: unreadCount > 0 ? (unreadCount > 99 ? "99+" : unreadCount) : null,
-      icon: (
-        <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
-          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-          <polyline points="22,6 12,13 2,6" />
-        </svg>
-      ),
+      active: pathname.startsWith("/admin/enquiries") && !isFollowUpTab,
+      badge: unreadCount > 0 ? (unreadCount > 99 ? "99+" : String(unreadCount)) : null,
+      badgeClass: "bg-amber-500 text-white",
+      icon: <IconMail className="h-5 w-5" />,
     },
     {
-      label: "Analytics",
-      href: "/admin/analytics",
-      icon: (
-        <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
-          <line x1="18" y1="20" x2="18" y2="10" />
-          <line x1="12" y1="20" x2="12" y2="4" />
-          <line x1="6" y1="20" x2="6" y2="14" />
-        </svg>
-      ),
+      label: "Follow-ups",
+      href: "/admin/enquiries?status=Follow-up+Required",
+      active: isFollowUpTab,
+      badge: followUpCount > 0 ? (followUpCount > 99 ? "99+" : String(followUpCount)) : null,
+      badgeClass: "bg-purple-600 text-white",
+      icon: <IconClock className="h-5 w-5" />,
     },
     {
-      label: "Properties",
-      href: "/admin/properties",
-      icon: <IconBuilding className="h-5 w-5" />,
+      label: "Reports",
+      href: "/admin/reports",
+      active: pathname.startsWith("/admin/reports"),
+      badge: null,
+      icon: <IconDownload className="h-5 w-5" />,
     },
   ];
 
   return (
     <nav
       aria-label="Mobile Bottom Navigation"
-      className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 lg:hidden px-2 py-1 shadow-lg safe-bottom"
+      className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 md:hidden px-1.5 pt-1 shadow-[0_-4px_16px_rgba(15,42,74,0.08)] safe-bottom"
     >
-      <div className="grid grid-cols-5 items-center justify-between">
-        {navItems.map((item) => {
-          const isActive =
-            pathname === item.href ||
-            (item.href !== "/admin/dashboard" && pathname.startsWith(item.href));
-
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-all relative ${
-                isActive
-                  ? "text-[#0F2A4A] font-bold"
-                  : "text-slate-500 hover:text-slate-800 font-medium"
-              }`}
-            >
-              <div className="relative">
+      <div className="grid grid-cols-5 items-center gap-0.5">
+        {navItems.map((item) => (
+          <Link
+            key={item.label}
+            href={item.href}
+            aria-current={item.active ? "page" : undefined}
+            className={`flex flex-col items-center justify-center min-h-[52px] py-1.5 px-1 rounded-xl transition-colors relative ${
+              item.active
+                ? "text-[#0F2A4A] bg-[#0F2A4A]/8 font-bold"
+                : "text-slate-600 hover:text-slate-900 font-medium"
+            }`}
+          >
+            <div className="relative">
+              <span>{item.icon}</span>
+              {item.badge && (
                 <span
-                  className={`flex items-center justify-center transition-transform ${
-                    isActive ? "scale-110 text-[#0F2A4A]" : ""
+                  className={`absolute -top-1.5 -right-3 flex h-4 min-w-[16px] px-1 items-center justify-center rounded-full text-[10px] font-extrabold shadow-xs ${
+                    item.badgeClass || "bg-amber-500 text-white"
                   }`}
                 >
-                  {item.icon}
+                  {item.badge}
                 </span>
-
-                {item.badge && (
-                  <span className="absolute -top-1.5 -right-3 flex h-4 min-w-[16px] px-1 items-center justify-center rounded-full bg-amber-500 text-[10px] font-extrabold text-white shadow-xs animate-pulse">
-                    {item.badge}
-                  </span>
-                )}
-              </div>
-
-              <span className="text-[10px] mt-0.5 tracking-tight truncate max-w-full">
-                {item.label}
-              </span>
-
-              {isActive && (
-                <span className="absolute bottom-0.5 h-1 w-6 rounded-full bg-[#0F2A4A]" />
               )}
-            </Link>
-          );
-        })}
+            </div>
 
-        {/* Menu Tab to open full Drawer */}
+            <span className="text-[11px] mt-0.5 tracking-tight truncate max-w-full leading-none">
+              {item.label}
+            </span>
+          </Link>
+        ))}
+
+        {/* More Tab to open Navigation Drawer (Public Website & Log Out) */}
         <button
           type="button"
           onClick={onOpenMenu}
-          className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-all cursor-pointer ${
+          aria-label="More navigation and account options"
+          aria-expanded={isMenuOpen}
+          className={`btn-unstyled flex flex-col items-center justify-center min-h-[52px] py-1.5 px-1 rounded-xl transition-colors cursor-pointer ${
             isMenuOpen
-              ? "text-[#0F2A4A] font-bold"
-              : "text-slate-500 hover:text-slate-800 font-medium"
+              ? "text-[#0F2A4A] bg-[#0F2A4A]/8 font-bold"
+              : "text-slate-600 hover:text-slate-900 font-medium"
           }`}
         >
-          <div className="relative">
-            <svg
-              className={`h-5 w-5 transition-transform ${isMenuOpen ? "scale-110 text-[#0F2A4A]" : ""}`}
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-            >
-              <line x1="4" y1="6" x2="20" y2="6" />
-              <line x1="4" y1="12" x2="20" y2="12" />
-              <line x1="4" y1="18" x2="20" y2="18" />
-            </svg>
-          </div>
-          <span className="text-[10px] mt-0.5 tracking-tight">More</span>
-          {isMenuOpen && (
-            <span className="absolute bottom-0.5 h-1 w-6 rounded-full bg-[#0F2A4A]" />
-          )}
+          <IconMenu className="h-5 w-5" />
+          <span className="text-[11px] mt-0.5 tracking-tight leading-none">More</span>
         </button>
       </div>
     </nav>
+  );
+}
+
+export function AdminMobileBottomNav(props: AdminMobileBottomNavProps) {
+  return (
+    <Suspense fallback={null}>
+      <BottomNavInner {...props} />
+    </Suspense>
   );
 }

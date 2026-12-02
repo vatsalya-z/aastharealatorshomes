@@ -72,7 +72,7 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0F2A4A] via-[#163A63] to-[#0A1D33] flex flex-col justify-center py-12 sm:px-6 lg:px-8 text-white font-sans px-4">
+    <div className="min-h-screen bg-gradient-to-br from-[#0F2A4A] via-[#163A63] to-[#0A1D33] flex flex-col justify-center py-10 sm:px-6 lg:px-8 text-white font-sans px-4 safe-top safe-bottom">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
         {/* Brand Logo */}
         <div className="mx-auto flex justify-center mb-3">
@@ -90,8 +90,8 @@ export default function AdminLoginPage() {
         </p>
       </div>
 
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-white py-8 px-6 shadow-2xl rounded-3xl sm:px-10 text-slate-900 border border-white/20">
+      <div className="mt-7 sm:mx-auto sm:w-full sm:max-w-md">
+        <div className="bg-white py-7 px-5 shadow-2xl rounded-3xl sm:px-10 text-slate-900 border border-white/20">
           <div className="mb-6 pb-4 border-b border-slate-100 flex items-center justify-between">
             <div>
               <h2 className="text-lg font-extrabold text-slate-900">Admin Authentication</h2>
@@ -102,8 +102,11 @@ export default function AdminLoginPage() {
 
           {/* Error Alert */}
           {errorMessage && (
-            <div className="mb-5 rounded-xl bg-rose-50 border border-rose-200 p-3 text-xs font-semibold text-rose-700 flex items-center gap-2">
-              <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-rose-200 text-rose-800 text-xs font-bold">
+            <div
+              role="alert"
+              className="mb-5 rounded-xl bg-rose-50 border border-rose-200 p-3 text-xs sm:text-sm font-semibold text-rose-700 flex items-center gap-2"
+            >
+              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-rose-200 text-rose-800 text-xs font-bold">
                 !
               </span>
               <span>{errorMessage}</span>
@@ -112,7 +115,10 @@ export default function AdminLoginPage() {
 
           {/* Dev Autofill Alert */}
           {devFillSuccess && (
-            <div className="mb-5 rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs font-semibold text-emerald-700 flex items-center gap-2">
+            <div
+              role="status"
+              className="mb-5 rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs sm:text-sm font-semibold text-emerald-700 flex items-center gap-2"
+            >
               <IconCheck className="h-4 w-4 text-emerald-600 shrink-0" />
               <span>Development credentials loaded! Click &quot;Sign In to Dashboard&quot;.</span>
             </div>
@@ -132,7 +138,7 @@ export default function AdminLoginPage() {
                   placeholder="admin@aastharealatorshomes.com"
                   autoComplete="email"
                   required
-                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0F2A4A] focus:border-transparent transition-all"
+                  className="w-full min-h-[44px] rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0F2A4A] focus:border-transparent transition-all"
                 />
               </div>
             </div>
@@ -145,7 +151,8 @@ export default function AdminLoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-xs font-semibold text-[#0F2A4A] hover:underline"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="min-h-[36px] px-2 text-xs font-semibold text-[#0F2A4A] hover:underline bg-white cursor-pointer"
                 >
                   {showPassword ? "Hide" : "Show"} Password
                 </button>
@@ -159,7 +166,7 @@ export default function AdminLoginPage() {
                   placeholder="••••••••••••"
                   autoComplete="current-password"
                   required
-                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0F2A4A] focus:border-transparent transition-all"
+                  className="w-full min-h-[44px] rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0F2A4A] focus:border-transparent transition-all"
                 />
               </div>
             </div>
@@ -168,11 +175,11 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="mt-2 w-full rounded-xl bg-[#0F2A4A] hover:bg-[#163A63] text-white py-3 text-sm font-extrabold shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer disabled:opacity-70 flex items-center justify-center gap-2"
+              className="mt-2 w-full min-h-[48px] rounded-xl bg-[#0F2A4A] hover:bg-[#163A63] text-white py-3 text-sm font-extrabold shadow-md hover:shadow-lg transition-colors cursor-pointer disabled:opacity-70 flex items-center justify-center gap-2"
             >
               {loading ? (
                 <>
-                  <svg className="animate-spin h-4 w-4 text-white" viewBox="0 0 24 24" fill="none">
+                  <svg className="motion-safe:animate-spin h-4 w-4 text-white" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
                   </svg>
@@ -189,7 +196,7 @@ export default function AdminLoginPage() {
                 <button
                   type="button"
                   onClick={handleFillDev}
-                  className="w-full rounded-xl border-2 border-dashed border-amber-400/80 bg-amber-50 hover:bg-amber-100/70 text-amber-900 py-2.5 text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                  className="w-full min-h-[44px] rounded-xl border-2 border-dashed border-amber-400/80 bg-amber-50 hover:bg-amber-100/70 text-slate-900 py-2.5 text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                 >
                   <span>⚡ Fill with Dev</span>
                 </button>

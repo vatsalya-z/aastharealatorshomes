@@ -789,57 +789,57 @@ export default function ComparePage() {
                 </div>
 
                 <div
-                  className={`grid gap-4 ${
+                  className={`grid gap-2 sm:gap-4 ${
                     displayProperties.length === 3
-                      ? "grid-cols-1 md:grid-cols-3"
+                      ? "grid-cols-2 md:grid-cols-3"
                       : displayProperties.length >= 4
-                      ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
-                      : "grid-cols-1 sm:grid-cols-2"
+                      ? "grid-cols-2 lg:grid-cols-4"
+                      : "grid-cols-2"
                   }`}
                 >
                   {displayProperties.map((p) => (
-                    <div key={p.slug} className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 sm:p-4 space-y-3">
+                    <div key={p.slug} className="rounded-xl border border-slate-200 bg-slate-50/70 p-2.5 sm:p-4 space-y-2.5 sm:space-y-3 min-w-0">
                       <div>
                         <span className="text-[10px] font-extrabold text-[#0F2A4A] uppercase tracking-wider">
                           Transit Nodes
                         </span>
-                        <h4 className="text-sm sm:text-base font-extrabold text-slate-900 truncate">{p.name}</h4>
-                        <p className="text-xs text-slate-600 font-medium">{p.locality ? `${p.locality}, ` : ""}{p.city}</p>
+                        <h4 className="text-xs sm:text-base font-extrabold text-slate-900 truncate">{p.name}</h4>
+                        <p className="text-[11px] sm:text-xs text-slate-600 font-medium truncate">{p.locality ? `${p.locality}, ` : ""}{p.city}</p>
                       </div>
 
-                      <ul className="space-y-2 text-xs text-slate-800 pt-1">
-                        <li className="flex items-center justify-between pb-1 border-b border-slate-200">
+                      <ul className="space-y-1.5 sm:space-y-2 text-[11px] sm:text-xs text-slate-800 pt-1">
+                        <li className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 pb-1 border-b border-slate-200">
                           <span className="text-slate-600 font-medium">Nearest Metro</span>
                           <span className="font-extrabold text-slate-900">{p.location?.metroKm ? `${p.location.metroKm} km` : "Expressway Metro Corridor"}</span>
                         </li>
-                        <li className="flex items-center justify-between pb-1 border-b border-slate-200">
+                        <li className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 pb-1 border-b border-slate-200">
                           <span className="text-slate-600 font-medium">Noida Int&apos;l Airport</span>
                           <span className="font-extrabold text-slate-900">{p.location?.airportKm ? `${p.location.airportKm} km` : "Direct Highway Corridor"}</span>
                         </li>
-                        <li className="flex items-center justify-between pb-1 border-b border-slate-200">
+                        <li className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 pb-1 border-b border-slate-200">
                           <span className="text-slate-600 font-medium">Hospitals</span>
                           <span className="font-extrabold text-slate-900">{p.location?.hospitalKm ? `${p.location.hospitalKm} km` : "5–10 Mins"}</span>
                         </li>
-                        <li className="flex items-center justify-between">
+                        <li className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5">
                           <span className="text-slate-600 font-medium">Leading Schools</span>
                           <span className="font-extrabold text-slate-900">{p.location?.schoolKm ? `${p.location.schoolKm} km` : "3–5 Mins"}</span>
                         </li>
                       </ul>
 
                       {/* Visual Transit Graphic Representation */}
-                      <div className="relative h-20 w-full rounded-lg bg-white flex items-center justify-around px-2 text-[10px] text-slate-700 font-bold overflow-hidden border border-slate-200 shadow-2xs">
+                      <div className="relative h-16 sm:h-20 w-full rounded-lg bg-white flex items-center justify-around px-1.5 sm:px-2 text-[9px] sm:text-[10px] text-slate-700 font-bold overflow-hidden border border-slate-200 shadow-2xs">
                         <div className="flex flex-col items-center">
-                          <span className="h-6 w-6 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-xs font-bold">M</span>
+                          <span className="h-5 w-5 sm:h-6 sm:w-6 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-xs font-bold">M</span>
                           <span className="mt-1 font-bold text-slate-800">Metro</span>
                         </div>
                         <div className="h-0.5 flex-1 bg-slate-300 mx-1" />
                         <div className="flex flex-col items-center">
-                          <span className="h-7 w-7 rounded-full bg-[#0F2A4A] text-white flex items-center justify-center shadow-xs text-xs font-bold">P</span>
+                          <span className="h-6 w-6 sm:h-7 sm:w-7 rounded-full bg-[#0F2A4A] text-white flex items-center justify-center shadow-xs text-[10px] sm:text-xs font-bold">P</span>
                           <span className="mt-1 font-bold text-[#0F2A4A]">Project</span>
                         </div>
                         <div className="h-0.5 flex-1 bg-slate-300 mx-1" />
                         <div className="flex flex-col items-center">
-                          <span className="h-6 w-6 rounded-full bg-[#D4A017] text-white flex items-center justify-center shadow-xs font-bold">A</span>
+                          <span className="h-5 w-5 sm:h-6 sm:w-6 rounded-full bg-[#D4A017] text-white flex items-center justify-center shadow-xs font-bold">A</span>
                           <span className="mt-1 font-bold text-slate-800">Airport</span>
                         </div>
                       </div>
@@ -860,12 +860,12 @@ export default function ComparePage() {
                 </div>
 
                 <div
-                  className={`grid gap-4 sm:gap-6 ${
+                  className={`grid gap-2 sm:gap-4 lg:gap-6 ${
                     displayProperties.length === 3
-                      ? "grid-cols-1 lg:grid-cols-3"
+                      ? "grid-cols-2 lg:grid-cols-3"
                       : displayProperties.length >= 4
-                      ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
-                      : "grid-cols-1 md:grid-cols-2"
+                      ? "grid-cols-2 lg:grid-cols-4"
+                      : "grid-cols-2"
                   }`}
                 >
                   {displayProperties.map((p) => {
@@ -874,13 +874,16 @@ export default function ComparePage() {
                     const activePlan = allPlans[activeIdx] || allPlans[0];
 
                     return (
-                      <div key={p.slug} className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/70 p-3 sm:p-4">
+                      <div key={p.slug} className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/70 p-2.5 sm:p-4 min-w-0">
                         {/* Floor Plan Variant Selector Chips */}
-                        <div className="space-y-1 mb-3">
-                          <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-700 block mb-1">
-                            Available Variants ({allPlans.length})
+                        <div className="space-y-1 mb-2.5 sm:mb-3">
+                          <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#0F2A4A] truncate block">
+                            {p.name}
                           </span>
-                          <div className="flex flex-col gap-1.5 max-h-40 overflow-y-auto pr-1 no-scrollbar">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 block mb-1">
+                            Variants ({allPlans.length})
+                          </span>
+                          <div className="flex flex-col gap-1.5 max-h-36 sm:max-h-40 overflow-y-auto pr-0.5 no-scrollbar">
                             {allPlans.map((fp, fIdx) => {
                               const isSelected = fIdx === activeIdx;
                               return (
@@ -893,7 +896,7 @@ export default function ComparePage() {
                                       [p.slug]: fIdx,
                                     }))
                                   }
-                                  className={`flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-xs font-bold transition-all cursor-pointer border text-left ${
+                                  className={`flex items-center justify-between gap-1.5 rounded-lg px-2 py-1.5 sm:px-2.5 sm:py-2 text-[11px] sm:text-xs font-bold transition-all cursor-pointer border text-left min-w-0 ${
                                     isSelected
                                       ? "bg-[#0F2A4A] text-white border-[#0F2A4A] shadow-xs"
                                       : "bg-white text-slate-900 border-slate-300 hover:border-slate-400 hover:bg-slate-50"
@@ -901,7 +904,7 @@ export default function ComparePage() {
                                 >
                                   <span className="truncate">{fp.config}</span>
                                   {fp.areaSqFt && (
-                                    <span className={`text-[11px] font-mono font-bold shrink-0 ${isSelected ? "text-amber-300" : "text-slate-700"}`}>
+                                    <span className={`text-[10px] sm:text-[11px] font-mono font-bold shrink-0 ${isSelected ? "text-amber-300" : "text-slate-700"}`}>
                                       {fp.areaSqFt.toLocaleString("en-IN")} sq.ft
                                     </span>
                                   )}
@@ -916,14 +919,14 @@ export default function ComparePage() {
                           {activePlan?.image ? (
                             <div
                               onClick={() => handleOpenLightbox(p, activeIdx)}
-                              className="group relative aspect-[4/3] w-full rounded-xl border border-slate-200 bg-white p-2 flex items-center justify-center cursor-zoom-in overflow-hidden shadow-2xs hover:border-[#0F2A4A]/50 transition-all"
+                              className="group relative aspect-[4/3] w-full rounded-xl border border-slate-200 bg-white p-1.5 sm:p-2 flex items-center justify-center cursor-zoom-in overflow-hidden shadow-2xs hover:border-[#0F2A4A]/50 transition-all"
                             >
                               <Image
                                 src={activePlan.image}
                                 alt={`${p.name} ${activePlan.config}`}
                                 fill
-                                className="object-contain p-2 transition-transform duration-300 group-hover:scale-105"
-                                sizes="400px"
+                                className="object-contain p-1.5 sm:p-2 transition-transform duration-300 group-hover:scale-105"
+                                sizes="(max-width: 640px) 45vw, 400px"
                               />
 
                               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
@@ -934,26 +937,26 @@ export default function ComparePage() {
                               </div>
                             </div>
                           ) : (
-                            <div className="aspect-[4/3] w-full rounded-xl border border-dashed border-slate-300 bg-white flex flex-col items-center justify-center text-center p-3">
-                              <span className="text-xs font-bold text-slate-800">Floor Plan on Request</span>
+                            <div className="aspect-[4/3] w-full rounded-xl border border-dashed border-slate-300 bg-white flex flex-col items-center justify-center text-center p-2 sm:p-3">
+                              <span className="text-[11px] sm:text-xs font-bold text-slate-800">Floor Plan on Request</span>
                               <p className="text-[10px] text-slate-500 mt-0.5 font-medium">Verified with UP-RERA</p>
                             </div>
                           )}
 
                           {/* Footer: Config & View Floor Plan Button */}
-                          <div className="mt-3 flex items-center justify-between pt-2 border-t border-slate-200">
-                            <div>
-                              <div className="text-xs sm:text-sm font-extrabold text-slate-900">{activePlan?.config || "Layout"}</div>
-                              <div className="text-[11px] text-slate-600 font-semibold">
+                          <div className="mt-2.5 sm:mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 pt-2 border-t border-slate-200">
+                            <div className="min-w-0">
+                              <div className="text-xs sm:text-sm font-extrabold text-slate-900 truncate">{activePlan?.config || "Layout"}</div>
+                              <div className="text-[10px] sm:text-[11px] text-slate-600 font-semibold">
                                 {activePlan?.areaSqFt ? `${activePlan.areaSqFt.toLocaleString("en-IN")} sq.ft` : "Super Area"}
                               </div>
                             </div>
                             <button
                               type="button"
                               onClick={() => handleOpenLightbox(p, activeIdx)}
-                              className="btn-unstyled text-xs font-bold text-accent hover:text-[#B98A0F] inline-flex items-center gap-1 cursor-pointer !bg-transparent"
+                              className="btn-unstyled text-[11px] sm:text-xs font-bold text-accent hover:text-[#B98A0F] inline-flex items-center gap-1 cursor-pointer !bg-transparent self-start sm:self-auto"
                             >
-                              <span className="text-accent hover:text-[#B98A0F]">View Floor Plan</span>
+                              <span className="text-accent hover:text-[#B98A0F]">View Plan</span>
                               <IconArrowRight className="h-3 w-3 text-accent" />
                             </button>
                           </div>
@@ -976,23 +979,23 @@ export default function ComparePage() {
                 </div>
 
                 <div
-                  className={`grid gap-4 ${
+                  className={`grid gap-2 sm:gap-4 ${
                     displayProperties.length === 3
-                      ? "grid-cols-1 md:grid-cols-3"
+                      ? "grid-cols-2 md:grid-cols-3"
                       : displayProperties.length >= 4
-                      ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
-                      : "grid-cols-1 sm:grid-cols-2"
+                      ? "grid-cols-2 lg:grid-cols-4"
+                      : "grid-cols-2"
                   }`}
                 >
                   {displayProperties.map((p) => {
                     const persona = getBuyerPersona(p);
                     return (
-                      <div key={p.slug} className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 sm:p-4">
-                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#0F2A4A]">
+                      <div key={p.slug} className="rounded-xl border border-slate-200 bg-slate-50/70 p-2.5 sm:p-4 min-w-0">
+                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#0F2A4A] block truncate">
                           {p.name}
                         </span>
-                        <h4 className="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">{persona.tag}</h4>
-                        <p className="text-xs text-slate-700 mt-1.5 leading-relaxed font-medium">{persona.note}</p>
+                        <h4 className="text-xs sm:text-base font-extrabold text-slate-900 mt-0.5 leading-snug">{persona.tag}</h4>
+                        <p className="text-[11px] sm:text-xs text-slate-700 mt-1.5 leading-relaxed font-medium">{persona.note}</p>
                       </div>
                     );
                   })}

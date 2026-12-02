@@ -1,308 +1,247 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { EnquiryRecord, PropertyMetric, TrafficDataPoint } from "@/lib/admin/types";
+import React, { useEffect, useState } from "react";
+import { EnquiryRecord } from "@/lib/admin/types";
+import { IconDownload, IconMapPin } from "@/components/Icons";
+import { AdminToast, ToastState } from "@/components/admin/AdminToast";
+import {
+  LEAD_STATUS_OPTIONS,
+  exportLeadsToCSV,
+  formatLeadDate,
+  formatLeadShortDate,
+  getLeadStatusBadgeClass,
+} from "@/components/admin/leadUtils";
+
+const PREVIEW_STEP = 15;
 
 export default function AdminReportsPage() {
-  const [reportType, setReportType] = useState<"enquiries" | "properties" | "traffic">("enquiries");
-  const [dateRange, setDateRange] = useState("30");
   const [statusFilter, setStatusFilter] = useState("ALL");
-  const [loading, setLoading] = useState(false);
-
+  const [loading, setLoading] = useState(true);
   const [enquiries, setEnquiries] = useState<EnquiryRecord[]>([]);
-  const [properties, setProperties] = useState<PropertyMetric[]>([]);
-  const [traffic, setTraffic] = useState<TrafficDataPoint[]>([]);
+  const [visibleCount, setVisibleCount] = useState(PREVIEW_STEP);
+  const [toast, setToast] = useState<ToastState | null>(null);
+
+  const showToast = (type: "success" | "error", message: string) => {
+    setToast({ type, message });
+    setTimeout(() => setToast(null), 3000);
+  };
 
   useEffect(() => {
     let isMounted = true;
     async function loadData() {
+      setLoading(true);
       try {
-        if (reportType === "enquiries") {
-          const res = await fetch(`/api/admin/enquiries?status=${statusFilter}&sort=newest`);
-          const data = await res.json();
-          if (isMounted) {
-            setEnquiries(data.enquiries || []);
-            setLoading(false);
-          }
-        } else {
-          const res = await fetch(`/api/admin/analytics?filter=${dateRange}`);
-          const data = await res.json();
-          if (isMounted) {
-            setProperties(data.propertyMetrics || []);
-            setTraffic(data.trafficChart || []);
-            setLoading(false);
-          }
+        const params = new URLSearchParams({
+          status: statusFilter,
+          sort: "newest",
+        });
+        const res = await fetch(`/api/admin/enquiries?${params}`);
+        if (!res.ok) throw new Error("Failed to load leads");
+        const data = await res.json();
+        if (isMounted) {
+          setEnquiries(Array.isArray(data.enquiries) ? data.enquiries : []);
+          setVisibleCount(PREVIEW_STEP);
+          setLoading(false);
         }
       } catch (e) {
         console.error("Report fetch error:", e);
-        if (isMounted) setLoading(false);
+        if (isMounted) {
+          setLoading(false);
+          showToast("error", "Failed to load leads report. Please try again.");
+        }
       }
     }
     loadData();
     return () => {
       isMounted = false;
     };
-  }, [reportType, statusFilter, dateRange]);
+  }, [statusFilter]);
 
-  // Export Enquiries CSV
-  const exportEnquiriesCSV = () => {
-    const headers = [
-      "Enquiry ID",
-      "Customer Name",
-      "Phone",
-      "Email",
-      "Property Name",
-      "Source Page",
-      "Status",
-      "Submission Date",
-      "Message",
-    ];
-
-    const rows = enquiries.map((enq) => [
-      `"${enq.id}"`,
-      `"${(enq.name || "").replace(/"/g, '""')}"`,
-      `"${(enq.phone || "").replace(/"/g, '""')}"`,
-      `"${(enq.email || "").replace(/"/g, '""')}"`,
-      `"${(enq.propertyName || enq.propertySlug || "General").replace(/"/g, '""')}"`,
-      `"${(enq.source || "").replace(/"/g, '""')}"`,
-      `"${enq.status}"`,
-      `"${new Date(enq.createdAt).toLocaleString("en-IN")}"`,
-      `"${(enq.message || "").replace(/"/g, '""')}"`,
-    ]);
-
-    downloadCSV(headers, rows, "Aastha_Enquiries_Report");
+  const handleExport = () => {
+    const ok = exportLeadsToCSV(enquiries, "Aastha_Enquiries_Report");
+    if (ok) {
+      showToast("success", `Downloaded ${enquiries.length} leads as CSV.`);
+    } else {
+      showToast("error", "No leads available to export.");
+    }
   };
 
-  // Export Properties CSV
-  const exportPropertiesCSV = () => {
-    const headers = [
-      "Project Slug",
-      "Project Name",
-      "Location",
-      "Total Views",
-      "Today Views",
-      "Enquiry Button Clicks",
-      "Popup Openings",
-      "Leads Received",
-      "Conversion Rate (%)",
-    ];
-
-    const rows = properties.map((p) => [
-      `"${p.slug}"`,
-      `"${p.name.replace(/"/g, '""')}"`,
-      `"${(p.location || "").replace(/"/g, '""')}"`,
-      p.views,
-      p.todayViews,
-      p.enquiryClicks,
-      p.popupOpens,
-      p.enquiries,
-      p.conversionRate,
-    ]);
-
-    downloadCSV(headers, rows, "Aastha_Property_Performance_Report");
-  };
-
-  // Export Traffic CSV
-  const exportTrafficCSV = () => {
-    const headers = ["Date", "Unique Visitors", "Total Page Views"];
-    const rows = traffic.map((t) => [`"${t.date}"`, t.visitors, t.pageViews]);
-    downloadCSV(headers, rows, "Aastha_Website_Traffic_Report");
-  };
-
-  const downloadCSV = (headers: string[], rows: (string | number)[][], filename: string) => {
-    const csvContent =
-      "data:text/csv;charset=utf-8," +
-      [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
-    const encodedUri = encodeURI(csvContent);
-    const link = document.createElement("a");
-    link.setAttribute("href", encodedUri);
-    link.setAttribute("download", `${filename}_${Date.now()}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
+  const previewRows = enquiries.slice(0, visibleCount);
+  const hasMore = visibleCount < enquiries.length;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6">
       {/* Header */}
       <div>
-        <h2 className="text-xl font-extrabold text-slate-900">
-          Executive Reports &amp; Data Exports
+        <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
+          Lead Reports &amp; CSV Export
         </h2>
-        <p className="text-xs text-slate-500 font-medium">
-          Generate audit-ready CSV exports for customer enquiries, property performance, and traffic trends
+        <p className="text-xs sm:text-sm text-slate-500 font-medium">
+          Filter customer leads by status and download a CSV report
         </p>
       </div>
 
-      {/* Report Configuration Card */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-4">
-        {/* Report Type Tabs */}
-        <div>
-          <label className="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-2">
-            Select Report Dataset
-          </label>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            {[
-              { id: "enquiries", label: "Customer Enquiries (Leads)", desc: "Full CRM customer dossiers & statuses" },
-              { id: "properties", label: "Property Performance", desc: "Views, enquiries & conversion rates" },
-              { id: "traffic", label: "Website Traffic & Hits", desc: "Daily visitor counts & page engagement" },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setReportType(tab.id as typeof reportType)}
-                className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
-                  reportType === tab.id
-                    ? "border-[#0F2A4A] bg-[#0F2A4A]/5 shadow-xs ring-1 ring-[#0F2A4A]"
-                    : "border-slate-200 bg-white hover:bg-slate-50 text-slate-700"
-                }`}
-              >
-                <div className="font-extrabold text-xs text-slate-900">{tab.label}</div>
-                <div className="text-xs text-slate-500 mt-0.5">{tab.desc}</div>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Filters */}
-        <div className="pt-2 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            {reportType === "enquiries" ? (
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-slate-700">Status:</span>
-                <select
-                  value={statusFilter}
-                  onChange={(e) => setStatusFilter(e.target.value)}
-                  className="rounded-lg border border-slate-300 py-1 px-2.5 text-xs font-semibold text-slate-800 bg-slate-50"
-                >
-                  <option value="ALL">All Statuses</option>
-                  <option value="New">New</option>
-                  <option value="Contacted">Contacted</option>
-                  <option value="Follow-up Required">Follow-up Required</option>
-                  <option value="Interested">Interested</option>
-                  <option value="Converted">Converted</option>
-                  <option value="Closed">Closed</option>
-                </select>
-              </div>
-            ) : (
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-slate-700">Timeline:</span>
-                <select
-                  value={dateRange}
-                  onChange={(e) => setDateRange(e.target.value)}
-                  className="rounded-lg border border-slate-300 py-1 px-2.5 text-xs font-semibold text-slate-800 bg-slate-50"
-                >
-                  <option value="7">Last 7 Days</option>
-                  <option value="30">Last 30 Days</option>
-                  <option value="90">Last 90 Days</option>
-                </select>
-              </div>
-            )}
+      {/* Export Controls Card */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div className="w-full sm:max-w-xs">
+            <label
+              htmlFor="report-status-filter"
+              className="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5"
+            >
+              Filter by Lead Status
+            </label>
+            <select
+              id="report-status-filter"
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+              className="w-full min-h-[44px] rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-base md:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F2A4A]"
+            >
+              <option value="ALL">All Statuses</option>
+              {LEAD_STATUS_OPTIONS.map((st) => (
+                <option key={st} value={st}>
+                  {st}
+                </option>
+              ))}
+            </select>
           </div>
 
-          {/* Export Action Button */}
           <button
             type="button"
-            onClick={
-              reportType === "enquiries"
-                ? exportEnquiriesCSV
-                : reportType === "properties"
-                ? exportPropertiesCSV
-                : exportTrafficCSV
-            }
-            className="rounded-xl bg-[#0F2A4A] hover:bg-[#163A63] text-white px-4 py-2 text-xs font-extrabold shadow-sm transition-all cursor-pointer flex items-center justify-center gap-2"
+            onClick={handleExport}
+            disabled={loading || enquiries.length === 0}
+            className="w-full sm:w-auto min-h-[44px] rounded-xl bg-[#0F2A4A] hover:bg-[#163A63] text-white px-5 py-2.5 text-sm font-bold shadow-sm transition-colors cursor-pointer inline-flex items-center justify-center gap-2 disabled:opacity-50"
           >
-            <svg className="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="7 10 12 15 17 10" />
-              <line x1="12" y1="15" x2="12" y2="3" />
-            </svg>
-            <span>Download {reportType.toUpperCase()} CSV Export</span>
+            <IconDownload className="h-4 w-4" />
+            <span>Download Leads CSV ({enquiries.length})</span>
           </button>
         </div>
       </div>
 
       {/* Live Preview Container */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-        <h3 className="text-sm font-extrabold text-slate-900 mb-3">
-          Dataset Preview ({reportType === "enquiries" ? enquiries.length : reportType === "properties" ? properties.length : traffic.length} records)
-        </h3>
+      <div className="md:rounded-2xl md:border md:border-slate-200 md:bg-white md:p-5 md:shadow-xs space-y-3">
+        <div className="flex items-center justify-between">
+          <h3 className="text-base font-extrabold text-slate-900">
+            Leads Preview ({enquiries.length} records)
+          </h3>
+        </div>
 
         {loading ? (
-          <div className="py-12 text-center text-xs text-slate-400">Loading dataset preview...</div>
-        ) : reportType === "enquiries" ? (
-          <div className="overflow-x-auto no-scrollbar max-h-96">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 text-slate-600 uppercase text-xs font-extrabold border-b border-slate-200 sticky top-0">
-                <tr>
-                  <th className="py-2.5 px-3">Lead Name</th>
-                  <th className="py-2.5 px-3">Phone</th>
-                  <th className="py-2.5 px-3">Property</th>
-                  <th className="py-2.5 px-3">Status</th>
-                  <th className="py-2.5 px-3">Created</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {enquiries.slice(0, 15).map((e) => (
-                  <tr key={e.id}>
-                    <td className="py-2.5 px-3 font-bold text-slate-900">{e.name}</td>
-                    <td className="py-2.5 px-3 font-semibold text-slate-800">{e.phone}</td>
-                    <td className="py-2.5 px-3 text-slate-700">{e.propertyName || e.propertySlug || "General"}</td>
-                    <td className="py-2.5 px-3 font-bold">{e.status}</td>
-                    <td className="py-2.5 px-3 text-slate-500 font-mono text-xs">{new Date(e.createdAt).toLocaleDateString()}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="space-y-3" aria-label="Loading leads preview">
+            {[1, 2, 3].map((idx) => (
+              <div
+                key={idx}
+                className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2 motion-safe:animate-pulse"
+              >
+                <div className="h-4 w-40 rounded bg-slate-200" />
+                <div className="h-3 w-28 rounded bg-slate-100" />
+              </div>
+            ))}
           </div>
-        ) : reportType === "properties" ? (
-          <div className="overflow-x-auto no-scrollbar max-h-96">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 text-slate-600 uppercase text-xs font-extrabold border-b border-slate-200 sticky top-0">
-                <tr>
-                  <th className="py-2.5 px-3">Property</th>
-                  <th className="py-2.5 px-3 text-center">Views</th>
-                  <th className="py-2.5 px-3 text-center">Enquiry Clicks</th>
-                  <th className="py-2.5 px-3 text-center">Leads</th>
-                  <th className="py-2.5 px-3 text-center">Conversion</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {properties.slice(0, 15).map((p) => (
-                  <tr key={p.slug}>
-                    <td className="py-2.5 px-3 font-bold text-slate-900">{p.name}</td>
-                    <td className="py-2.5 px-3 text-center font-bold text-slate-900">{p.views}</td>
-                    <td className="py-2.5 px-3 text-center font-bold text-amber-700">{p.enquiryClicks}</td>
-                    <td className="py-2.5 px-3 text-center font-extrabold text-emerald-700">{p.enquiries}</td>
-                    <td className="py-2.5 px-3 text-center font-bold text-[#0F2A4A]">{p.conversionRate}%</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        ) : enquiries.length === 0 ? (
+          <div className="rounded-2xl border border-slate-200 md:border-0 bg-white py-12 px-4 text-center space-y-2">
+            <p className="text-base font-bold text-slate-800">No leads found</p>
+            <p className="text-sm text-slate-500">
+              No lead records found for the selected status.
+            </p>
           </div>
         ) : (
-          <div className="overflow-x-auto no-scrollbar max-h-96">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 text-slate-600 uppercase text-xs font-extrabold border-b border-slate-200 sticky top-0">
-                <tr>
-                  <th className="py-2.5 px-3">Date</th>
-                  <th className="py-2.5 px-3 text-center">Visitors</th>
-                  <th className="py-2.5 px-3 text-center">Page Views</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {traffic.map((t) => (
-                  <tr key={t.date}>
-                    <td className="py-2.5 px-3 font-mono font-bold text-slate-900">{t.date}</td>
-                    <td className="py-2.5 px-3 text-center font-bold text-blue-700">{t.visitors}</td>
-                    <td className="py-2.5 px-3 text-center font-extrabold text-[#0F2A4A]">{t.pageViews}</td>
+          <>
+            {/* Mobile Preview Cards (< 768px) */}
+            <div className="block md:hidden space-y-2.5">
+              {previewRows.map((enq) => (
+                <div
+                  key={enq.id}
+                  className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs space-y-2"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <div className="font-bold text-base text-slate-900 truncate">
+                        {enq.name}
+                      </div>
+                      <div className="text-sm text-slate-600 font-medium">{enq.phone}</div>
+                    </div>
+                    <div className="flex flex-col items-end gap-1 shrink-0">
+                      <span
+                        className={`inline-block px-2.5 py-0.5 rounded-full text-xs border ${getLeadStatusBadgeClass(
+                          enq.status
+                        )}`}
+                      >
+                        {enq.status}
+                      </span>
+                      <span className="text-xs text-slate-500">
+                        {formatLeadShortDate(enq.createdAt)}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="text-xs font-semibold text-slate-700 flex items-center gap-1.5 truncate">
+                    <IconMapPin className="h-3.5 w-3.5 text-[#D4A017] shrink-0" />
+                    <span className="truncate">
+                      {enq.propertyName || enq.interestedProject || enq.propertySlug || "General"}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Table (>= 768px) */}
+            <div className="hidden md:block overflow-x-auto no-scrollbar max-h-[480px]">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-slate-50 text-slate-600 uppercase text-xs font-extrabold border-b border-slate-200 sticky top-0">
+                  <tr>
+                    <th className="py-2.5 px-3">Lead Name</th>
+                    <th className="py-2.5 px-3">Phone</th>
+                    <th className="py-2.5 px-3">Email</th>
+                    <th className="py-2.5 px-3">Property</th>
+                    <th className="py-2.5 px-3">Source</th>
+                    <th className="py-2.5 px-3">Status</th>
+                    <th className="py-2.5 px-3">Created</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {previewRows.map((enq) => (
+                    <tr key={enq.id}>
+                      <td className="py-2.5 px-3 font-bold text-slate-900">{enq.name}</td>
+                      <td className="py-2.5 px-3 font-semibold text-slate-800">{enq.phone}</td>
+                      <td className="py-2.5 px-3 text-slate-600">{enq.email || "—"}</td>
+                      <td className="py-2.5 px-3 text-slate-700">
+                        {enq.propertyName || enq.interestedProject || enq.propertySlug || "General"}
+                      </td>
+                      <td className="py-2.5 px-3 text-slate-600 text-xs">{enq.source}</td>
+                      <td className="py-2.5 px-3">
+                        <span
+                          className={`inline-block px-2.5 py-0.5 rounded-full text-xs border ${getLeadStatusBadgeClass(
+                            enq.status
+                          )}`}
+                        >
+                          {enq.status}
+                        </span>
+                      </td>
+                      <td className="py-2.5 px-3 text-slate-500 text-xs whitespace-nowrap">
+                        {formatLeadDate(enq.createdAt)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {hasMore && (
+              <div className="pt-2 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((prev) => prev + PREVIEW_STEP)}
+                  className="w-full sm:w-auto min-h-[44px] rounded-xl bg-[#0F2A4A] hover:bg-[#163A63] text-white px-5 py-2 text-sm font-bold cursor-pointer"
+                >
+                  Load More ({enquiries.length - visibleCount} remaining)
+                </button>
+              </div>
+            )}
+          </>
         )}
       </div>
+
+      <AdminToast toast={toast} onDismiss={() => setToast(null)} />
     </div>
   );
 }

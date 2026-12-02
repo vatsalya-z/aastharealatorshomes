@@ -6,7 +6,6 @@ import {
   IconMail,
   IconMapPin,
   IconPhone,
-  IconShieldCheck,
 } from "@/components/Icons";
 import { BRAND_INFO, POPULAR_LOCATIONS } from "@/data/homepage";
 
@@ -44,21 +43,6 @@ export function Footer() {
             <p className="text-sm leading-relaxed text-white/80 max-w-md mx-auto md:max-w-none md:mx-0">
               {BRAND_INFO.footerDescription}
             </p>
-
-            <div className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs">
-              <IconShieldCheck
-                className="h-4 w-4 shrink-0 text-accent footer-icon-lift"
-                aria-hidden="true"
-              />
-              <div className="text-left">
-                <span className="block text-[10px] uppercase tracking-wider text-white/60">
-                  RERA Reg. No
-                </span>
-                <span className="font-semibold text-white">
-                  {BRAND_INFO.reraNumber}
-                </span>
-              </div>
-            </div>
           </div>
 
           {/* Quick Links */}
