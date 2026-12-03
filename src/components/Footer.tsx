@@ -1,6 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
+  FaFacebookF,
+  FaInstagram,
+  FaYoutube,
+} from "react-icons/fa6";
+import {
   IconClock,
   IconGlobe,
   IconMail,
@@ -8,6 +13,28 @@ import {
   IconPhone,
 } from "@/components/Icons";
 import { BRAND_INFO, POPULAR_LOCATIONS } from "@/data/homepage";
+
+const SOCIAL_LINKS = [
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/",
+    icon: FaFacebookF,
+    hoverClass: "hover:bg-[#1877F2] hover:border-[#1877F2] hover:text-white",
+  },
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/",
+    icon: FaInstagram,
+    hoverClass:
+      "hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:border-transparent hover:text-white",
+  },
+  {
+    name: "YouTube",
+    href: "https://www.youtube.com/",
+    icon: FaYoutube,
+    hoverClass: "hover:bg-[#FF0000] hover:border-[#FF0000] hover:text-white",
+  },
+];
 
 const QUICK_LINKS = [
   { label: "Home", href: "/" },
@@ -43,6 +70,25 @@ export function Footer() {
             <p className="text-sm leading-relaxed text-white/80 max-w-md mx-auto md:max-w-none md:mx-0">
               {BRAND_INFO.footerDescription}
             </p>
+
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2.5 pt-1">
+              {SOCIAL_LINKS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={item.name}
+                    title={item.name}
+                    className={`flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white/85 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${item.hoverClass}`}
+                  >
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                );
+              })}
+            </div>
           </div>
 
           {/* Quick Links */}
