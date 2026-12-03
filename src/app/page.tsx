@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
+import { OwnerSection } from "@/components/OwnerSection";
 import { StatsSection } from "@/components/StatsSection";
 import { AboutSection } from "@/components/AboutSection";
 import { PropertiesAndCompare } from "@/components/PropertiesAndCompare";
@@ -100,6 +101,7 @@ export default function HomePage() {
       <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
         <HeroSection />
         <StatsSection />
+        <OwnerSection />
         <AboutSection />
         <PropertiesAndCompare />
         <LocationsSection />

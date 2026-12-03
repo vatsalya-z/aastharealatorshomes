@@ -3,7 +3,30 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { IconArrowRight, IconStar } from "@/components/Icons";
+import {
+  IconArrowRight,
+  IconBuilding,
+  IconCheckCircle,
+  IconStar,
+} from "@/components/Icons";
+
+const HERO_TRUST_CARDS = [
+  {
+    icon: IconCheckCircle,
+    title: "Zero Brokerage",
+    subtitle: "Direct developer pricing",
+  },
+  {
+    icon: IconBuilding,
+    title: "54+ Verified Projects",
+    subtitle: "Noida, Gr. Noida & Yamuna Exp.",
+  },
+  {
+    icon: IconStar,
+    title: "10,000+ Families Guided",
+    subtitle: "4.8★ rated NCR advisory",
+  },
+];
 
 // ============================================================================
 // HERO IMAGES (right side)
@@ -440,6 +463,39 @@ export function HeroSection() {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Hero Trust Factor Cards */}
+        <div
+          className={`mt-10 lg:mt-12 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 transition-all duration-700 ease-out ${
+            isRevealed
+              ? "opacity-100 translate-y-0"
+              : "opacity-0 translate-y-4"
+          }`}
+          style={{ transitionDelay: "800ms" }}
+          aria-label="Key trust factors"
+        >
+          {HERO_TRUST_CARDS.map((card) => {
+            const Icon = card.icon;
+            return (
+              <div
+                key={card.title}
+                className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/10 px-3.5 py-3 sm:px-4 sm:py-3.5 backdrop-blur-md transition-all duration-200 hover:border-accent/50 hover:bg-white/15"
+              >
+                <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg bg-accent/20 border border-accent/35 text-accent">
+                  <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+                </div>
+                <div className="min-w-0 text-left">
+                  <p className="text-xs sm:text-sm font-bold text-white leading-tight truncate">
+                    {card.title}
+                  </p>
+                  <p className="mt-0.5 text-[11px] sm:text-xs text-white/75 truncate">
+                    {card.subtitle}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
 

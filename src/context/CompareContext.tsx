@@ -8,7 +8,6 @@ import { recordEvent } from "@/lib/tracking";
 const ALL_PROPERTIES = rawProperties as unknown as Property[];
 const STORAGE_KEY = "aastha_compare_properties";
 const MAX_COMPARE_COUNT = 4;
-const DEFAULT_COMPARE_SLUGS = ["county-clove", "experion-saatori"];
 
 interface CompareContextType {
   selectedSlugs: string[];
@@ -29,7 +28,7 @@ const CompareContext = createContext<CompareContextType | undefined>(undefined);
 
 export function CompareProvider({ children }: { children: React.ReactNode }) {
   // Stable initial state for both SSR and initial client hydration
-  const [selectedSlugs, setSelectedSlugs] = useState<string[]>(DEFAULT_COMPARE_SLUGS);
+  const [selectedSlugs, setSelectedSlugs] = useState<string[]>([]);
 
   // Hydrate from localStorage safely after mount to prevent hydration mismatch
   useEffect(() => {
@@ -37,22 +36,17 @@ export function CompareProvider({ children }: { children: React.ReactNode }) {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored !== null) {
         const parsed = JSON.parse(stored);
-        if (Array.isArray(parsed) && parsed.length >= 2) {
+        if (Array.isArray(parsed) && parsed.length > 0) {
           const valid = parsed
             .filter((slug: string) => ALL_PROPERTIES.some((p) => p.slug === slug))
             .slice(0, MAX_COMPARE_COUNT);
-          if (valid.length >= 2) {
+          if (valid.length > 0) {
             setTimeout(() => {
               setSelectedSlugs(valid);
             }, 0);
-            return;
           }
         }
       }
-      // If nothing stored or fewer than 2 properties, ensure benchmark pair is active
-      setTimeout(() => {
-        setSelectedSlugs(DEFAULT_COMPARE_SLUGS);
-      }, 0);
     } catch (e) {
       console.warn("Failed to read comparison state from localStorage", e);
     }
