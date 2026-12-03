@@ -78,7 +78,6 @@ function HeroPhoto({
       alt={alt}
       fill
       priority={priority}
-      {...(!priority ? { loading: "eager" as const } : {})}
       sizes={sizes}
       className="object-fit "
     />

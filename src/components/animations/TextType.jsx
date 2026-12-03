@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
 
 export function TextType({
   words = ["Compare Properties", "Explore Premium Homes", "Find Better Investments", "Choose Your Dream Home"],
@@ -75,11 +74,10 @@ export function TextType({
           const nextChar = currentWord[currentText.length];
           setCurrentText((prev) => prev + nextChar);
 
-          if (typeEffect === "fade" && textSpanRef.current) {
-            gsap.fromTo(
-              textSpanRef.current,
-              { opacity: 0.82 },
-              { opacity: 1, duration: 0.12, ease: "power1.out" }
+          if (typeEffect === "fade" && textSpanRef.current?.animate) {
+            textSpanRef.current.animate(
+              [{ opacity: 0.82 }, { opacity: 1 }],
+              { duration: 120, easing: "ease-out" }
             );
           }
         }, typingSpeed);

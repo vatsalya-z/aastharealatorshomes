@@ -1,15 +1,35 @@
 "use client";
 
 import { useState, useMemo, useEffect, useCallback } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { useCompare } from "@/context/CompareContext";
-import { PropertySelectorModal } from "@/components/compare/PropertySelectorModal";
-import { FloorPlanPreviewModal } from "@/components/compare/FloorPlanPreviewModal";
-import { DelayedEnquiryPopup } from "@/components/common/DelayedEnquiryPopup";
 import { Property } from "@/types/property";
+
+const PropertySelectorModal = dynamic(
+  () =>
+    import("@/components/compare/PropertySelectorModal").then(
+      (m) => m.PropertySelectorModal
+    ),
+  { ssr: false }
+);
+const FloorPlanPreviewModal = dynamic(
+  () =>
+    import("@/components/compare/FloorPlanPreviewModal").then(
+      (m) => m.FloorPlanPreviewModal
+    ),
+  { ssr: false }
+);
+const DelayedEnquiryPopup = dynamic(
+  () =>
+    import("@/components/common/DelayedEnquiryPopup").then(
+      (m) => m.DelayedEnquiryPopup
+    ),
+  { ssr: false }
+);
 import {
   IconArrowRight,
   IconCheck,

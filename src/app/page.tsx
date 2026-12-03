@@ -1,16 +1,24 @@
 import { Metadata } from "next";
+import dynamic from "next/dynamic";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { StatsSection } from "@/components/StatsSection";
 import { AboutSection } from "@/components/AboutSection";
 import { PropertiesAndCompare } from "@/components/PropertiesAndCompare";
 import { LocationsSection } from "@/components/LocationsSection";
-import { TestimonialsSection } from "@/components/TestimonialsSection";
-import { FAQSection } from "@/components/FAQSection";
-import { VisitUsSection } from "@/components/VisitUsSection";
 import { FinalCtaSection } from "@/components/FinalCtaSection";
 import { Footer } from "@/components/Footer";
 import { getFAQPageSchema } from "@/lib/seo/schema";
+
+const TestimonialsSection = dynamic(() =>
+  import("@/components/TestimonialsSection").then((m) => m.TestimonialsSection)
+);
+const FAQSection = dynamic(() =>
+  import("@/components/FAQSection").then((m) => m.FAQSection)
+);
+const VisitUsSection = dynamic(() =>
+  import("@/components/VisitUsSection").then((m) => m.VisitUsSection)
+);
 
 export const metadata: Metadata = {
   title: "Aastha Realators Homes | Buy Verified Luxury Properties in Delhi NCR",
